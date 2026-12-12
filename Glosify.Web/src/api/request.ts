@@ -1,3 +1,5 @@
+import { problemMessage } from '@engines/shared/errors'
+
 export type Problem = {
   status?: number
   title?: string
@@ -17,9 +19,7 @@ export class ApiError extends Error {
       Object.values(problem.errors ?? {})
         .flat()
         .join(' ') ||
-        problem.detail ||
-        problem.error ||
-        problem.title ||
+        problemMessage(problem) ||
         `Request failed (${status})`,
     )
   }

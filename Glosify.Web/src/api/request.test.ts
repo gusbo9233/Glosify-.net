@@ -6,6 +6,17 @@ describe('same-origin browser API', () => {
     vi.stubGlobal('window', new EventTarget())
   })
 
+  it.each([
+    [{ detail: 'Details', title: 'Title', error: 'Legacy' }, 'Details'],
+    [{ title: 'Title', error: 'Legacy' }, 'Title'],
+    [{ error: 'Legacy' }, 'Legacy'],
+    [{}, 'Request failed (409)'],
+  ] as const)('uses the Problem Details message order for %j', async (problem, expected) => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json(problem, { status: 409 })))
+    const { request } = await import('./request')
+    await expect(request('/api/web/quizzes')).rejects.toMatchObject({ message: expected })
+  })
+
   it('shares one token across simultaneous writes and never caches the responses', async () => {
     const fetcher = vi.fn<typeof fetch>(async (url) =>
       String(url).endsWith('/antiforgery')
