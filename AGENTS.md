@@ -2,8 +2,9 @@
 
 ## Project context
 
-Glosify is a deliberately modular ASP.NET Core 10 MVC application kept in one
-web project. Read `README.md` and the ADRs for context, but remember that
+Glosify contains a modular ASP.NET Core 10 controller API in `Glosify.Api`
+and a sibling React/Next.js app in `Glosify.Web`. ASP.NET also serves Identity
+and the account screens. Read `README.md` and the ADRs for context, but remember that
 documentation and tool configuration can become outdated.
 Confirm important claims against the current code, tests, migrations, CI files,
 and official framework documentation.

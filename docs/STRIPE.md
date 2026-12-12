@@ -66,11 +66,16 @@ the historical usage ledger.
 
 ## Local testing
 
-Use the Stripe CLI to forward signed test events to the local endpoint:
+Leave payments disabled for ordinary local development. For an opt-in test,
+use test credentials, test prices and `Stripe__PublicBaseUrl=https://localhost:3000`.
+Checkout returns to the Next.js payment screens. Both local ports serve
+`/Payments/Webhook`. Port 3000 forwards the callback to ASP.NET for signature
+verification. To test the API directly, forward signed test events to port 7032
+with the Stripe CLI.
 
 ```bash
 stripe login
-stripe listen --forward-to https://localhost:5001/Payments/Webhook
+stripe listen --forward-to https://localhost:7032/Payments/Webhook
 ```
 
 Set the `whsec_...` printed by `stripe listen` in local user secrets, then use a

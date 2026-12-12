@@ -90,7 +90,7 @@ usage records. The earlier customer charging and budget controls remain in effec
 
 See [the casting sheet](voice-casting.md) for the researched 69-language voices of all
 four partners, provider previews, and age/pronunciation caveats. All four 69-language
-mappings ship in `Glosify/appsettings.json`. Rain's and Rowan's 137 unique voices were
+mappings ship in `Glosify.Api/appsettings.json`. Rain's and Rowan's 137 unique voices were
 verified in the deployment account on 2026-10-10 after adding 92 missing library voices;
 Kwame's and Mei's 134 were verified on 2026-10-15 after adding 94 more.
 
@@ -277,15 +277,15 @@ blender --factory-startup -b -P scripts/avatar/build-mei.py -- \
 Then compress the fresh exports as the final asset step:
 
 ```sh
-node scripts/avatar/compress-model.mjs /tmp/avatar-rain-raw.glb Glosify/wwwroot/models/avatar/rain-realistic.glb
-node scripts/avatar/compress-model.mjs /tmp/avatar-rowan-raw.glb Glosify/wwwroot/models/avatar/rowan-realistic.glb
-node scripts/avatar/compress-model.mjs /tmp/avatar-kwame-raw.glb Glosify/wwwroot/models/avatar/kwame-realistic.glb
-node scripts/avatar/compress-model.mjs /tmp/avatar-mei-raw.glb Glosify/wwwroot/models/avatar/mei-realistic.glb
+node scripts/avatar/compress-model.mjs /tmp/avatar-rain-raw.glb Glosify.Api/wwwroot/models/avatar/rain-realistic.glb
+node scripts/avatar/compress-model.mjs /tmp/avatar-rowan-raw.glb Glosify.Api/wwwroot/models/avatar/rowan-realistic.glb
+node scripts/avatar/compress-model.mjs /tmp/avatar-kwame-raw.glb Glosify.Api/wwwroot/models/avatar/kwame-realistic.glb
+node scripts/avatar/compress-model.mjs /tmp/avatar-mei-raw.glb Glosify.Api/wwwroot/models/avatar/mei-realistic.glb
 npm run build --prefix scripts/avatar
 ```
 
-The runtime build delegates to `Glosify/Frontend`; install its dependencies first
-with `npm ci --prefix Glosify/Frontend` using Node 24.
+The runtime build delegates to `Glosify.Web/engines`; install its dependencies first
+with `npm ci --prefix Glosify.Web/engines` using Node 24.
 
 The pinned glTF Transform pipeline uses Meshopt high compression with 14-bit
 positions, 10-bit normals and 12-bit UVs; UVs outside [0,1] remain unquantized.
@@ -317,7 +317,7 @@ before baking so facial expressions are not truncated to four influences.
 The resting smile, cheeks, eyebrows, eyelids, gaze and speaking mouth use the authored CC0 face pose
 units in `face-poses.json`, whose source revision is recorded alongside the poses.
 
-`Glosify/Frontend/avatar/performance.ts` drives these morphs and is bundled into
+`Glosify.Web/engines/avatar/performance.ts` drives these morphs and is bundled into
 `scene.min.js`. Mouth shapes come from the reply audio's spectrum: loudness and energy
 near 1 kHz open the jaw, 2–3 kHz energy spreads the lips, its absence rounds them and
 hiss parts them. This is approximate, not phoneme-exact lip sync. When texture morphs are unavailable,
@@ -344,7 +344,7 @@ missing files, then renders (about five minutes on a laptop CPU):
 
 ```sh
 blender --factory-startup -b -P scripts/avatar/build-library.py -- \
-  /tmp/avatar-library-source Glosify/wwwroot/images/avatar/library.jpg
+  /tmp/avatar-library-source Glosify.Api/wwwroot/images/avatar/library.jpg
 ```
 
 Optional arguments after the output set the resolution percentage and sample count for
@@ -403,7 +403,7 @@ RUN_AVATAR_CATALOGUE_SMOKE=true dotnet test Glosify.Tests -c Release \
   --filter 'FullyQualifiedName~AvatarCastingSmokeTests.EveryShippedVoice'
 RUN_AVATAR_CASTING_SMOKE=true dotnet test Glosify.Tests -c Release \
   --filter 'FullyQualifiedName~AvatarCastingSmokeTests.SelectedVoiceProducesPcm'
-dotnet publish Glosify/Glosify.csproj -c Release --output /tmp/glosify-avatar-publish
+dotnet publish Glosify.Api/Glosify.Api.csproj -c Release --output /tmp/glosify-avatar-publish
 ```
 
 If the provider account changes, add the missing selections before rollout; the

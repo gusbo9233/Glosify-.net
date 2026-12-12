@@ -4,15 +4,15 @@ import { chromium } from '../Glosify.LiveSubtitles.Extension/node_modules/playwr
 import { readFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const root = new URL('../', import.meta.url);
-const content = JSON.parse(await readFile(new URL('Glosify/Services/Guest/starter-content.json', root), 'utf8'));
-const catalog = await readFile(new URL('Glosify/Services/Language/QuizLanguageCatalog.cs', root), 'utf8');
+const content = JSON.parse(await readFile(new URL('Glosify.Api/Services/Guest/starter-content.json', root), 'utf8'));
+const catalog = await readFile(new URL('Glosify.Api/Services/Language/QuizLanguageCatalog.cs', root), 'utf8');
 const names = new Map([...catalog.matchAll(/new\("([^"]+)", "[^"]+", "[^"]+", "([^"]+)"/g)].map(match => [match[1], match[2]]));
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const browser = await chromium.launch({ headless: true, channel: 'chrome' });
 try {
     const page = await browser.newPage({ viewport: { width: 794, height: 1123 } });
     await page.emulateMedia({ media: 'print' });
-    await mkdir(new URL('Glosify/wwwroot/samples/', root), { recursive: true });
+    await mkdir(new URL('Glosify.Api/wwwroot/samples/', root), { recursive: true });
     for (const code of [...Object.keys(content), 'free']) {
         const general = code === 'free';
         const phrases = content[code] || content.en;
@@ -49,7 +49,7 @@ try {
         await page.evaluate(() => document.fonts.ready);
         const height = await page.evaluate(() => document.documentElement.scrollHeight);
         if (height > 1123) throw new Error(`Sample overflows A4: ${code} (${height}px)`);
-        await page.pdf({ path: fileURLToPath(new URL(`Glosify/wwwroot/samples/starter-${code}.pdf`, root)), format: 'A4', printBackground: true });
+        await page.pdf({ path: fileURLToPath(new URL(`Glosify.Api/wwwroot/samples/starter-${code}.pdf`, root)), format: 'A4', printBackground: true });
     }
     console.log(`Generated ${Object.keys(content).length + 1} starter PDFs.`);
 } finally {

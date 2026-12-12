@@ -11,10 +11,10 @@ import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { ImportMeshAsync } from '@babylonjs/core/Loading/sceneLoader.js';
 import { ImageProcessingConfiguration } from '@babylonjs/core/Materials/imageProcessingConfiguration.js';
 import '@babylonjs/loaders/glTF';
-import '../../../Glosify/Frontend/avatar/meshopt.js';
-import { createPerformance } from '../../../Glosify/Frontend/avatar/performance.js';
-import { bindMorphTargets } from '../../../Glosify/Frontend/avatar/morphs.js';
-import { createRenderLoop, portraitFraming } from '../../../Glosify/Frontend/avatar/render-loop.js';
+import '../../../Glosify.Web/engines/avatar/meshopt.js';
+import { createPerformance } from '../../../Glosify.Web/engines/avatar/performance.js';
+import { bindMorphTargets } from '../../../Glosify.Web/engines/avatar/morphs.js';
+import { createRenderLoop, portraitFraming } from '../../../Glosify.Web/engines/avatar/render-loop.js';
 
 const canvas = document.getElementById('portrait');
 const status = document.getElementById('status');

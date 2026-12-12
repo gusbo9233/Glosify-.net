@@ -1,5 +1,9 @@
 # GlobeGlotter Live Subtitles extension
 
+Run `./scripts/dev-local.sh` at the repository root for local development.
+The extension signs in and streams through `https://localhost:7032`. It opens
+your saved transcripts in the React workspace on `https://localhost:3000`.
+
 The source directory is intentionally not a loadable unpacked extension. Build one of the explicit profiles so development permissions cannot leak into the Store package.
 
 - `npm run build:dev` produces `artifacts/development` with `https://localhost/*` and `http://localhost/*` permissions and connects to `https://localhost:7032`.

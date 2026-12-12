@@ -47,7 +47,7 @@ GG shield during breathing when reviewing changes. The result is an art
 directed character, not a face scan; the photo is not bundled or used as a texture.
 
 Anatomy, short02 hair, brows, eyes, and the source suit are MakeHuman CC0 assets,
-as documented in `Glosify/wwwroot/models/avatar/MAKEHUMAN-LICENSE.md`. The skin
+as documented in `Glosify.Api/wwwroot/models/avatar/MAKEHUMAN-LICENSE.md`. The skin
 painting, open-collar details, GG shield, and proportion changes are authored by
 the builder. Babylon.js and meshoptimizer use the repository's pinned versions;
 the viewer bundle retains linked third-party license notices.

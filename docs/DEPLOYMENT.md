@@ -1,18 +1,23 @@
 # Deployment runbook
 
-Glosify deploys to Azure App Service from
-`.github/workflows/master_glosify.yml`. Pull requests targeting `master` build
-and test. Greptile is the only external automated reviewer under
-[the review workflow](REVIEW-WORKFLOW.md). Keep the existing required checks
-and branch protections.
+**This migration branch is for local use.** Its GitHub Actions workflow builds
+and tests the API and Next.js together. Automatic production deployment on a
+push to `master` is disabled here. The existing manual deployment job still
+targets Azure App Service, deploys just the ASP.NET artifact and can run
+database migrations. Running it by itself would leave the browser site without
+its React pages.
 
-Automated reviews are advisory: their findings do not replace
-CI or establish that a defect exists. Validate findings against the
-current code, tests, migrations, configuration, and applicable primary
-documentation. A reviewed push to `master` applies reviewed additive migrations before
-replacing the application, then verifies the deployed commit and readiness,
-including completion of resource accounting. Historical destructive retirements
-must already be complete.
+The operational notes below describe the Azure backend and the existing
+single-site release procedure. Before a coordinated rollout, plan how Next.js
+and the API will share one browser origin for Identity, API calls and the voice
+WebSocket. Validate public URLs, callbacks, streamed responses and upload limits
+in that environment. [The migration notes](local-migration.md) list what is
+verified locally. There is no Vercel deployment in this branch.
+
+Preserve branch protections, the [review workflow](REVIEW-WORKFLOW.md), the
+migration checks, and readiness and accounting verification. External review
+findings are advisory. Validate them against the current code, tests,
+migrations, configuration and applicable primary documentation.
 
 ## Review and release flow
 
@@ -26,9 +31,9 @@ must already be complete.
    reviewed commit matches the PR head; an earlier review is not verification
    of a later revision. A reviewer's severity or confidence score is advisory.
 4. Merge through GitHub after the required checks pass and findings are assessed.
-   The resulting push to `master` starts the build and production deployment.
-   Manual `workflow_dispatch` can also deploy a validated `master` revision
-   when its `deploy` input is explicitly enabled.
+   On this branch, the resulting push to `master` runs validation only.
+   An approved coordinated release would require a manual `workflow_dispatch`
+   on `master` with its `deploy` input explicitly enabled for the Azure job.
 5. Follow the workflow for the exact merged commit through build, deployment,
    migrations, and final health verification. Confirm `/deployment-version`
    reports that commit and `/readyz` succeeds after settings cleanup.
@@ -181,7 +186,7 @@ matches into grants. Local development uses the same explicit ID settings throug
 user secrets or environment variables. No schema migration is needed.
 
 After completing a Scribe run,
-open `/Admin/TranslationCaptures` while signed in as that administrator to
+open `/admin/captures` while signed in as that administrator to
 download the latest run as JSON. Pass a captured `sessionId` query parameter to
 download an older run. The endpoint never returns another user's sessions.
 
@@ -264,7 +269,7 @@ Do not bypass ledger fingerprint failures. Use a fresh protected release to retr
 resolve leftover maintenance rules deliberately before initiating another run.
 Production deployments are serialized and never automatically cancelled.
 
-The read-only `dotnet Glosify.dll --credit-ledger-check drained|fingerprint|balance`
+The read-only `dotnet Glosify.Api.dll --credit-ledger-check drained|fingerprint|balance`
 command runs before normal host initialization. It uses the explicitly supplied
 `ConnectionStrings__DefaultConnection`; balance mode additionally requires the
 smoke account's `CreditSmoke__Email`. Fingerprints disclose neither identities
@@ -274,8 +279,8 @@ The application does not migrate its schema at startup. Generate and review a
 migration locally, then verify:
 
 ```bash
-dotnet ef migrations has-pending-model-changes --project Glosify
-dotnet ef migrations bundle --project Glosify --configuration Release
+dotnet ef migrations has-pending-model-changes --project Glosify.Api
+dotnet ef migrations bundle --project Glosify.Api --configuration Release
 ```
 
 The historical retirement workflow first targeted migration
@@ -346,9 +351,11 @@ code exchange rechecks account restrictions before issuing bearer tokens.
 dotnet test Glosify.slnx -c Release
 npm test --prefix Glosify.ClientTests
 npm test --prefix Glosify.LiveSubtitles.Extension
-dotnet ef migrations has-pending-model-changes --project Glosify
-dotnet ef migrations bundle --project Glosify --configuration Release
-dotnet publish Glosify/Glosify.csproj -c Release
+dotnet ef migrations has-pending-model-changes --project Glosify.Api
+dotnet ef migrations bundle --project Glosify.Api --configuration Release
+dotnet publish Glosify.Api/Glosify.Api.csproj -c Release
+npm test --prefix Glosify.Web
+npm run build --prefix Glosify.Web
 ```
 
 Run the browser suite when its dependencies are installed. Direct OpenAI smoke

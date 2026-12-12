@@ -13,7 +13,7 @@ Some evidence is a secondary quotation rather than an original manuscript.
 
 ## Catalog maintenance
 
-The runtime entries live in `Glosify/Models/HomeLanguageQuoteCatalog.cs` and are
+The runtime entries live in `Glosify.Api/Models/HomeLanguageQuoteCatalog.cs` and are
 selected by the stable codes in `QuizLanguageCatalog.LanguageLearning`. Every
 learning-language code must have exactly one non-empty original, English rendering,
 and attribution; `HomeLanguageQuoteCatalogTests` enforces that coverage. Freestyle

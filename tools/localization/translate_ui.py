@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import copy
 import getpass
+import hashlib
 import json
 import os
 import re
@@ -18,7 +19,7 @@ from tempfile import gettempdir
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "Glosify/Resources/Localization.UiText.resx"
+SOURCE = ROOT / "Glosify.Api/Resources/Localization.UiText.resx"
 CACHE = Path(os.environ.get(
     "GLOSIFY_LOCALIZATION_CACHE",
     Path(gettempdir()) / f"glosify-localization-cache-{getpass.getuser()}"))
@@ -39,7 +40,7 @@ LOCALES = {
 }
 
 PROTECTED = (
-    "Glosify, OpenAI, Azure Speech, Azure Translator, ElevenLabs, "
+    "GlobeGlotter, Glosify, Freestyle, Anki, OpenAI, Azure Speech, Azure Translator, ElevenLabs, "
     "Google, Microsoft, Stripe, Chrome, PDF, API, AI, "
     "email addresses, URLs, personal names, language-learning examples, and currency codes"
 )
@@ -115,7 +116,8 @@ def translate_locale(api_key: str, locale: str, draft_model: str, review_model: 
 
     for offset in range(0, len(items), BATCH_SIZE):
         batch = dict(items[offset:offset + BATCH_SIZE])
-        cache_base = CACHE / f"{locale}-{offset:04d}"
+        digest = hashlib.sha256(json.dumps(batch).encode()).hexdigest()[:16]
+        cache_base = CACHE / f"{locale}-{offset:04d}-{digest}"
         draft_path = cache_base.with_suffix(".draft.json")
         reviewed_path = cache_base.with_suffix(".reviewed.json")
 
@@ -169,7 +171,7 @@ The output value MUST contain these literal placeholders exactly once and unchan
     for node in output_tree.getroot().findall("data"):
         node.find("value").text = translated[node.attrib["name"]]
     ET.indent(output_tree, space="  ")
-    output = ROOT / f"Glosify/Resources/Localization.UiText.{locale}.resx"
+    output = ROOT / f"Glosify.Api/Resources/Localization.UiText.{locale}.resx"
     output_tree.write(output, encoding="utf-8", xml_declaration=True)
     print(f"wrote {output}", flush=True)
 

@@ -1,21 +1,21 @@
 # GlobeGlotter (Glosify) architecture
 
-GlobeGlotter is the public product name; `Glosify` remains the repository,
-assembly, database, and Azure-resource identifier. It is a deliberately modular
-ASP.NET Core 10 MVC application in one web project. Feature slices own their HTTP
-orchestration, application rules, EF Core queries, views, and tests. The
-application does not add repository, unit-of-work, CQRS, or mediator layers over
-EF Core.
+GlobeGlotter is the product name. `Glosify.Api` contains the ASP.NET Core 10
+host, services, Identity and EF Core model. It retains the `Glosify` root
+namespace and the existing user-secrets ID. `Glosify.Web` contains the Next.js
+App Router and React workspace. Feature services in the API own the rules for
+storage, authorization, practice, metering and all external providers.
 
 ## Runtime overview
 
 ```text
-Browser / Chrome extension
+Browser --> https://localhost:3000 --> Next.js on 127.0.0.1:3001 (development)
+                  |                       |
+                  | voice socket          | rewrites and server rendering
+                  v                       v
+Chrome extensions / mobile --> Glosify.Api on https://localhost:7032
           |
-          v
-ASP.NET Core MVC + APIs
-          |
-          +--> EF Core --> Azure SQL
+          +--> EF Core --> local SQL Server or Azure SQL
           +--> OpenAI Responses API (gpt-6-luna)
           +--> OpenAI Realtime Translation (gpt-realtime-translate)
           +--> ElevenLabs v3 text-to-speech
@@ -26,20 +26,40 @@ ASP.NET Core MVC + APIs
           +--> Stripe
 ```
 
-Identity and authorization are enforced at the application boundary. External
-provider credentials stay on the server. API failures use the shared Problem
-Details contract.
+The browser uses a single HTTPS origin. A local Kestrel listener uses the
+trusted development certificate, sends the voice WebSocket directly to the
+API, and forwards other requests to Next.js. The Node process receives no
+private key. Next.js rewrites protocol, authentication and API routes. Hosted
+routing has not been configured.
+
+The browser API under `/api/web` uses the Identity cookie and the global
+antiforgery policy. A browser obtains a matched token and cookie from
+`GET /api/web/session/antiforgery` and sends the token in
+`RequestVerificationToken` on writes. Server-rendered forms can also send
+`__RequestVerificationToken`. The app uses full document navigation for
+authentication and display-language changes. Login, signup, external login,
+recovery information and two-factor challenges remain in ASP.NET. Mobile and
+extension clients keep their existing authentication schemes and routes.
+
+React server components request session data from the configured API origin
+and disable shared caching for personalized responses. The web client reads
+generated types and functions from the browser OpenAPI contract. The ASP.NET
+authorization policy and owner-scoped queries remain authoritative even when
+Next.js performs a page-level access check. Errors use the shared Problem
+Details contract. See [the web app](../Glosify.Web/README.md) and
+[local verification](local-migration.md).
 
 ## Presentation and learning context
 
-The server-rendered home page derives its state from `ILanguageContext` and
+The server-rendered home page gets its session from `/api/web/session`.
+The controller derives the learning language from `ILanguageContext` and
 `QuizLanguageCatalog`. A recognized learning language selects a sourced entry in
 `HomeLanguageQuoteCatalog`, its locale and flag, and a representative flag region.
 Anonymous, Freestyle, and unknown selections render neutral copy instead of
 inventing a quotation or geographic focus. The quote catalog must cover every
 language-learning entry; its regression test fails when the two catalogs drift.
 
-`home-globe.js` maps flag regions to representative coordinates and projects the
+`Glosify.Web/engines/home/home-globe.ts` maps flag regions to representative coordinates and projects the
 checked-in land-point data into one SVG land path and one grid path. It uses a
 static SVG fallback before JavaScript runs, hides the location marker for neutral
 contexts, pauses animation when the page is hidden or the globe is offscreen, and
@@ -147,11 +167,13 @@ markup:
 ## Repository map
 
 ```text
-Glosify/                         MVC app, feature services, EF migrations
+Glosify.Api/                     ASP.NET API, Identity, feature services and EF migrations
+Glosify.Web/                     Next.js routes, React, browser modules and generated client
 Glosify.Tests/                   .NET behavior and contract tests
 Glosify.BrowserTests/            Chromium end-to-end tests
 Glosify.ClientTests/             browser JavaScript tests
-Glosify.LiveSubtitles.Extension/ Chrome extension and tests
+Glosify.LiveSubtitles.Extension/ Live subtitles extension and tests
+Glosify.Translator.Extension/    Translator extension and tests
 docs/                            ADRs, operations, analytics, screenshots
 scripts/                         local development and operations helpers
 ```

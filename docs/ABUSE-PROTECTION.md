@@ -51,18 +51,22 @@ execution to 30 seconds, memory to 512 MiB, and output to 64 MiB, kills failed
 workers and removes temporary files. Deleted/failed blobs remain accounted for
 in durable cleanup records until storage confirms deletion.
 
-Authenticated mutations share 120 requests/minute; imports and copies also
-have a ten/minute limit. Existing stricter policies apply. Auth, payment hooks,
-and realtime protocols use their dedicated policies. These in-memory throttles
-and process concurrency limits assume one application instance; SQL quotas and
-signup admission remain durable across restarts.
+The general authenticated mutation limit is 120 requests per minute. Imports
+and copies have a ten-per-minute limit. Checkout creation at
+`POST /api/web/payments/checkout` uses the existing Stripe limit of ten
+attempts per user per ten minutes. Authentication, payment webhooks and
+realtime protocols use their dedicated policies. These in-memory throttles
+and process concurrency limits assume one application instance. SQL quotas
+and signup admission remain durable across restarts.
 
 ## Signup
 
-Only configured Google/Microsoft providers create new accounts. MVC/API and
-scaffolded Identity password registration are closed. Existing password login,
-refresh, recovery, management and provider linking remain supported. Trial
-credit amount and eligibility rules are unchanged.
+Production and the published browser tests accept new accounts only through
+configured Google and Microsoft providers. The custom registration form and
+the mobile API accept passwords for new accounts only in Development. The
+scaffolded Identity registration route remains closed in every environment.
+Existing password login, token refresh, account management and provider linking
+remain available. Trial credit amount and eligibility rules are unchanged.
 
 Admission, user creation and external-login association commit atomically.
 Set `Abuse__SignupHashKey` to a persistent, cryptographically random base64 key
