@@ -20,22 +20,16 @@ public sealed partial class PortfolioJourneys
     {
         await RegisterAndSelectPolishAsync();
         await CreateQuizWithWordAsync();
-        await Page.WaitForLoadStateAsync(LoadState.Load);
+        await AddWordAsync("kot", "cat");
+        await AddWordAsync("pies", "dog");
         var quizUrl = Page.Url;
-        foreach (var (word, translation) in new[] { ("kot", "cat"), ("pies", "dog") })
-        {
-            await Page.GetByLabel("Word", new() { Exact = true }).FillAsync(word);
-            await Page.GetByLabel("Translation", new() { Exact = true }).FillAsync(translation);
-            await Page.GetByRole(AriaRole.Button, new() { Name = "Add word", Exact = true }).ClickAsync();
-            await Expect(Page.Locator(".word-card").Filter(new() { HasText = word })).ToBeVisibleAsync();
-            // Server-rendered cards become visible before deferred scripts finish.
-            // Finish this navigation before posting again or leaving for Anki.
-            await Page.WaitForLoadStateAsync(LoadState.Load);
-        }
-        // Anki has one collection per learning language; it starts empty.
-        await Page.GotoAsync("/Anki");
+        await WaitForWorkspaceAsync();
+        await Page.GotoAsync("/anki");
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Your Anki collection is empty" })).ToBeVisibleAsync();
+        await WaitForWorkspaceAsync();
         await Page.GotoAsync(quizUrl);
+        await Expect(Page.Locator("article.list-line")).ToHaveCountAsync(3);
+        await WaitForWorkspaceAsync();
 
         // Script only model completion. The applier persists real cards and the production
         // Undo endpoint consumes its real journal. Runtime/tool selection is covered by
@@ -44,7 +38,7 @@ public sealed partial class PortfolioJourneys
         {
             var threadId = Guid.Parse(new Uri(route.Request.Url).Segments.Last());
             var runId = await SaveScriptedAnkiReplyAsync(threadId);
-            var status = await Page.APIRequest.GetAsync($"/Assistant/Runs/{runId}");
+            var status = await Page.APIRequest.GetAsync($"/api/web/assistant/runs/{runId}");
             Assert.True(status.Ok);
             await route.FulfillAsync(new RouteFulfillOptions { Status = 202, ContentType = "application/json", Body = await status.TextAsync() });
         });
@@ -57,16 +51,17 @@ public sealed partial class PortfolioJourneys
         await Expect(undo).ToBeVisibleAsync();
 
         var ankiPage = await Page.Context.NewPageAsync();
-        await ankiPage.GotoAsync("/Anki");
-        await Expect(ankiPage.Locator(".anki-stats")).ToContainTextAsync("2 new");
-        await Expect(ankiPage.Locator("[data-anki-item-key]:checked")).ToHaveCountAsync(2);
+        await ankiPage.GotoAsync("/anki");
+        await Expect(ankiPage.Locator(".anki-today")).ToContainTextAsync("2 new");
+        await Expect(ankiPage.Locator(".membership .check-list input:checked")).ToHaveCountAsync(2);
         Page.Dialog += (_, dialog) => dialog.AcceptAsync();
         await undo.ClickAsync();
         await Expect(Page.Locator(".assistant-undo")).ToContainTextAsync("Changes undone");
-        await ankiPage.ReloadAsync();
+        // The second tab must refresh without a navigation or losing its state.
         await Expect(ankiPage.GetByRole(AriaRole.Heading, new() { Name = "Your Anki collection is empty" })).ToBeVisibleAsync();
-        await Expect(ankiPage.Locator("[data-anki-item-key]:checked")).ToHaveCountAsync(0);
-        await Expect(Page.Locator(".word-card")).ToHaveCountAsync(3);
+        await Expect(ankiPage.Locator(".membership .check-list input:checked")).ToHaveCountAsync(0);
+        await Expect(Page.Locator("article.list-line")).ToHaveCountAsync(3);
+        await WaitForWorkspaceAsync(ankiPage);
         await ankiPage.CloseAsync();
         await AssertNoPageErrorsAsync();
     }

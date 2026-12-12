@@ -1,0 +1,87 @@
+@model RegisterViewModel
+@inject Microsoft.AspNetCore.Authentication.IAuthenticationSchemeProvider SchemeProvider
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment HostEnvironment
+@{
+    Layout = "~/Views/Shared/_GlosifyLayout.cshtml";
+    ViewData["Title"] = Text["Auth.CreateAccount"];
+    var returnUrl = ViewData["ReturnUrl"] as string ?? "/";
+    var trialGrantCredits = AiUsage.Value.TrialGrantCredits;
+    var schemes = await SchemeProvider.GetAllSchemesAsync();
+    ViewData["GoogleLoginEnabled"] = schemes.Any(x => x.Name == "Google");
+    ViewData["MicrosoftLoginEnabled"] = schemes.Any(x => x.Name == "Microsoft");
+}
+
+<main class="auth-shell">
+    <div class="brand-stack">
+
+        <h1><a href="/">GlobeGlotter</a></h1>
+        <p class="brand-tagline">@Text["Auth.BrandTagline"]</p>
+    </div>
+
+    <section class="glass-card">
+        <header class="auth-card-header">
+            <h2>@Text["Auth.CreateAccount"]</h2>
+            <p>@Text["Auth.RegisterIntro"]</p>
+            <p><strong>@Text["Auth.RegisterTrialLabel", trialGrantCredits]</strong> @Text["Auth.RegisterTrialText"]</p>
+        </header>
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="auth-error" role="alert">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div>@error.ErrorMessage</div>
+                }
+            </div>
+        }
+
+        @if (HostEnvironment.IsDevelopment())
+        {
+            <form asp-controller="Account" asp-action="Register" asp-route-returnUrl="@returnUrl" method="post" class="auth-form">
+                @Html.AntiForgeryToken()
+                <div class="field">
+                    <label class="field-label" asp-for="Email">@Text["Auth.EmailAddress"]</label>
+                    <input asp-for="Email" type="email" class="field-input" autocomplete="email" />
+                </div>
+                <div class="field">
+                    <label class="field-label" asp-for="Password">@Text["Auth.Password"]</label>
+                    <input asp-for="Password" type="password" class="field-input" autocomplete="new-password" />
+                </div>
+                <div class="field">
+                    <label class="field-label" asp-for="ConfirmPassword">@Text["Auth.ConfirmPassword"]</label>
+                    <input asp-for="ConfirmPassword" type="password" class="field-input" autocomplete="new-password" />
+                </div>
+                <button class="btn-primary-pill" type="submit">@Text["Auth.CreateAccount"]</button>
+            </form>
+        }
+
+        @foreach (var provider in new[] { "Google", "Microsoft" })
+        {
+            if (ViewData[provider + "LoginEnabled"] is true)
+            {
+                <form asp-controller="Account" asp-action="ExternalLogin" method="post" class="auth-form">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="provider" value="@provider" />
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button class="btn-primary-pill" type="submit">@Text["Auth.ContinueProvider", provider]</button>
+                </form>
+            }
+        }
+        @if (!HostEnvironment.IsDevelopment()
+            && ViewData["GoogleLoginEnabled"] is not true && ViewData["MicrosoftLoginEnabled"] is not true)
+        {
+            <p role="status">@Text["Auth.SocialSignupUnavailable"]</p>
+        }
+
+        <footer class="auth-footer">
+            @Text["Auth.AlreadyAccount"]
+            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl">@Text["Common.LogIn"]</a>
+        </footer>
+    </section>
+
+    <nav class="legal-links" aria-label="@Text["Legal.Label"]">
+        <a href="/privacy">@Text["Legal.PrivacyPolicy"]</a>
+        <a href="/terms">@Text["Legal.TermsOfService"]</a>
+        <a href="/support">@Text["Legal.Support"]</a>
+    </nav>
+</main>

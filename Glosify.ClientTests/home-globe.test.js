@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { mountGlobe, resolveGlobeFocus, projectGlobePoint, renderGlobePaths } from './build/home/home-globe.js';
 
-const catalog = readFileSync(new URL('../Glosify/Services/Language/QuizLanguageCatalog.cs', import.meta.url), 'utf8');
+const catalog = readFileSync(new URL('../Glosify.Api/Services/Language/QuizLanguageCatalog.cs', import.meta.url), 'utf8');
 
 test('every language catalog flag region has a finite geographic focus', () => {
     const regions = [...catalog.matchAll(/new\("[^"\n]+"(?:, "[^"\n]*"){5}, "([A-Z]{2})"/g)].map(match => match[1]);

@@ -11,7 +11,7 @@ internal static class TestEnvironment
     /// </summary>
     /// <remarks>
     /// <see cref="Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory{T}"/> boots in the
-    /// Development environment, which loads Glosify/appsettings.Development.json — and that
+    /// Development environment, which loads Glosify.Api/appsettings.Development.json — and that
     /// file holds the live Azure SQL connection string. Environment variables outrank
     /// appsettings files in the default configuration order, so setting this here keeps every
     /// test off production no matter what it does with its DbContext. It also gives CI a

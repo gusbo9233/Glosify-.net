@@ -1,104 +1,47 @@
-using AngleSharp.Html.Parser;
+using System.Net;
+using System.Net.Http.Json;
+using Glosify.Contracts;
+using Glosify.Services.Language;
 using Microsoft.AspNetCore.Mvc.Testing;
-using System.Text.Json;
 using Xunit;
 
 namespace Glosify.Tests;
 
-public sealed class ReaderTtsIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
+public sealed class ReaderTtsIntegrationTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
-    private readonly WebApplicationFactory<Program> _factory;
-
-    public ReaderTtsIntegrationTests(WebApplicationFactory<Program> factory)
+    [Theory]
+    [InlineData("Danish", "da-DK")]
+    [InlineData("Swedish", "sv-SE")]
+    [InlineData("Cantonese", "zh-HK")]
+    public async Task Browser_pronunciation_uses_server_owned_locale_aliases(string name, string expectedLocale)
     {
-        _factory = factory;
+        using var client = factory.CreateClient();
+        var languages = await client.GetFromJsonAsync<LanguageOption[]>("/api/web/languages");
+        var option = Assert.Single(languages!, item => item.Name == name);
+        Assert.True(option.IsLanguageLearning);
+        Assert.Equal(expectedLocale, option.SpeechLocale);
+        var source = QuizLanguageCatalog.Find(name)!;
+        Assert.Contains(source.ScribeCode, option.Aliases);
+        Assert.Contains(source.TranslatorCode, option.Aliases);
+        Assert.All(source.Aliases, alias => Assert.Contains(alias, option.Aliases));
     }
 
     [Fact]
-    public async Task Shared_tts_client_is_served_with_the_layout_script_contract()
+    public async Task Browser_catalog_excludes_Freestyle_from_pronunciation_and_has_no_unresolved_languages()
     {
-        var client = _factory.CreateClient();
-
-        var response = await client.GetAsync("/js/tts.js");
-        response.EnsureSuccessStatusCode();
-        Assert.Contains("javascript", response.Content.Headers.ContentType?.MediaType ?? "", StringComparison.Ordinal);
-        var page = await new HtmlParser().ParseDocumentAsync(await client.GetStringAsync("/"));
-        var script = page.QuerySelector("script[src^='/js/tts.js']");
-        Assert.NotNull(script);
-        Assert.NotEqual("module", script.GetAttribute("type"));
+        using var client = factory.CreateClient();
+        var languages = await client.GetFromJsonAsync<LanguageOption[]>("/api/web/languages");
+        Assert.Equal(QuizLanguageCatalog.All.Count, languages!.Length);
+        Assert.Equal("Freestyle", Assert.Single(languages, item => !item.IsLanguageLearning).Name);
+        Assert.All(languages.Where(item => item.IsLanguageLearning), item => Assert.NotEmpty(item.SpeechLocale));
     }
 
     [Fact]
-    public async Task App_layout_publishes_server_owned_TTS_locale_aliases()
+    public async Task Guest_with_antiforgery_cookie_still_cannot_request_paid_voices()
     {
-        var client = _factory.CreateClient();
-        var html = await client.GetStringAsync("/");
-        var document = await new HtmlParser().ParseDocumentAsync(html);
-        var serializedAliases = document.Body?.GetAttribute("data-tts-locales");
-
-        Assert.False(string.IsNullOrWhiteSpace(serializedAliases));
-        var aliases = JsonSerializer.Deserialize<Dictionary<string, string>>(serializedAliases);
-        Assert.NotNull(aliases);
-        Assert.Equal("da-DK", aliases["danish"]);
-        Assert.Equal("sv-SE", aliases["swedish"]);
-        Assert.Equal("zh-HK", aliases["cantonese"]);
-        var dialog = document.QuerySelector("[data-speech-dialog]");
-        Assert.NotNull(dialog);
-        Assert.NotNull(document.QuerySelector("[data-speech-settings]"));
-        Assert.NotNull(dialog.QuerySelector("[data-speech-save]"));
-        Assert.Null(dialog.QuerySelector("[data-speech-play]"));
-        // Paid ElevenLabs speech is offered only to signed-in learners; guests get a sign-in link.
-        Assert.Equal(new[] { "browser" }, dialog.QuerySelectorAll("[data-speech-provider] option")
-            .Select(option => option.GetAttribute("value")));
-        Assert.NotNull(dialog.QuerySelector("a[href='/login'][data-login-required]"));
-        Assert.False(string.IsNullOrWhiteSpace(dialog.QuerySelector("[data-speech-token] input")?.GetAttribute("value")));
-        Assert.Contains("AI credits", dialog.QuerySelector("[data-speech-credits]")!.TextContent, StringComparison.Ordinal);
-        Assert.NotNull(dialog.QuerySelector("[data-speech-language] option[value='zh-HK']"));
-    }
-
-    [Fact]
-    public async Task Signed_in_speech_settings_offer_ElevenLabs()
-    {
-        using var app = new AvatarFixture(); using var client = await app.Client("learner");
-        var document = await new HtmlParser().ParseDocumentAsync(await client.GetStringAsync("/Books"));
-        var dialog = document.QuerySelector("[data-speech-dialog]")!;
-        Assert.Equal(new[] { "browser", "elevenlabs" }, dialog.QuerySelectorAll("[data-speech-provider] option")
-            .Select(option => option.GetAttribute("value")));
-        Assert.Null(dialog.QuerySelector("a[href='/login'][data-login-required]"));
-    }
-
-    [Fact]
-    public async Task Reader_client_is_delivered_as_a_module_on_the_reader_page()
-    {
-        var client = _factory.CreateClient();
-        var response = await client.GetAsync("/js/book-reader.js");
-        response.EnsureSuccessStatusCode();
-        Assert.Contains("javascript", response.Content.Headers.ContentType?.MediaType ?? "", StringComparison.Ordinal);
-        var document = await new HtmlParser().ParseDocumentAsync(await client.GetStringAsync("/preview/books/sample"));
-        var script = document.QuerySelector("script[src^='/js/book-reader.js']");
-        Assert.NotNull(script);
-        Assert.Equal("module", script.GetAttribute("type"));
-    }
-
-    [Fact]
-    public async Task Reader_view_and_styles_include_accessible_responsive_controls()
-    {
-        var viewPath = Path.GetFullPath(Path.Combine(
-            AppContext.BaseDirectory,
-            "../../../../Glosify/Views/Books/Read.cshtml"));
-        Assert.True(File.Exists(viewPath), $"Reader view was not found at {viewPath}.");
-        var view = await File.ReadAllTextAsync(viewPath);
-        var client = _factory.CreateClient();
-        var css = await client.GetStringAsync("/css/site.css");
-
-        Assert.Contains("data-reading-language", view, StringComparison.Ordinal);
-        Assert.Contains("data-reader-tts", view, StringComparison.Ordinal);
-        Assert.Contains("aria-label=\"Read this page aloud\"", view, StringComparison.Ordinal);
-        Assert.Contains("data-reader-tts-status aria-live=\"polite\"", view, StringComparison.Ordinal);
-        Assert.DoesNotContain("data-reader-voice", view, StringComparison.Ordinal);
-        Assert.Contains(".reader-highlight-fragment.is-speech", css, StringComparison.Ordinal);
-        Assert.Contains(".reader-tts-live", css, StringComparison.Ordinal);
-        Assert.Contains(".reader-tts-label", css, StringComparison.Ordinal);
-        Assert.Contains(".reader-voice-picker", css, StringComparison.Ordinal);
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        await client.SetWebAntiforgeryAsync();
+        using var result = await client.GetAsync("/api/tts/voices?lang=es");
+        await result.AssertProblemAsync(HttpStatusCode.Unauthorized);
     }
 }

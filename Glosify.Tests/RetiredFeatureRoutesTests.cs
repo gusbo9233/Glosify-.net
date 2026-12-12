@@ -2,7 +2,6 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
-using AngleSharp.Html.Parser;
 using Glosify.Data;
 using Glosify.Models.Entities;
 using Microsoft.AspNetCore.Authentication;
@@ -144,41 +143,32 @@ public sealed class RetiredFeatureRoutesTests : IDisposable
         }
 
         using var client = CreateAdminClient();
-        foreach (var route in new[] { $"/Quiz/Details/{quizId}" })
+        foreach (var route in new[] { $"/api/web/quizzes/{quizId}" })
         {
             var response = await client.GetAsync(route);
             response.EnsureSuccessStatusCode();
-            var html = await response.Content.ReadAsStringAsync();
-            Assert.DoesNotContain("CustomQuizzes", html, StringComparison.OrdinalIgnoreCase);
-            Assert.DoesNotContain("custom quiz", html, StringComparison.OrdinalIgnoreCase);
-            Assert.DoesNotContain("data-custom-quiz", html, StringComparison.OrdinalIgnoreCase);
-            Assert.DoesNotContain("SetQuizVisibility", html, StringComparison.OrdinalIgnoreCase);
-            Assert.DoesNotContain("SetCollectionVisibility", html, StringComparison.OrdinalIgnoreCase);
+            var json = await response.Content.ReadAsStringAsync();
+            Assert.DoesNotContain("CustomQuizzes", json, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("custom quiz", json, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("data-custom-quiz", json, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("SetQuizVisibility", json, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("SetCollectionVisibility", json, StringComparison.OrdinalIgnoreCase);
         }
     }
 
     [Fact]
-    public async Task AuthenticatedHomeAndNavigationAreQuizFirstAndContainNoRetiredSurface()
+    public async Task Authenticated_session_contains_no_retired_surface()
     {
         using var client = CreateAdminClient();
-        var response = await client.GetAsync("/");
+        var response = await client.GetAsync("/api/web/session");
         response.EnsureSuccessStatusCode();
-        var html = await response.Content.ReadAsStringAsync();
-        var document = await new HtmlParser().ParseDocumentAsync(html);
-
-        Assert.NotNull(document.QuerySelector(".home-hero #home-title"));
-        Assert.Empty(document.QuerySelectorAll(".home-hero-actions"));
-        Assert.NotNull(document.QuerySelector("[data-home-globe]"));
-        Assert.Single(document.QuerySelectorAll(".home-page > section"));
-        Assert.Null(document.QuerySelector(".home-story"));
-        Assert.Null(document.QuerySelector(".home-final-cta"));
-
-        Assert.DoesNotContain("/Explore", html, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("/Speaking", html, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("/Classroom", html, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("data-speaking-unavailable", html, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("data-classroom-unavailable", html, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("custom quiz", html, StringComparison.OrdinalIgnoreCase);
+        var json = await response.Content.ReadAsStringAsync();
+        Assert.DoesNotContain("/Explore", json, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("/Speaking", json, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("/Classroom", json, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("data-speaking-unavailable", json, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("data-classroom-unavailable", json, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("custom quiz", json, StringComparison.OrdinalIgnoreCase);
     }
 
     public void Dispose() => _factory.Dispose();

@@ -1,5 +1,5 @@
 using System.Net;
-using AngleSharp.Html.Parser;
+using System.Net.Http.Json;
 using Glosify.Data;
 using Glosify.Models.Entities;
 using Glosify.Services.Ai;
@@ -103,17 +103,14 @@ public sealed class AvatarUsageTests
         using var anonymous = await app.Client(null);
         using var learner = await app.Client("learner");
         using var admin = await app.Client("admin");
-        Assert.Equal(HttpStatusCode.Redirect, (await anonymous.GetAsync("/Admin/AvatarUsage")).StatusCode);
-        var denied = await learner.GetAsync("/Admin/AvatarUsage");
-        Assert.Equal(HttpStatusCode.Redirect, denied.StatusCode);
-        Assert.Equal("/Home/Error", denied.Headers.Location!.AbsolutePath);
-        var response = await admin.GetAsync("/Admin/AvatarUsage"); response.EnsureSuccessStatusCode();
+        await (await anonymous.GetAsync("/api/web/admin/avatar")).AssertProblemAsync(HttpStatusCode.Unauthorized);
+        await (await learner.GetAsync("/api/web/admin/avatar")).AssertProblemAsync(HttpStatusCode.Forbidden);
+        var response = await admin.GetAsync("/api/web/admin/avatar");
+        response.EnsureSuccessStatusCode();
         Assert.True(response.Headers.CacheControl!.NoStore);
-        var page = new HtmlParser().ParseDocument(await response.Content.ReadAsStringAsync());
-        Assert.Contains("No Speaking usage", page.Body!.TextContent);
-        Assert.NotNull(page.QuerySelector("#settings-admin a[href='/Admin/AvatarUsage']"));
-        var learnerPage = new HtmlParser().ParseDocument(await learner.GetStringAsync("/Quiz"));
-        Assert.Null(learnerPage.QuerySelector("a[href='/Admin/AvatarUsage']"));
+        Assert.Empty((await response.Content.ReadFromJsonAsync<AvatarUsageReport>())!.Entries);
+        Assert.True((await admin.SessionAsync()).IsAdmin);
+        Assert.False((await learner.SessionAsync()).IsAdmin);
     }
 
     [Theory]
@@ -125,7 +122,7 @@ public sealed class AvatarUsageTests
     public async Task InvalidFiltersReturnProblemDetails(string query)
     {
         using var app = new AvatarFixture(); using var client = await app.Client("admin");
-        var response = await client.GetAsync("/Admin/AvatarUsage?" + query);
+        var response = await client.GetAsync("/api/web/admin/avatar?" + query);
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
     }
@@ -135,15 +132,14 @@ public sealed class AvatarUsageTests
     {
         using var app = new AvatarFixture(); using var client = await app.Client("admin");
         await app.Seed(async db => { AddReply(db, "reply-model", 100, 40, 140, .1m, 1); await db.SaveChangesAsync(); });
-        var url = "/Admin/AvatarUsage?from=2026-10-10T12:00:00&to=2026-10-10T13:00:00&admin=admin&provider=openai&model=reply-model&operation=avatar.reply&sessionId=" + Session.ToString("N");
+        var url = "/api/web/admin/avatar?from=2026-10-10T12:00:00&to=2026-10-10T13:00:00&admin=admin&provider=openai&model=reply-model&operation=avatar.reply&sessionId=" + Session.ToString("N");
         var response = await client.GetAsync(url); response.EnsureSuccessStatusCode();
-        var page = new HtmlParser().ParseDocument(await response.Content.ReadAsStringAsync());
-        var row = Assert.Single(page.QuerySelectorAll("[data-avatar-usage-call]"));
-        Assert.Contains("2026-10-10 12:01:00", row.TextContent);
-        var link = row.QuerySelector("a")!.GetAttribute("href")!;
-        Assert.Contains("sessionId=" + Session, link); Assert.Contains("admin=admin", link);
-        Assert.Contains("provider=openai", link); Assert.Contains("model=reply-model", link); Assert.Contains("operation=avatar.reply", link);
-        Assert.Equal("2026-10-10T12:00:00", page.QuerySelector("input[name=from]")!.GetAttribute("value"));
+        var report = Assert.IsType<AvatarUsageReport>(await response.Content.ReadFromJsonAsync<AvatarUsageReport>());
+        var row = Assert.Single(report.Entries);
+        Assert.Equal(From.AddMinutes(1), row.StartedAt);
+        Assert.Equal(Session.ToString(), row.SessionId);
+        Assert.Equal(new AvatarUsageFilter(From, From.AddHours(1), "admin", "openai", "reply-model", "avatar.reply",
+            Session.ToString()), report.Filter);
     }
 
     private static Guid AddReply(GlosifyContext db, string model, int? input, int? output, int? total, decimal credits, int minute, string user = "admin", Guid? session = null)

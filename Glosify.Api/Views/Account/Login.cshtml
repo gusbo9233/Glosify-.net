@@ -1,0 +1,22 @@
+@model LoginViewModel
+@{
+    Layout = "~/Views/Shared/_GlosifyLayout.cshtml";
+    ViewData["Title"] = Text["Auth.LoginTitle"];
+
+}
+
+<main class="auth-shell">
+    <div class="brand-stack">
+
+        <h1><a href="/">GlobeGlotter</a></h1>
+        <p class="brand-tagline">@Text["Auth.BrandTagline"]</p>
+    </div>
+
+    <partial name="_LoginForm" model="Model" />
+
+    <nav class="legal-links" aria-label="@Text["Legal.Label"]">
+        <a href="/privacy">@Text["Legal.PrivacyPolicy"]</a>
+        <a href="/terms">@Text["Legal.TermsOfService"]</a>
+        <a href="/support">@Text["Legal.Support"]</a>
+    </nav>
+</main>

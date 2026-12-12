@@ -5,11 +5,7 @@ using Xunit;
 
 namespace Glosify.Tests;
 
-/// <summary>
-/// Guards the page-delivery details a Lighthouse run flagged: an uncompressed
-/// HTML document, web fonts fetched through a chain of requests, and a missing
-/// meta description.
-/// </summary>
+/// <summary>Delivery of authentication pages and the API host’s static assets.</summary>
 public class PageDeliveryTests : IClassFixture<WebApplicationFactory<Program>>
 {
     private readonly WebApplicationFactory<Program> _factory;
@@ -25,42 +21,10 @@ public class PageDeliveryTests : IClassFixture<WebApplicationFactory<Program>>
     });
 
     [Fact]
-    public async Task Transcript_library_links_to_public_setup_guide_and_store()
+    public async Task Client_and_server_sources_are_private()
     {
         var client = CreateClient();
-        const string store = "https://chromewebstore.google.com/detail/globeglotter-live-subtitl/edcgopkkphcbdnmngajjjhkdmlielalc";
-        var parser = new HtmlParser();
-        var library = await parser.ParseDocumentAsync(await client.GetStringAsync("/Transcripts"));
-        Assert.NotNull(library.QuerySelector("a[href='/Transcripts/Guide']"));
-        Assert.NotNull(library.QuerySelector($"a[href='{store}']"));
-        var guide = await parser.ParseDocumentAsync(await client.GetStringAsync("/Transcripts/Guide"));
-        Assert.NotNull(guide.QuerySelector($"a[href='{store}']"));
-        Assert.NotNull(guide.QuerySelector("article a[href='/Transcripts']"));
-        Assert.Equal(8, guide.QuerySelectorAll("article section h2").Length);
-        Assert.DoesNotContain("Transcripts.Guide.", guide.Body!.TextContent);
-    }
-
-    [Fact]
-    public async Task Generated_module_dependencies_are_served_and_sources_are_private()
-    {
-        var client = CreateClient();
-        var pending = new Queue<string>(["/js/assistant.js", "/js/book-reader.js", "/js/avatar/avatar.js"]);
-        var visited = new HashSet<string>(StringComparer.Ordinal);
-        while (pending.TryDequeue(out var path))
-        {
-            if (!visited.Add(path)) continue;
-            var response = await client.GetAsync(path);
-            response.EnsureSuccessStatusCode();
-            Assert.Contains("javascript", response.Content.Headers.ContentType?.MediaType ?? "", StringComparison.Ordinal);
-            var script = await response.Content.ReadAsStringAsync();
-            foreach (Match match in Regex.Matches(script, "(?:from\\s*|import\\s*)[\"']([^\"']+\\.js)[\"']", RegexOptions.CultureInvariant))
-            {
-                var dependency = new Uri(new Uri("http://localhost" + path), match.Groups[1].Value);
-                pending.Enqueue(dependency.AbsolutePath);
-            }
-        }
-        Assert.Contains("/js/avatar/scene.min.js", visited);
-        foreach (var path in new[] { "/Frontend/assistant/state.ts", "/Frontend/package.json", "/js/avatar/scene.source.js" })
+        foreach (var path in new[] { "/engines/assistant/state.ts", "/src/components/shell.tsx", "/Glosify.Web/package.json", "/js/avatar/scene.source.js", "/Program.cs" })
         {
             var response = await client.GetAsync(path);
             Assert.Contains(response.StatusCode, new[] { System.Net.HttpStatusCode.NotFound, System.Net.HttpStatusCode.Found });
@@ -70,7 +34,7 @@ public class PageDeliveryTests : IClassFixture<WebApplicationFactory<Program>>
     }
 
     [Theory]
-    [InlineData("/")]
+    [InlineData("/Account/Register")]
     [InlineData("/login")]
     public async Task Pages_are_compressed_for_clients_that_accept_it(string url)
     {
@@ -86,7 +50,7 @@ public class PageDeliveryTests : IClassFixture<WebApplicationFactory<Program>>
     }
 
     [Theory]
-    [InlineData("/")]
+    [InlineData("/Account/Register")]
     [InlineData("/login")]
     public async Task Pages_describe_themselves_for_search_results(string url)
     {
@@ -98,43 +62,22 @@ public class PageDeliveryTests : IClassFixture<WebApplicationFactory<Program>>
     }
 
     [Theory]
-    [InlineData("/")]
+    [InlineData("/Account/Register")]
     [InlineData("/login")]
-    public async Task Pages_request_every_web_font_up_front_from_the_head(string url)
+    public async Task Authentication_pages_have_no_third_party_font_dependencies(string url)
     {
         var document = await GetDocumentAsync(url);
-
-        var fontStylesheets = document.QuerySelectorAll("head link[rel='stylesheet']")
-            .Select(link => link.GetAttribute("href") ?? string.Empty)
-            .Where(href => href.Contains("fonts.googleapis.com", StringComparison.OrdinalIgnoreCase))
-            .ToArray();
-
-        // Text and icons are two requests, not a chain, and not one request:
-        // they need different font-display behavior.
-        Assert.Equal(2, fontStylesheets.Length);
-        var text = Assert.Single(fontStylesheets, href => href.Contains("family=Lora", StringComparison.Ordinal));
-        Assert.Contains("family=Plus+Jakarta+Sans", text, StringComparison.Ordinal);
-        Assert.Contains("display=swap", text, StringComparison.Ordinal);
-
-        var icons = Assert.Single(
-            fontStylesheets,
-            href => href.Contains("family=Material+Symbols+Outlined", StringComparison.Ordinal));
-        Assert.Contains("icon_names=", icons, StringComparison.Ordinal);
-        Assert.Contains("display=block", icons, StringComparison.Ordinal);
-
-        var preconnects = document.QuerySelectorAll("link[rel='preconnect']")
-            .Select(link => link.GetAttribute("href") ?? string.Empty)
-            .ToArray();
-
-        Assert.Contains("https://fonts.googleapis.com", preconnects);
-        Assert.Contains("https://fonts.gstatic.com", preconnects);
+        var links = document.QuerySelectorAll("link[rel=stylesheet]");
+        Assert.StartsWith("/auth.css?v=", Assert.Single(links).GetAttribute("href"));
+        Assert.Empty(document.QuerySelectorAll("link[href*='fonts.googleapis.com'], link[href*='fonts.gstatic.com']"));
+        Assert.Empty(document.QuerySelectorAll(".material-symbols-outlined"));
     }
 
     [Fact]
     public async Task Fingerprinted_assets_are_cached_forever_rather_than_revalidated()
     {
         var client = CreateClient();
-        var document = await GetDocumentAsync("/");
+        var document = await GetDocumentAsync("/login");
 
         var assets = document.QuerySelectorAll("link[rel='stylesheet'], script[src]")
             .Select(element => element.GetAttribute("href") ?? element.GetAttribute("src") ?? string.Empty)
@@ -183,20 +126,20 @@ public class PageDeliveryTests : IClassFixture<WebApplicationFactory<Program>>
         // has, so the response it does return must not be cached under that URL.
         var client = CreateClient();
 
-        var response = await client.GetAsync("/css/site.css?v=Sn4CIzuZjNBTMPGXvxjGWA0ZFyCX4Wg8dJDBaLLGSNo");
+        var response = await client.GetAsync("/auth.css?v=Sn4CIzuZjNBTMPGXvxjGWA0ZFyCX4Wg8dJDBaLLGSNo");
 
         response.EnsureSuccessStatusCode();
         Assert.True(response.Headers.CacheControl?.NoCache);
     }
 
     [Fact]
-    public async Task Site_stylesheet_does_not_chain_a_font_request_behind_itself()
+    public async Task Auth_stylesheet_does_not_chain_a_font_request_behind_itself()
     {
         var client = CreateClient();
 
-        var css = await client.GetStringAsync("/css/site.css");
+        var css = await client.GetStringAsync("/auth.css");
 
-        // An @import is a request the browser can only start once site.css has
+        // An @import is a request the browser can only start once auth.css has
         // arrived, which is exactly the serialization the font <link> avoids.
         var withoutComments = Regex.Replace(css, @"/\*.*?\*/", string.Empty, RegexOptions.Singleline);
         Assert.DoesNotContain("@import", withoutComments, StringComparison.OrdinalIgnoreCase);

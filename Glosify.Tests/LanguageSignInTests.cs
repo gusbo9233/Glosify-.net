@@ -1,4 +1,6 @@
 using System.Net;
+using System.Net.Http.Json;
+using Glosify.Contracts;
 using AngleSharp.Html.Parser;
 using Glosify.Data;
 using Glosify.Models.Entities;
@@ -35,7 +37,7 @@ public sealed class LanguageSignInTests
 
         // A later choice must survive the next login, without replaying the old guest cookie.
         await SelectAsync(client, "French");
-        var token = await TokenAsync(client, "/");
+        var token = (await client.GetFromJsonAsync<RequestToken>("/api/web/session/antiforgery"))!.Token;
         var logout = await client.PostAsync("/Account/Logout", Form(token));
         Assert.Equal(HttpStatusCode.Redirect, logout.StatusCode);
         await LoginAsync(client, dialog);
@@ -89,7 +91,7 @@ public sealed class LanguageSignInTests
         await LoginAsync(client, dialog: false);
         client.DefaultRequestHeaders.Add("Cookie", "glosify.guest-language=Ukrainian");
 
-        var token = await TokenAsync(client, "/");
+        var token = (await client.GetFromJsonAsync<RequestToken>("/api/web/session/antiforgery"))!.Token;
         var response = await client.PostAsync("/display-language", Form(token, ("culture", "sv-SE"), ("returnUrl", "/")));
 
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
@@ -137,9 +139,11 @@ public sealed class LanguageSignInTests
 
     private static async Task SelectAsync(HttpClient client, string language)
     {
-        var token = await TokenAsync(client, "/Languages");
-        var response = await client.PostAsync("/Languages/Select", Form(token, ("language", language)));
-        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+        await client.SetWebAntiforgeryAsync();
+        var response = await client.PutAsJsonAsync("/api/web/languages", new LanguageSelection(language));
+        client.DefaultRequestHeaders.Remove("RequestVerificationToken");
+        response.EnsureSuccessStatusCode();
+        Assert.Equal(language, (await response.Content.ReadFromJsonAsync<LanguageOption>())!.Name);
     }
 
     private static async Task LoginAsync(HttpClient client, bool dialog)
@@ -154,8 +158,7 @@ public sealed class LanguageSignInTests
     private static async Task AssertPickerAndAssistantAsync(AvatarFixture app, HttpClient client, string name, string code)
     {
         await AssertPickerAsync(client, name);
-        var page = new HtmlParser().ParseDocument(await client.GetStringAsync("/"));
-        Assert.Equal(code, page.QuerySelector("[data-assistant-panel]")!.GetAttribute("data-learning-language-code"));
+        Assert.Equal(code, (await client.SessionAsync()).Language?.Code);
         // The worker has a fresh DI scope and no HTTP request or browser cookies.
         using var scope = app.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<GlosifyContext>();
@@ -171,9 +174,9 @@ public sealed class LanguageSignInTests
 
     private static async Task AssertPickerAsync(HttpClient client, string language)
     {
-        var page = new HtmlParser().ParseDocument(await client.GetStringAsync("/"));
-        Assert.Equal(QuizLanguageCatalog.Find(language)!.Flag,
-            page.QuerySelector(".language-context-pill .language-context-flag")!.TextContent.Trim());
+        var selection = (await client.SessionAsync()).Language;
+        Assert.Equal(language, selection?.Name);
+        Assert.Equal(QuizLanguageCatalog.Find(language)!.Flag, selection!.Flag);
     }
 
     private static async Task<string> TokenAsync(HttpClient client, string path)

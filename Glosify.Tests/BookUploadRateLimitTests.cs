@@ -105,15 +105,18 @@ public sealed class BookUploadRateLimitTests
         Assert.True(anotherUser.IsAcquired);
     }
 
-    [Fact]
-    public async Task EleventhCheckoutCreationWithinWindow_IsRejectedPerUser()
+    [Theory]
+    [InlineData("/api/web/payments/checkout")]
+    [InlineData("/Payments/CreateCheckoutSession")]
+    [InlineData("/api/web/Payments/Checkout/")]
+    public async Task EleventhCheckoutCreationWithinWindow_IsRejectedPerUser(string path)
     {
         using var services = new ServiceCollection()
             .AddLogging()
             .AddGlosifyRateLimiting()
             .BuildServiceProvider();
         var limiter = services.GetRequiredService<IOptions<RateLimiterOptions>>().Value.GlobalLimiter!;
-        var context = CreateContext("/Payments/CreateCheckoutSession", "user-1");
+        var context = CreateContext(path, "user-1");
 
         for (var attempt = 0; attempt < 10; attempt++)
         {
@@ -121,11 +124,11 @@ public sealed class BookUploadRateLimitTests
             Assert.True(lease.IsAcquired);
         }
 
-        using var rejected = await limiter.AcquireAsync(context, 1);
+        using var rejected = await limiter.AcquireAsync(CreateContext("/api/web/payments/checkout", "user-1"), 1);
         Assert.False(rejected.IsAcquired);
 
         using var anotherUser = await limiter.AcquireAsync(
-            CreateContext("/Payments/CreateCheckoutSession", "user-2"),
+            CreateContext(path, "user-2"),
             1);
         Assert.True(anotherUser.IsAcquired);
     }

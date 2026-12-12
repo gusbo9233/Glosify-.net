@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const source = readFileSync(new URL('../Glosify/wwwroot/lib/pdfjs/pdf.min.mjs', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../Glosify.Api/wwwroot/lib/pdfjs/pdf.min.mjs', import.meta.url), 'utf8');
 for (const [name, next] of [
     ['PDFFetchStreamReader', 'PDFFetchStreamRangeReader'],
     ['PDFFetchStreamRangeReader', 'NetworkManager'],

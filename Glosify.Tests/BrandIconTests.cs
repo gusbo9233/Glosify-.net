@@ -7,8 +7,8 @@ public sealed class BrandIconTests
 {
     public static TheoryData<string, int> PngIcons => new()
     {
-        { "Glosify/wwwroot/images/favicon-16x16.png", 16 },
-        { "Glosify/wwwroot/images/favicon-32x32.png", 32 },
+        { "Glosify.Api/wwwroot/images/favicon-16x16.png", 16 },
+        { "Glosify.Api/wwwroot/images/favicon-32x32.png", 32 },
         { "Glosify.LiveSubtitles.Extension/icons/icon16.png", 16 },
         { "Glosify.LiveSubtitles.Extension/icons/icon32.png", 32 },
         { "Glosify.LiveSubtitles.Extension/icons/icon48.png", 48 },
@@ -31,25 +31,22 @@ public sealed class BrandIconTests
     }
 
     [Fact]
-    public void Shared_layouts_reference_each_versioned_favicon_format()
+    public void Auth_layout_references_each_versioned_favicon_format()
     {
-        var sharedViews = Path.Combine(RepositoryRoot(), "Glosify", "Views", "Shared");
+        var sharedViews = Path.Combine(RepositoryRoot(), "Glosify.Api", "Views", "Shared");
 
-        foreach (var layoutName in new[] { "_AppLayout.cshtml", "_GlosifyLayout.cshtml" })
-        {
-            var markup = File.ReadAllText(Path.Combine(sharedViews, layoutName));
+        var markup = File.ReadAllText(Path.Combine(sharedViews, "_GlosifyLayout.cshtml"));
 
-            Assert.Contains("<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"~/images/favicon-32x32.png\" asp-append-version=\"true\" />", markup, StringComparison.Ordinal);
-            Assert.Contains("<link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"~/images/favicon-16x16.png\" asp-append-version=\"true\" />", markup, StringComparison.Ordinal);
-            Assert.Contains("<link rel=\"shortcut icon\" type=\"image/x-icon\" href=\"~/favicon.ico\" asp-append-version=\"true\" />", markup, StringComparison.Ordinal);
-            Assert.DoesNotContain("favicon.svg", markup, StringComparison.Ordinal);
-        }
+        Assert.Contains("<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"~/images/favicon-32x32.png\" asp-append-version=\"true\" />", markup, StringComparison.Ordinal);
+        Assert.Contains("<link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"~/images/favicon-16x16.png\" asp-append-version=\"true\" />", markup, StringComparison.Ordinal);
+        Assert.Contains("<link rel=\"shortcut icon\" type=\"image/x-icon\" href=\"~/favicon.ico\" asp-append-version=\"true\" />", markup, StringComparison.Ordinal);
+        Assert.DoesNotContain("favicon.svg", markup, StringComparison.Ordinal);
     }
 
     [Fact]
     public void Favicon_ico_contains_16_and_32_pixel_images()
     {
-        var bytes = File.ReadAllBytes(Path.Combine(RepositoryRoot(), "Glosify", "wwwroot", "favicon.ico"));
+        var bytes = File.ReadAllBytes(Path.Combine(RepositoryRoot(), "Glosify.Api", "wwwroot", "favicon.ico"));
 
         Assert.Equal(0, BinaryPrimitives.ReadUInt16LittleEndian(bytes.AsSpan(0, 2)));
         Assert.Equal(1, BinaryPrimitives.ReadUInt16LittleEndian(bytes.AsSpan(2, 2)));

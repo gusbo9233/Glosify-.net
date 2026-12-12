@@ -12,7 +12,7 @@ export default [
       '**/coverage/**',
       '**/dist/**',
       '**/*.min.js',
-      'Glosify/wwwroot/js/**',
+      'Glosify.Api/wwwroot/js/**',
       'Glosify.ClientTests/build/**',
     ],
   },

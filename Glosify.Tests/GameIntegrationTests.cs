@@ -117,13 +117,15 @@ public sealed class GameIntegrationTests
             await db.SaveChangesAsync();
         }
         fixture.SignIn(client,"learner","stamp");
-        var denied = await client.GetAsync("/Admin/GameUsage");
-        Assert.Equal(HttpStatusCode.Redirect,denied.StatusCode); Assert.Equal("/Home/Error",denied.Headers.Location!.AbsolutePath);
+        var denied = await client.GetAsync("/api/web/admin/game");
+        await denied.AssertProblemAsync(HttpStatusCode.Forbidden);
         fixture.SignIn(client,"admin","stamp");
-        var response = await client.GetAsync("/Admin/GameUsage?from=" + Uri.EscapeDataString(start.ToString("O")));
+        var response = await client.GetAsync("/api/web/admin/game?from=" + Uri.EscapeDataString(start.ToString("O")));
         Assert.Equal(HttpStatusCode.OK,response.StatusCode);
-        var html = await response.Content.ReadAsStringAsync();
-        Assert.Contains("90 active seconds",html); Assert.Contains("$0.001000",html); Assert.Contains("starting-location",html);
+        var report = Assert.IsType<Glosify.Contracts.GameUsageReport>(await response.Content.ReadFromJsonAsync<Glosify.Contracts.GameUsageReport>());
+        Assert.Equal(90m, report.ActiveSeconds);
+        Assert.Equal(.001m, report.EstimatedUsd);
+        Assert.Equal("starting-location", Assert.Single(report.Breakdown).Operation);
     }
     [Fact] public void PricingSeparatesDecisionsFromResponsesAndPreservesUnknowns()
     {

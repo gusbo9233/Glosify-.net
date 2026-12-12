@@ -1,3 +1,4 @@
+using Glosify.Contracts;
 using System.Security.Claims;
 using Glosify.Controllers;
 using Glosify.Data;
@@ -32,6 +33,7 @@ public sealed class QuizContentSelectionTests
         var quizzes = new QuizService(db, new CookieLanguageContext(new HttpContextAccessor()), null!);
         var words = new WordService(db, null!);
         var typing = new TypingQuizService(db);
+        var settings = new PracticeStart(quizId, 2, ItemType: requestedType, SelectedWordIds: "word-1");
         string? selection;
         string itemType;
         string answer;
@@ -40,9 +42,9 @@ public sealed class QuizContentSelectionTests
         {
             var sessions = new TypingSessionService(cache, typing, registry);
             var controller = Authenticate(new TypingQuizController(quizzes, typing, sessions, null!));
-            var redirect = Assert.IsType<RedirectToActionResult>(await controller.Index(quizId, 2,
-                practiceItemType: requestedType, selectedWordIds: "word-1"));
-            var session = sessions.FindSession(Assert.IsType<string>(redirect.RouteValues!["sessionId"]), "user");
+            var step = Assert.IsType<PracticeStep>((await controller.Start(settings)).Value);
+            Assert.Null(step.Answer);
+            var session = sessions.FindSession(step.SessionId, "user");
             Assert.NotNull(session);
             selection = session.SelectedWordIds;
             itemType = session.PracticeItemType;
@@ -53,14 +55,13 @@ public sealed class QuizContentSelectionTests
         {
             var sessions = new FlashcardSessionService(cache, registry);
             var controller = Authenticate(new FlashcardQuizController(quizzes, words, sessions, null!));
-            var view = Assert.IsType<ViewResult>(await controller.Index(quizId, 2,
-                practiceItemType: requestedType, selectedWordIds: "word-1"));
-            var model = Assert.IsType<FlashcardQuizViewModel>(view.Model);
-            selection = model.SelectedWordIds;
-            itemType = model.PracticeItemType;
-            Assert.NotNull(model.CurrentCard);
-            answer = model.CurrentCard.Answer;
-            count = model.TotalCards;
+            var model = Assert.IsType<PracticeStep>((await controller.Start(settings)).Value);
+            selection = model.Settings.SelectedWordIds;
+            itemType = model.Settings.ItemType;
+            Assert.Null(model.Answer);
+            var revealed = Assert.IsType<OkObjectResult>(await controller.Reveal(model.SessionId, 0));
+            answer = Assert.IsType<PracticeStep>(revealed.Value).Answer!;
+            count = model.Total;
         }
         Assert.Equal(sentences ? PracticeItemType.Sentences : PracticeItemType.Words, itemType);
         Assert.Equal(sentences ? null : "word-1", selection);
@@ -70,25 +71,14 @@ public sealed class QuizContentSelectionTests
     }
 
     [Theory]
-    [InlineData("typing", "Spanish", null)]
-    [InlineData("flashcards", "Spanish", null)]
-    [InlineData("typing", "Freestyle", "word-1")]
-    [InlineData("flashcards", "Freestyle", "word-1")]
-    public async Task SettingsRedirectCarriesOnlyCompatibleSelection(string mode, string language, string? expected)
+    [InlineData("Spanish", null)]
+    [InlineData("Freestyle", "word-1")]
+    public void StartRequestCarriesOnlyCompatibleSelection(string language, string? expected)
     {
-        await using var db = CreateContext();
-        var quizId = await SeedAsync(db, language);
-        var languageContext = new CookieLanguageContext(new HttpContextAccessor());
-        var controller = Authenticate(new QuizController(new QuizService(db, languageContext, null!),
-            null!, new WordService(db, null!), null!, languageContext));
-        var result = Assert.IsType<RedirectToActionResult>(await controller.Start(new QuizSessionSettings
-        {
-            QuizId = quizId, Mode = mode, WordCount = 2,
-            PracticeItemType = PracticeItemType.Sentences, SelectedWordIds = "word-1"
-        }));
-        Assert.Equal(expected, result.RouteValues!["selectedWordIds"]);
-        Assert.Equal(language == "Freestyle" ? "words" : "sentences", result.RouteValues["practiceItemType"]);
-        Assert.Equal(mode == "typing" ? "TypingQuiz" : "FlashcardQuiz", result.ControllerName);
+        var settings = new PracticeStart(Guid.NewGuid(), 2, ItemType: PracticeItemType.Sentences,
+            SelectedWordIds: "word-1").Normalize(language);
+        Assert.Equal(expected, settings.SelectedWordIds);
+        Assert.Equal(language == "Freestyle" ? "words" : "sentences", settings.ItemType);
     }
 
     [Fact]
@@ -102,7 +92,7 @@ public sealed class QuizContentSelectionTests
         Assert.All(result.Words, word => Assert.StartsWith("Sentence ", word.Answer));
     }
 
-    private static T Authenticate<T>(T controller) where T : Controller
+    private static T Authenticate<T>(T controller) where T : ControllerBase
     {
         controller.ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext
         {

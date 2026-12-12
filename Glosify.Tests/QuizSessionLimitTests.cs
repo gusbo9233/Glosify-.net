@@ -1,4 +1,6 @@
-using System.ComponentModel.DataAnnotations;
+using System.Net;
+using System.Net.Http.Json;
+using Glosify.Contracts;
 using Glosify.Data;
 using Glosify.Services.Flashcards;
 using Glosify.Services.Quizzes;
@@ -89,19 +91,15 @@ public sealed class QuizSessionLimitTests
     [InlineData(1000, true)]
     [InlineData(1001, false)]
     [InlineData(0, false)]
-    public void SettingsValidateTheSupportedSessionSize(int count, bool expected)
+    public async Task SettingsValidateTheSupportedSessionSize(int count, bool expected)
     {
-        var settings = new QuizSessionSettings { WordCount = count };
-        Assert.Equal(expected, Validator.TryValidateObject(settings, new ValidationContext(settings), [], true));
-    }
-
-    [Fact]
-    public void AllPresentationCapsOnlyCountsBeyondTheSessionLimit()
-    {
-        var presentation = QuizSettingsPresentation.Create(null, 1500, 201, 1000, "Quiz", "English", "Polish", "Words");
-        Assert.Equal(new QuizSettingsLengthOption(1000, 201, true), presentation.AllLength);
-        Assert.Equal(new QuizSettingsLengthOption(10, 10, false), presentation.QuickLength);
-        Assert.Equal(new QuizSettingsLengthOption(20, 20, false), presentation.StandardLength);
+        using var app = new AvatarFixture();
+        using var client = await app.Client("learner");
+        await app.Antiforgery(client);
+        using var response = await client.PostAsJsonAsync("/api/web/practice/flashcards",
+            new PracticeStart(Guid.NewGuid(), count));
+        // A valid request reaches the ownership lookup for this nonexistent quiz.
+        await response.AssertProblemAsync(expected ? HttpStatusCode.NotFound : HttpStatusCode.BadRequest);
     }
 
     private static GlosifyContext CreateContext() => new(new DbContextOptionsBuilder<GlosifyContext>()

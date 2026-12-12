@@ -1,3 +1,4 @@
+using Glosify.Contracts;
 using System.Collections;
 using System.Security.Claims;
 using Glosify.Controllers;
@@ -38,14 +39,14 @@ public sealed class FlashcardResponseConcurrencyTests
         var reachedRating = false;
         // Ownership checks enumerate the cards; response construction indexes them.
         // Pause that read until the rating finishes or waits on the session lock.
-        var cards = new ObservedCards(card, () =>
+        var started = service.StartSession("user", quiz.Id, quiz.Name, "English", "Polish", 1, [card]);
+        var cards = new ObservedCards(started.Cards[0], () =>
         {
             renderReached.Set();
             reachedRating = ratingAttempting.Wait(TimeSpan.FromSeconds(5)) && SpinWait.SpinUntil(() => ratingFinished.IsSet
                 || (rating!.ThreadState & ThreadState.WaitSleepJoin) != 0, TimeSpan.FromSeconds(5));
         });
-        var session = service.StartSession("user", quiz.Id, quiz.Name, "English", "Polish", 1, [card])
-            with { Cards = cards };
+        var session = started with { Cards = cards };
         service.SaveSession(session);
         rating = new Thread(() =>
         {
@@ -72,13 +73,14 @@ public sealed class FlashcardResponseConcurrencyTests
         Assert.True(reachedRating);
         Assert.Null(ratingFailure);
         Assert.Equal(1, session.CurrentIndex);
-        var model = Assert.IsType<FlashcardQuizViewModel>(Assert.IsType<ViewResult>(response).Model);
-        Assert.NotNull(model.CurrentCard);
-        Assert.Equal(0, model.CurrentIndex);
-        Assert.Equal(0, model.CompletedCards);
-        Assert.Equal(0, model.RememberedCount);
-        Assert.True(model.IsAnswerRevealed);
-        Assert.False(model.IsComplete);
+        var model = Assert.IsType<PracticeStep>(Assert.IsType<OkObjectResult>(response).Value);
+        Assert.Equal("House", model.Prompt);
+        Assert.Equal("Dom", model.Answer);
+        Assert.Equal(0, model.Index);
+        Assert.Equal(0, model.Correct);
+        Assert.Equal(0, model.Incorrect);
+        Assert.Equal(0, model.Skipped);
+        Assert.Equal(1, model.Total);
     }
 
     private sealed class ObservedCards(FlashcardCardData card, Action onResponseRead) : IReadOnlyList<FlashcardCardData>

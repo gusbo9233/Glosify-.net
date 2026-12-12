@@ -1,0 +1,2052 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="DisplayLanguage.Label" xml:space="preserve">
+    <value>显示语言</value>
+  </data>
+  <data name="DisplayLanguage.Submit" xml:space="preserve">
+    <value>更改语言</value>
+  </data>
+  <data name="Common.English" xml:space="preserve">
+    <value>英语</value>
+  </data>
+  <data name="Common.Swedish" xml:space="preserve">
+    <value>瑞典语</value>
+  </data>
+  <data name="Common.LogIn" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Common.LogOut" xml:space="preserve">
+    <value>退出登录</value>
+  </data>
+  <data name="Common.Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Common.Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Common.Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="Common.Back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>上一页</value>
+  </data>
+  <data name="Layout.MetaDescription" xml:space="preserve">
+    <value>GlobeGlotter 将你读到的内容转化为可用词汇：从书籍和转录稿中创建单词列表，用测验和抽认卡练习，然后与 AI 对话伙伴开口练习。</value>
+  </data>
+  <data name="Layout.AuthMetaDescription" xml:space="preserve">
+    <value>登录 GlobeGlotter，从你读到的内容中构建词汇，用测验练习，并与 AI 对话伙伴开口练习。</value>
+  </data>
+  <data name="Layout.PremiumLearner" xml:space="preserve">
+    <value>高级学习者</value>
+  </data>
+  <data name="Layout.SearchPlaceholder" xml:space="preserve">
+    <value>你想学习什么？</value>
+  </data>
+  <data name="Layout.Notifications" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="Layout.GetCredits" xml:space="preserve">
+    <value>获取积分</value>
+  </data>
+  <data name="Layout.SignedInAs" xml:space="preserve">
+    <value>登录身份</value>
+  </data>
+  <data name="Layout.SignedIn" xml:space="preserve">
+    <value>已登录</value>
+  </data>
+  <data name="Layout.PrimaryNavigation" xml:space="preserve">
+    <value>主导航</value>
+  </data>
+  <data name="Nav.LanguageSelector" xml:space="preserve">
+    <value>语言选择器</value>
+  </data>
+  <data name="Nav.Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Nav.Home" xml:space="preserve">
+    <value>首页</value>
+  </data>
+  <data name="Nav.Explore" xml:space="preserve">
+    <value>探索</value>
+  </data>
+  <data name="Nav.Books" xml:space="preserve">
+    <value>书籍</value>
+  </data>
+  <data name="Nav.Transcripts" xml:space="preserve">
+    <value>转录稿</value>
+  </data>
+  <data name="Nav.Quizzes" xml:space="preserve">
+    <value>测验</value>
+  </data>
+  <data name="Languages.ModeTitle" xml:space="preserve"><value>选择学习模式</value></data>
+  <data name="Languages.ModeTagline" xml:space="preserve"><value>学习一门语言，或为任意主题创建测验。</value></data>
+  <data name="Languages.CurrentMode" xml:space="preserve"><value>当前使用 {0}</value></data>
+  <data name="Languages.ModeFind" xml:space="preserve"><value>查找模式或语言</value></data>
+  <data name="Languages.ModeSearchPlaceholder" xml:space="preserve"><value>搜索模式和语言</value></data>
+  <data name="Languages.ModeCount" xml:space="preserve"><value>{0} 个模式和语言</value></data>
+  <data name="Languages.ModeCountOne" xml:space="preserve"><value>{0} 个模式或语言</value></data>
+  <data name="Languages.ModeNone" xml:space="preserve"><value>没有匹配的模式或语言</value></data>
+  <data name="Languages.ModeNoneHelp" xml:space="preserve"><value>试试主题、语言名称或代码。</value></data>
+  <data name="Languages.Title" xml:space="preserve">
+    <value>语言选择器</value>
+  </data>
+  <data name="Languages.Tagline" xml:space="preserve">
+    <value>今天你想与哪种语言产生共鸣？</value>
+  </data>
+  <data name="Languages.Current" xml:space="preserve">
+    <value>当前学习 {0}</value>
+  </data>
+  <data name="Languages.Find" xml:space="preserve">
+    <value>查找语言</value>
+  </data>
+  <data name="Languages.SearchPlaceholder" xml:space="preserve">
+    <value>按英语名称、母语名称或代码搜索</value>
+  </data>
+  <data name="Languages.Count" xml:space="preserve">
+    <value>{0} 种语言</value>
+  </data>
+  <data name="Languages.None" xml:space="preserve">
+    <value>没有匹配的语言</value>
+  </data>
+  <data name="Languages.NoneHelp" xml:space="preserve">
+    <value>试试英语名称、母语名称或语言代码。</value>
+  </data>
+  <data name="Languages.Pick" xml:space="preserve">
+    <value>选择语言</value>
+  </data>
+  <data name="Assistant.Title" xml:space="preserve">
+    <value>助手</value>
+  </data>
+  <data name="Assistant.Empty" xml:space="preserve">
+    <value>在 GlobeGlotter 的任何地方都可以寻求帮助。</value>
+  </data>
+  <data name="Assistant.Placeholder" xml:space="preserve">
+    <value>向助手提问...</value>
+  </data>
+  <data name="Assistant.Workspace" xml:space="preserve">
+    <value>助手工作区</value>
+  </data>
+  <data name="Assistant.Chat" xml:space="preserve">
+    <value>聊天</value>
+  </data>
+  <data name="Assistant.Chats" xml:space="preserve">
+    <value>聊天</value>
+  </data>
+  <data name="Assistant.NewChat" xml:space="preserve">
+    <value>新聊天</value>
+  </data>
+  <data name="Assistant.Close" xml:space="preserve">
+    <value>关闭助手</value>
+  </data>
+  <data name="Assistant.QuizContext" xml:space="preserve">
+    <value>测验上下文</value>
+  </data>
+  <data name="Assistant.NoQuiz" xml:space="preserve">
+    <value>未选择测验</value>
+  </data>
+  <data name="Assistant.ReadingMaterial" xml:space="preserve">
+    <value>阅读材料</value>
+  </data>
+  <data name="Assistant.NoMaterial" xml:space="preserve">
+    <value>未选择材料</value>
+  </data>
+  <data name="Assistant.Picture" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="Assistant.Send" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="Assistant.PreviousChats" xml:space="preserve">
+    <value>历史聊天</value>
+  </data>
+  <data name="Assistant.NoChats" xml:space="preserve">
+    <value>暂无已保存的聊天。</value>
+  </data>
+  <data name="Quiz.FlashcardsTitle" xml:space="preserve">
+    <value>抽认卡测验</value>
+  </data>
+  <data name="Quiz.TypingTitle" xml:space="preserve">
+    <value>输入测验</value>
+  </data>
+  <data name="Quiz.RevealRate" xml:space="preserve">
+    <value>显示答案，评分记忆情况，然后继续。</value>
+  </data>
+  <data name="Quiz.BackWords" xml:space="preserve">
+    <value>返回单词</value>
+  </data>
+  <data name="Quiz.SessionComplete" xml:space="preserve">
+    <value>本轮完成</value>
+  </data>
+  <data name="Quiz.Remembered" xml:space="preserve">
+    <value>已记住</value>
+  </data>
+  <data name="Quiz.ReviewAgain" xml:space="preserve">
+    <value>再复习一次</value>
+  </data>
+  <data name="Quiz.Skipped" xml:space="preserve">
+    <value>已跳过</value>
+  </data>
+  <data name="Quiz.Restart" xml:space="preserve">
+    <value>重新开始整个测验</value>
+  </data>
+  <data name="Quiz.PracticeAgain" xml:space="preserve">
+    <value>只重做答错的题目</value>
+  </data>
+  <data name="Quiz.PlayPronunciation" xml:space="preserve">
+    <value>播放 {0} 的发音</value>
+  </data>
+  <data name="Quiz.RevealAnswer" xml:space="preserve">
+    <value>显示 {0} 的答案</value>
+  </data>
+  <data name="Quiz.Again" xml:space="preserve">
+    <value>再来一次</value>
+  </data>
+  <data name="Quiz.Good" xml:space="preserve">
+    <value>不错</value>
+  </data>
+  <data name="Quiz.Easy" xml:space="preserve">
+    <value>简单</value>
+  </data>
+  <data name="Quiz.SwipeHint" xml:space="preserve">
+    <value>向右滑表示不错，向左滑表示再来一次</value>
+  </data>
+  <data name="Quiz.Skip" xml:space="preserve">
+    <value>跳过</value>
+  </data>
+  <data name="Quiz.ShowAnswer" xml:space="preserve">
+    <value>显示答案</value>
+  </data>
+  <data name="Quiz.Reset" xml:space="preserve">
+    <value>重新开始整个测验</value>
+  </data>
+  <data name="Quiz.NoneYet" xml:space="preserve">
+    <value>尚无{0}</value>
+  </data>
+  <data name="Quiz.AddThenStart" xml:space="preserve">
+    <value>先将{0}添加到测验中，然后从该测验开始{1}会话。</value>
+  </data>
+  <data name="Quiz.TypeInstruction" xml:space="preserve">
+    <value>请输入{2}提示中的完整{0}{1}。</value>
+  </data>
+  <data name="Quiz.CheckAnswer" xml:space="preserve">
+    <value>检查答案</value>
+  </data>
+  <data name="Quiz.PlayPronunciationGeneric" xml:space="preserve">
+    <value>播放发音</value>
+  </data>
+  <data name="Quiz.Answer" xml:space="preserve">
+    <value>答案</value>
+  </data>
+  <data name="Quiz.TypePlaceholder" xml:space="preserve">
+    <value>请输入答案...</value>
+  </data>
+  <data name="Quiz.CorrectAnswer" xml:space="preserve">
+    <value>正确答案</value>
+  </data>
+  <data name="Quiz.Space" xml:space="preserve">
+    <value>空格</value>
+  </data>
+  <data name="Quiz.TypingComplete" xml:space="preserve">
+    <value>输入完成</value>
+  </data>
+  <data name="Quiz.Correct" xml:space="preserve">
+    <value>正确</value>
+  </data>
+  <data name="Quiz.Incorrect" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Quiz.PracticeIncorrect" xml:space="preserve">
+    <value>只重做答错的题目</value>
+  </data>
+  <data name="Quiz.ChangeSettings" xml:space="preserve">
+    <value>更改设置</value>
+  </data>
+  <data name="Transcripts.Title" xml:space="preserve">
+    <value>转录</value>
+  </data>
+  <data name="Transcripts.Eyebrow" xml:space="preserve">
+    <value>实时字幕历史</value>
+  </data>
+  <data name="Transcripts.Saved" xml:space="preserve">
+    <value>已保存的转录</value>
+  </data>
+  <data name="Transcripts.Intro" xml:space="preserve">
+    <value>已保存 {0} 的实时字幕文本。新会话包含原始语音；旧会话仍标记为翻译。</value>
+  </data>
+  <data name="Transcripts.SelectedLanguage" xml:space="preserve">
+    <value>您选择的语言</value>
+  </data>
+  <data name="Transcripts.Updated" xml:space="preserve">
+    <value>已更新</value>
+  </data>
+  <data name="Transcripts.None" xml:space="preserve">
+    <value>暂无已保存的转录</value>
+  </data>
+  <data name="Transcripts.NoneHelp" xml:space="preserve">
+    <value>在开始实时字幕前启用“保存原始语音转录”。</value>
+  </data>
+  <data name="Transcripts.PagesAria" xml:space="preserve">
+    <value>转录页</value>
+  </data>
+  <data name="Common.PageOf" xml:space="preserve">
+    <value>第 {0} 页，共 {1} 页</value>
+  </data>
+  <data name="Home.Title" xml:space="preserve">
+    <value>主页</value>
+  </data>
+  <data name="Home.Coach" xml:space="preserve">
+    <value>学习教练</value>
+  </data>
+  <data name="Home.Kicker" xml:space="preserve">
+    <value>您的语言学习空间</value>
+  </data>
+  <data name="Home.TitleWithLanguage" xml:space="preserve">
+    <value>让 {0} 成为您日常的一部分。</value>
+  </data>
+  <data name="Home.TitleAnonymous" xml:space="preserve">
+    <value>把新单词变成真实对话。</value>
+  </data>
+  <data name="Home.Description" xml:space="preserve">
+    <value>从您阅读的内容中积累词汇，通过针对性练习巩固记忆，再与 AI 对话伙伴开口使用。</value>
+  </data>
+  <data name="Home.StartLearning" xml:space="preserve">
+    <value>开始学习</value>
+  </data>
+  <data name="Home.ChooseLanguage" xml:space="preserve">
+    <value>选择语言</value>
+  </data>
+  <data name="Home.BrowseShared" xml:space="preserve">
+    <value>浏览共享集合</value>
+  </data>
+  <data name="Home.OpenQuizzes" xml:space="preserve">
+    <value>打开我的测验</value>
+  </data>
+  <data name="Home.WaysAria" xml:space="preserve">
+    <value>使用 GlobeGlotter 学习的方式</value>
+  </data>
+  <data name="Home.ReadContext" xml:space="preserve">
+    <value>在语境中阅读</value>
+  </data>
+  <data name="Home.PracticeRecall" xml:space="preserve">
+    <value>练习回忆</value>
+  </data>
+  <data name="Home.LoopAria" xml:space="preserve">
+    <value>从阅读到主动回忆的连贯学习闭环</value>
+  </data>
+  <data name="Home.Discover" xml:space="preserve">
+    <value>发现</value>
+  </data>
+  <data name="Home.Remember" xml:space="preserve">
+    <value>记住</value>
+  </data>
+  <data name="Home.LearningLoop" xml:space="preserve">
+    <value>您的学习循环</value>
+  </data>
+  <data name="Home.TodayMindset" xml:space="preserve">
+    <value>今日心态</value>
+  </data>
+  <data name="Home.SmallSteps" xml:space="preserve">
+    <value>小步前进。真正进步。</value>
+  </data>
+  <data name="Home.QuickStart" xml:space="preserve">
+    <value>快速开始</value>
+  </data>
+  <data name="Home.ChooseNext" xml:space="preserve">
+    <value>选择下一步</value>
+  </data>
+  <data name="Home.LearningLanguage" xml:space="preserve">
+    <value>正在学习 {0}</value>
+  </data>
+  <data name="Home.BuildVocabulary" xml:space="preserve">
+    <value>积累词汇</value>
+  </data>
+  <data name="Home.BuildVocabularyText" xml:space="preserve">
+    <value>创建聚焦词集，收录您真正想用的词。</value>
+  </data>
+  <data name="Home.ConnectedKicker" xml:space="preserve">
+    <value>一个连贯的工作区</value>
+  </data>
+  <data name="Home.ConnectedTitle" xml:space="preserve">
+    <value>从您已经关注的任何内容中学习。</value>
+  </data>
+  <data name="Home.ConnectedText" xml:space="preserve">
+    <value>一本书或一个共享词表，都可以成为您下一次练习的起点。无论接下来去哪儿，词汇都始终伴您左右。</value>
+  </data>
+  <data name="Home.ExploreCollections" xml:space="preserve">
+    <value>探索社区集合</value>
+  </data>
+  <data name="Home.ReadCollect" xml:space="preserve">
+    <value>阅读并收集</value>
+  </data>
+  <data name="Home.ReadCollectText" xml:space="preserve">
+    <value>无需离开页面，即可将 PDF 变成词汇。</value>
+  </data>
+  <data name="Home.ExploreTogether" xml:space="preserve">
+    <value>一起探索</value>
+  </data>
+  <data name="Home.ExploreTogetherText" xml:space="preserve">
+    <value>将公开测验和集合复制到您的库中。</value>
+  </data>
+  <data name="Home.YourTurn" xml:space="preserve">
+    <value>轮到您了</value>
+  </data>
+  <data name="Home.TodayLanguage" xml:space="preserve">
+    <value>今天您会在 {0} 中做什么？</value>
+  </data>
+  <data name="Home.PickFirstWord" xml:space="preserve">
+    <value>选择一种语言，从一个实用单词开始。</value>
+  </data>
+  <data name="Home.ContinueLearning" xml:space="preserve">
+    <value>继续学习</value>
+  </data>
+  <data name="Home.PickLanguage" xml:space="preserve">
+    <value>选择语言</value>
+  </data>
+  <data name="Home.CreateAccount" xml:space="preserve">
+    <value>创建账户</value>
+  </data>
+  <data name="Auth.BrandTagline" xml:space="preserve">
+    <value>Sonic 语言沉浸</value>
+  </data>
+  <data name="Auth.LoginTitle" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Auth.WelcomeBack" xml:space="preserve">
+    <value>欢迎回来</value>
+  </data>
+  <data name="Auth.LoginIntro" xml:space="preserve">
+    <value>请输入您的详细信息以继续学习。</value>
+  </data>
+  <data name="Auth.TrialLabel" xml:space="preserve">
+    <value>试用优惠：</value>
+  </data>
+  <data name="Auth.TrialText" xml:space="preserve">
+    <value>使用 Google 或 Microsoft 登录时可一次性获得 {0} 点数。密码账户不会自动获得试用点数。</value>
+  </data>
+  <data name="Auth.EmailAddress" xml:space="preserve">
+    <value>电子邮件地址</value>
+  </data>
+  <data name="Auth.Password" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="Auth.Forgot" xml:space="preserve">
+    <value>忘记了？</value>
+  </data>
+  <data name="Auth.OrContinue" xml:space="preserve">
+    <value>或使用以下方式继续</value>
+  </data>
+  <data name="Auth.ContinueProvider" xml:space="preserve">
+    <value>使用 {0} 继续</value>
+  </data>
+  <data name="Auth.NoAccount" xml:space="preserve">
+    <value>没有账号？</value>
+  </data>
+  <data name="Auth.CreateAccount" xml:space="preserve">
+    <value>创建账号</value>
+  </data>
+  <data name="Auth.RegisterTitle" xml:space="preserve">
+    <value>注册</value>
+  </data>
+  <data name="Auth.CreateYourAccount" xml:space="preserve">
+    <value>创建您的账号</value>
+  </data>
+  <data name="Auth.RegisterIntro" xml:space="preserve">
+    <value>今天就开始您的语言沉浸之旅。</value>
+  </data>
+  <data name="Auth.RegisterTrialLabel" xml:space="preserve">
+    <value>{0} 积分试用：</value>
+  </data>
+  <data name="Auth.RegisterTrialText" xml:space="preserve">
+    <value>通过链接并使用 Google 或 Microsoft 登录后可使用一次。仅创建密码账号不会增加试用积分。</value>
+  </data>
+  <data name="Auth.ConfirmPassword" xml:space="preserve">
+    <value>确认密码</value>
+  </data>
+  <data name="Auth.AlreadyAccount" xml:space="preserve">
+    <value>已经有账号？</value>
+  </data>
+  <data name="Auth.ForgotTitle" xml:space="preserve">
+    <value>忘记密码</value>
+  </data>
+  <data name="Auth.ForgotHeading" xml:space="preserve">
+    <value>重置密码</value>
+  </data>
+  <data name="Auth.ForgotUnavailable" xml:space="preserve">
+    <value>暂不支持通过电子邮件重置密码。如需访问账号帮助，请联系支持。</value>
+  </data>
+  <data name="Auth.BackToLogin" xml:space="preserve">
+    <value>返回登录</value>
+  </data>
+  <data name="Auth.InvalidCredentials" xml:space="preserve">
+    <value>电子邮件或密码无效。</value>
+  </data>
+  <data name="Auth.AccountLocked" xml:space="preserve">
+    <value>账号已锁定。请稍后再试。</value>
+  </data>
+  <data name="Auth.ExternalNotConfigured" xml:space="preserve">
+    <value>未配置 {0} 登录。</value>
+  </data>
+  <data name="Auth.ExternalFailed" xml:space="preserve">
+    <value>外部登录失败。</value>
+  </data>
+  <data name="Auth.ExternalProviderFailed" xml:space="preserve">
+    <value>{0} 登录失败。请检查本地 {0} OAuth 客户端 ID 和客户端密钥，然后重试。</value>
+  </data>
+  <data name="Identity.DuplicateUserName" xml:space="preserve">
+    <value>该电子邮件地址的账号已存在。</value>
+  </data>
+  <data name="Identity.DuplicateEmail" xml:space="preserve">
+    <value>该电子邮件地址的账号已存在。</value>
+  </data>
+  <data name="Identity.PasswordTooShort" xml:space="preserve">
+    <value>密码太短。</value>
+  </data>
+  <data name="Identity.PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>密码必须包含符号。</value>
+  </data>
+  <data name="Identity.PasswordRequiresDigit" xml:space="preserve">
+    <value>密码必须包含数字。</value>
+  </data>
+  <data name="Identity.PasswordRequiresLower" xml:space="preserve">
+    <value>密码必须包含小写字母。</value>
+  </data>
+  <data name="Identity.PasswordRequiresUpper" xml:space="preserve">
+    <value>密码必须包含大写字母。</value>
+  </data>
+  <data name="Identity.DefaultError" xml:space="preserve">
+    <value>无法创建账号。请检查您的信息后重试。</value>
+  </data>
+  <data name="Validation.PasswordsMismatch" xml:space="preserve">
+    <value>密码不匹配。</value>
+  </data>
+  <data name="Validation.Required" xml:space="preserve">
+    <value>必须填写 {0} 字段。</value>
+  </data>
+  <data name="Validation.Email" xml:space="preserve">
+    <value>{0} 字段不是有效的电子邮件地址。</value>
+  </data>
+  <data name="Validation.MinLength" xml:space="preserve">
+    <value>字段 {0} 必须是字符串或数组类型，且最小长度为 '{1}'。</value>
+  </data>
+  <data name="Legal.Label" xml:space="preserve">
+    <value>法律</value>
+  </data>
+  <data name="Legal.PrivacyPolicy" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="Legal.TermsOfService" xml:space="preserve">
+    <value>服务条款</value>
+  </data>
+  <data name="Legal.Support" xml:space="preserve">
+    <value>支持</value>
+  </data>
+  <data name="Legal.PrivacyTitle" xml:space="preserve">
+    <value>隐私</value>
+  </data>
+  <data name="Legal.TermsTitle" xml:space="preserve">
+    <value>条款</value>
+  </data>
+  <data name="Legal.EnglishGoverns" xml:space="preserve">
+    <value>本译文仅供方便使用。如与英文版本有差异，以英文版本为准。</value>
+  </data>
+  <data name="Transcripts.CountOne" xml:space="preserve">
+    <value>已保存 {0}</value>
+  </data>
+  <data name="Transcripts.CountMany" xml:space="preserve">
+    <value>已保存 {0}</value>
+  </data>
+  <data name="Transcripts.CaptionOne" xml:space="preserve">
+    <value>{0} 个字幕</value>
+  </data>
+  <data name="Transcripts.CaptionMany" xml:space="preserve">
+    <value>{0} 个字幕</value>
+  </data>
+  <data name="Quiz.Progress" xml:space="preserve">
+    <value>{0} / {1} {2}</value>
+  </data>
+  <data name="Quiz.CorrectCount" xml:space="preserve">
+    <value>答对 {0}</value>
+  </data>
+  <data name="Quiz.PromptLabel" xml:space="preserve">
+    <value>{0} 提示</value>
+  </data>
+  <data name="Quiz.UkrainianKeyboard" xml:space="preserve">
+    <value>乌克兰语虚拟键盘</value>
+  </data>
+  <data name="Books.Title" xml:space="preserve">
+    <value>书籍</value>
+  </data>
+  <data name="Books.YourBooks" xml:space="preserve">
+    <value>您的书籍</value>
+  </data>
+  <data name="Books.LanguageBooks" xml:space="preserve">
+    <value>您的 {0} 书籍</value>
+  </data>
+  <data name="Books.LanguageTitle" xml:space="preserve">
+    <value>{0} 书籍</value>
+  </data>
+  <data name="Books.YourLibrary" xml:space="preserve">
+    <value>您的书库</value>
+  </data>
+  <data name="Books.HeroPrefix" xml:space="preserve">
+    <value>让每一页都变成</value>
+  </data>
+  <data name="Books.Progress" xml:space="preserve">
+    <value>进步。</value>
+  </data>
+  <data name="Books.HeroText" xml:space="preserve">
+    <value>带上您自己的阅读材料，用 GlobeGlotter 探索每一页、每个短语和每个新单词。</value>
+  </data>
+  <data name="Books.SummaryAria" xml:space="preserve">
+    <value>书库摘要</value>
+  </data>
+  <data name="Books.BookOne" xml:space="preserve">
+    <value>本书</value>
+  </data>
+  <data name="Books.BookMany" xml:space="preserve">
+    <value>书</value>
+  </data>
+  <data name="Books.PageOne" xml:space="preserve">
+    <value>页</value>
+  </data>
+  <data name="Books.PageMany" xml:space="preserve">
+    <value>页</value>
+  </data>
+  <data name="Books.AddShelf" xml:space="preserve">
+    <value>添加到您的书架</value>
+  </data>
+  <data name="Books.UploadPdf" xml:space="preserve">
+    <value>上传 PDF</value>
+  </data>
+  <data name="Books.ChoosePdf" xml:space="preserve">
+    <value>选择 PDF</value>
+  </data>
+  <data name="Books.PdfLimit" xml:space="preserve">
+    <value>基于文本的 PDF · 最多 25 MB</value>
+  </data>
+  <data name="Books.Browse" xml:space="preserve">
+    <value>浏览</value>
+  </data>
+  <data name="Books.AddLibrary" xml:space="preserve">
+    <value>添加到书库</value>
+  </data>
+  <data name="Books.KeepReading" xml:space="preserve">
+    <value>继续阅读</value>
+  </data>
+  <data name="Books.OnShelf" xml:space="preserve">
+    <value>您书架上的 {0}</value>
+  </data>
+  <data name="Books.DeleteConfirm" xml:space="preserve">
+    <value>要永久删除“{0}”及其页面吗？使用过它的聊天会保留。</value>
+  </data>
+  <data name="Books.Delete" xml:space="preserve">
+    <value>删除 {0}</value>
+  </data>
+  <data name="Books.Read" xml:space="preserve">
+    <value>阅读 {0}</value>
+  </data>
+  <data name="Books.ReaderEdition" xml:space="preserve">
+    <value>阅读版</value>
+  </data>
+  <data name="Books.Added" xml:space="preserve">
+    <value>已添加</value>
+  </data>
+  <data name="Books.PageCountOne" xml:space="preserve">
+    <value>{0} 页</value>
+  </data>
+  <data name="Books.PageCountMany" xml:space="preserve">
+    <value>{0} 页</value>
+  </data>
+  <data name="Books.StartReading" xml:space="preserve">
+    <value>开始阅读</value>
+  </data>
+  <data name="Books.ShelfReady" xml:space="preserve">
+    <value>您的书架已就绪</value>
+  </data>
+  <data name="Books.NoLanguageBooks" xml:space="preserve">
+    <value>还没有 {0} 书籍</value>
+  </data>
+  <data name="Books.EmptyText" xml:space="preserve">
+    <value>请先上传上面的第一个基于文本的 PDF，从您已经喜爱的阅读内容中开始学习。</value>
+  </data>
+  <data name="Books.EmptyLanguageText" xml:space="preserve">
+    <value>它将添加到您的 {0} 书架。</value>
+  </data>
+  <data name="Books.ChooseFirst" xml:space="preserve">
+    <value>选择您的第一本书</value>
+  </data>
+  <data name="Common.First" xml:space="preserve">
+    <value>第一</value>
+  </data>
+  <data name="Common.Last" xml:space="preserve">
+    <value>最后一个</value>
+  </data>
+  <data name="Common.Page" xml:space="preserve">
+    <value>第 {0} 页</value>
+  </data>
+  <data name="Common.Go" xml:space="preserve">
+    <value>前往</value>
+  </data>
+  <data name="Transcripts.AssistantTitle" xml:space="preserve">
+    <value>转录助手</value>
+  </data>
+  <data name="Transcripts.AssistantEmpty" xml:space="preserve">
+    <value>询问这段转录内容，或将其用于你现有的测验。</value>
+  </data>
+  <data name="Transcripts.AssistantPlaceholder" xml:space="preserve">
+    <value>询问这段转录内容...</value>
+  </data>
+  <data name="Transcripts.OriginalFor" xml:space="preserve">
+    <value>保存的 {0} 学习原始语音</value>
+  </data>
+  <data name="Transcripts.LegacyFor" xml:space="preserve">
+    <value>旧版翻译字幕 · 学习 {0}</value>
+  </data>
+  <data name="Transcripts.Started" xml:space="preserve">
+    <value>已开始</value>
+  </data>
+  <data name="Transcripts.NameLabel" xml:space="preserve">
+    <value>转录标题</value>
+  </data>
+  <data name="Transcripts.Rename" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="Transcripts.DeleteConfirm" xml:space="preserve">
+    <value>要永久删除此已保存的转录内容吗？</value>
+  </data>
+  <data name="Transcripts.StopBeforeDelete" xml:space="preserve">
+    <value>删除前先停止实时字幕</value>
+  </data>
+  <data name="Transcripts.StreamAria" xml:space="preserve">
+    <value>字幕流</value>
+  </data>
+  <data name="Transcripts.OriginalSpeech" xml:space="preserve">
+    <value>原始语音</value>
+  </data>
+  <data name="Transcripts.Translation" xml:space="preserve">
+    <value>翻译</value>
+  </data>
+  <data name="Transcripts.TranslationNote" xml:space="preserve">
+    <value>由不同模型根据同一音频实时翻译。原始语音识别有误时，可用于核对含义。</value>
+  </data>
+  <data name="Transcripts.OriginalNote" xml:space="preserve">
+    <value>语音识别器听到的内容。切换到翻译可交叉核对不清楚的段落。</value>
+  </data>
+  <data name="Transcripts.SavedTranslationAria" xml:space="preserve">
+    <value>已保存的翻译字幕</value>
+  </data>
+  <data name="Transcripts.SavedOriginalAria" xml:space="preserve">
+    <value>已保存的原始语音</value>
+  </data>
+  <data name="Transcripts.TextPagesAria" xml:space="preserve">
+    <value>转录文本页</value>
+  </data>
+  <data name="Transcripts.JumpPage" xml:space="preserve">
+    <value>跳转到页面</value>
+  </data>
+  <data name="Common.Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Reader.AssistantTitle" xml:space="preserve">
+    <value>页面助手</value>
+  </data>
+  <data name="Reader.AssistantEmpty" xml:space="preserve">
+    <value>询问此页中的词汇或句子。</value>
+  </data>
+  <data name="Reader.AssistantPlaceholder" xml:space="preserve">
+    <value>基于此页生成测验...</value>
+  </data>
+  <data name="Reader.TranslatedPage" xml:space="preserve">
+    <value>译文页</value>
+  </data>
+  <data name="Reader.BackBooks" xml:space="preserve">
+    <value>返回书籍</value>
+  </data>
+  <data name="Reader.PdfControls" xml:space="preserve">
+    <value>PDF 视图控件</value>
+  </data>
+  <data name="Reader.ZoomOut" xml:space="preserve">
+    <value>缩小</value>
+  </data>
+  <data name="Reader.ResetZoom100" xml:space="preserve">
+    <value>重置缩放为 100%</value>
+  </data>
+  <data name="Reader.ResetZoom" xml:space="preserve">
+    <value>重置缩放</value>
+  </data>
+  <data name="Reader.ZoomIn" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="Reader.FitPage" xml:space="preserve">
+    <value>适合页面</value>
+  </data>
+  <data name="Reader.Rotate" xml:space="preserve">
+    <value>顺时针旋转</value>
+  </data>
+  <data name="Reader.PolishVoice" xml:space="preserve">
+    <value>润色朗读语音</value>
+  </data>
+  <data name="Reader.ReadAloud" xml:space="preserve">
+    <value>朗读此页</value>
+  </data>
+  <data name="Reader.Read" xml:space="preserve">
+    <value>阅读</value>
+  </data>
+  <data name="Reader.TranslationControls" xml:space="preserve">
+    <value>页面翻译控件</value>
+  </data>
+  <data name="Reader.TranslateOffAria" xml:space="preserve">
+    <value>翻译已关闭。翻译此页</value>
+  </data>
+  <data name="Reader.TranslateOffTitle" xml:space="preserve">
+    <value>翻译已关闭。点击翻译此页</value>
+  </data>
+  <data name="Reader.Translation" xml:space="preserve">
+    <value>翻译</value>
+  </data>
+  <data name="Reader.TranslationLanguage" xml:space="preserve">
+    <value>翻译语言</value>
+  </data>
+  <data name="Reader.SplitAria" xml:space="preserve">
+    <value>并排显示原文和译文</value>
+  </data>
+  <data name="Reader.SplitView" xml:space="preserve">
+    <value>分屏视图</value>
+  </data>
+  <data name="Reader.Original" xml:space="preserve">
+    <value>原文</value>
+  </data>
+  <data name="Reader.PreviousPage" xml:space="preserve">
+    <value>上一页</value>
+  </data>
+  <data name="Reader.NextPage" xml:space="preserve">
+    <value>下一页</value>
+  </data>
+  <data name="Client.GenericError" xml:space="preserve">
+    <value>出了点问题。请重试。</value>
+  </data>
+  <data name="Client.NetworkError" xml:space="preserve">
+    <value>网络错误。请重试。</value>
+  </data>
+  <data name="Client.TryAgain" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="Client.Loading" xml:space="preserve">
+    <value>加载中…</value>
+  </data>
+  <data name="Client.Correct" xml:space="preserve">
+    <value>正确</value>
+  </data>
+  <data name="Client.Incorrect" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Client.NextWord" xml:space="preserve">
+    <value>下一个词</value>
+  </data>
+  <data name="Client.CheckFailed" xml:space="preserve">
+    <value>无法检查该答案。请重试。</value>
+  </data>
+  <data name="Client.DeleteChat" xml:space="preserve">
+    <value>删除聊天</value>
+  </data>
+  <data name="Client.DeleteChatConfirm" xml:space="preserve">
+    <value>删除此聊天？</value>
+  </data>
+  <data name="Client.ApplyFailed" xml:space="preserve">
+    <value>无法应用更改。</value>
+  </data>
+  <data name="Client.ApplyNetwork" xml:space="preserve">
+    <value>应用更改时网络错误。</value>
+  </data>
+  <data name="Client.RejectNetwork" xml:space="preserve">
+    <value>拒绝更改时网络错误。</value>
+  </data>
+  <data name="Client.AssistantFailed" xml:space="preserve">
+    <value>助手无法响应。</value>
+  </data>
+  <data name="Client.AssistantNetwork" xml:space="preserve">
+    <value>与助手通信时网络错误。</value>
+  </data>
+  <data name="Client.AssistantRunQueued" xml:space="preserve"><value>排队中</value></data>
+  <data name="Client.AssistantRunWorking" xml:space="preserve"><value>处理中…</value></data>
+  <data name="Client.AssistantRunRetrying" xml:space="preserve"><value>即将重试</value></data>
+  <data name="Client.AssistantRunAwaitingInput" xml:space="preserve"><value>等待你的回答</value></data>
+  <data name="Client.AssistantRunAwaitingApproval" xml:space="preserve"><value>等待你的批准</value></data>
+  <data name="Client.AssistantRunPaused" xml:space="preserve"><value>已暂停</value></data>
+  <data name="Client.AssistantRunStopped" xml:space="preserve"><value>已停止</value></data>
+  <data name="Client.AssistantRunFailed" xml:space="preserve"><value>无法完成</value></data>
+  <data name="Client.AssistantResume" xml:space="preserve"><value>继续</value></data>
+  <data name="Client.AssistantApprove" xml:space="preserve"><value>批准</value></data>
+  <data name="Client.AssistantApproveAlways" xml:space="preserve"><value>在此聊天中始终允许</value></data>
+  <data name="Client.AssistantDecline" xml:space="preserve"><value>拒绝</value></data>
+  <data name="Client.AssistantDeclineReason" xml:space="preserve"><value>为什么不？（可选）</value></data>
+  <data name="Client.AssistantApprovalTitle" xml:space="preserve"><value>批准这些更改？</value></data>
+  <data name="Client.AssistantAnswerPlaceholder" xml:space="preserve"><value>或输入你自己的回答</value></data>
+  <data name="Client.AssistantAnswer" xml:space="preserve"><value>回答</value></data>
+  <data name="Client.AssistantPlan" xml:space="preserve"><value>计划</value></data>
+  <data name="Client.AssistantUndo" xml:space="preserve"><value>撤销更改</value></data>
+  <data name="Client.AssistantUndone" xml:space="preserve"><value>已撤销更改</value></data>
+  <data name="Client.AssistantUndoKept" xml:space="preserve"><value>已撤销 {0} 项 · 保留 {1} 项（你已修改过）</value></data>
+  <data name="Client.AssistantSaved" xml:space="preserve"><value>已保存 {0} 项</value></data>
+  <data name="Client.AssistantUndoConfirm" xml:space="preserve"><value>撤销此回复中的所有更改？</value></data>
+  <data name="Client.PictureFailed" xml:space="preserve">
+    <value>无法从该图片中读取文本。</value>
+  </data>
+  <data name="Client.PictureNetwork" xml:space="preserve">
+    <value>读取图片时网络错误。</value>
+  </data>
+  <data name="Client.MessageFailed" xml:space="preserve">
+    <value>消息发送失败。</value>
+  </data>
+  <data name="Client.PageOf" xml:space="preserve">
+    <value>第 {0} 页，共 {1} 页</value>
+  </data>
+  <data name="Client.TtsNoText" xml:space="preserve">
+    <value>没有可供朗读的可选文本。</value>
+  </data>
+  <data name="Client.TtsUnavailable" xml:space="preserve">
+    <value>此浏览器中不可用文本转语音。</value>
+  </data>
+  <data name="Client.TtsFailed" xml:space="preserve">
+    <value>文本转语音播放失败。</value>
+  </data>
+  <data name="Client.TranslationFailed" xml:space="preserve">
+    <value>无法翻译此页。</value>
+  </data>
+  <data name="Client.PreferenceFailed" xml:space="preserve">
+    <value>无法保存语言偏好。</value>
+  </data>
+  <data name="Client.On" xml:space="preserve">
+    <value>开启</value>
+  </data>
+  <data name="Client.Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Client.Translating" xml:space="preserve">
+    <value>正在翻译…</value>
+  </data>
+  <data name="Client.TranslationError" xml:space="preserve">
+    <value>出错</value>
+  </data>
+  <data name="Client.Read" xml:space="preserve">
+    <value>朗读</value>
+  </data>
+  <data name="Client.Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Client.MessageRateLimited" xml:space="preserve">
+    <value>你发送消息太快了。请稍等片刻。</value>
+  </data>
+  <data name="Client.SessionExpired" xml:space="preserve">
+    <value>会话已过期。请重新开始测验以继续。</value>
+  </data>
+  <data name="Client.NotQuite" xml:space="preserve">
+    <value>还差一点</value>
+  </data>
+  <data name="Client.ShowResults" xml:space="preserve">
+    <value>显示结果</value>
+  </data>
+  <data name="Quiz.LibraryTitle" xml:space="preserve">
+    <value>选择测验</value>
+  </data>
+  <data name="Quiz.SelectQuiz" xml:space="preserve">
+    <value>选择测验</value>
+  </data>
+  <data name="Quiz.ShowingLanguage" xml:space="preserve">
+    <value>显示你的 {0} 个测验。</value>
+  </data>
+  <data name="Quiz.LanguageCollection" xml:space="preserve">
+    <value>{0} 集合。</value>
+  </data>
+  <data name="Quiz.Library" xml:space="preserve">
+    <value>测验库</value>
+  </data>
+  <data name="Quiz.ChangeLanguage" xml:space="preserve">
+    <value>更改语言</value>
+  </data>
+  <data name="Quiz.MakePrivate" xml:space="preserve">
+    <value>将集合设为私密</value>
+  </data>
+  <data name="Quiz.MakePublic" xml:space="preserve">
+    <value>将集合设为公开</value>
+  </data>
+  <data name="Quiz.PublicSubtree" xml:space="preserve">
+    <value>公开子树</value>
+  </data>
+  <data name="Quiz.Private" xml:space="preserve">
+    <value>私密</value>
+  </data>
+  <data name="Quiz.LibrarySummary" xml:space="preserve">
+    <value>库摘要</value>
+  </data>
+  <data name="Quiz.CollectionOne" xml:space="preserve">
+    <value>集合</value>
+  </data>
+  <data name="Quiz.CollectionMany" xml:space="preserve">
+    <value>集合</value>
+  </data>
+  <data name="Quiz.QuizOne" xml:space="preserve">
+    <value>测验</value>
+  </data>
+  <data name="Quiz.QuizMany" xml:space="preserve">
+    <value>测验</value>
+  </data>
+  <data name="Quiz.NewCollection" xml:space="preserve">
+    <value>新建集合</value>
+  </data>
+  <data name="Quiz.NewQuiz" xml:space="preserve">
+    <value>新建测验</value>
+  </data>
+  <data name="Quiz.Collections" xml:space="preserve">
+    <value>集合</value>
+  </data>
+  <data name="Quiz.CollectionsHelp" xml:space="preserve">
+    <value>将相关测验分组，让学习路径更清晰。</value>
+  </data>
+  <data name="Quiz.DropInto" xml:space="preserve">
+    <value>将测验拖到 {0} 中</value>
+  </data>
+  <data name="Quiz.NestedCount" xml:space="preserve">
+    <value>{0} 个嵌套</value>
+  </data>
+  <data name="Quiz.YourQuizzes" xml:space="preserve">
+    <value>你的测验</value>
+  </data>
+  <data name="Quiz.DragHelp" xml:space="preserve">
+    <value>打开测验开始学习，或将其拖到集合中进行整理。</value>
+  </data>
+  <data name="Quiz.ChooseHelp" xml:space="preserve">
+    <value>选择一个测验，让学习节奏持续下去。</value>
+  </data>
+  <data name="Quiz.DeleteConfirm" xml:space="preserve">
+    <value>删除此测验及其所有单词？</value>
+  </data>
+  <data name="Quiz.DeleteNamed" xml:space="preserve">
+    <value>删除 {0}</value>
+  </data>
+  <data name="Quiz.Delete" xml:space="preserve">
+    <value>删除测验</value>
+  </data>
+  <data name="Quiz.EmptyTitle" xml:space="preserve">
+    <value>还没有测验或集合</value>
+  </data>
+  <data name="Quiz.EmptyText" xml:space="preserve">
+    <value>创建一个集合来整理词汇，或创建你的第一个测验。</value>
+  </data>
+  <data name="Quiz.CreateCollection" xml:space="preserve">
+    <value>创建集合</value>
+  </data>
+  <data name="Quiz.CreateQuiz" xml:space="preserve">
+    <value>创建测验</value>
+  </data>
+  <data name="Quiz.CreateNewCollection" xml:space="preserve">
+    <value>创建新集合</value>
+  </data>
+  <data name="Quiz.CollectionName" xml:space="preserve">
+    <value>集合名称</value>
+  </data>
+  <data name="Quiz.CollectionExample" xml:space="preserve">
+    <value>例如：旅行短语</value>
+  </data>
+  <data name="Quiz.CreateNewQuiz" xml:space="preserve">
+    <value>创建新测验</value>
+  </data>
+  <data name="Quiz.Name" xml:space="preserve">
+    <value>测验名称</value>
+  </data>
+  <data name="Quiz.NameExample" xml:space="preserve">
+    <value>例如：法语基础</value>
+  </data>
+  <data name="Quiz.SourceLanguage" xml:space="preserve">
+    <value>源语言</value>
+  </data>
+  <data name="Quiz.SelectLanguage" xml:space="preserve">
+    <value>选择语言...</value>
+  </data>
+  <data name="Quiz.TargetLanguage" xml:space="preserve">
+    <value>目标语言</value>
+  </data>
+  <data name="Books.UploadRequired" xml:space="preserve">
+    <value>请选择要上传的 PDF 文件。</value>
+  </data>
+  <data name="Books.Uploaded" xml:space="preserve">
+    <value>已上传 {0}。</value>
+  </data>
+  <data name="Books.UploadInvalid" xml:space="preserve">
+    <value>请选择有效的文本型 PDF，且小于 25 MB。</value>
+  </data>
+  <data name="Books.ProcessFailed" xml:space="preserve">
+    <value>无法处理该 PDF。请尝试文本型 PDF。</value>
+  </data>
+  <data name="Books.Deleted" xml:space="preserve">
+    <value>已删除 {0}。</value>
+  </data>
+  <data name="Books.PaidUnavailable" xml:space="preserve">
+    <value>{0} 付费功能将于 {1} 重新开放。</value>
+  </data>
+  <data name="Books.PaidReason" xml:space="preserve">
+    <value>每月应用预算已达到上限。</value>
+  </data>
+  <data name="Transcripts.Renamed" xml:space="preserve">
+    <value>转写已重命名。</value>
+  </data>
+  <data name="Transcripts.InvalidTitle" xml:space="preserve">
+    <value>转写标题长度必须在 1 到 160 个字符之间。</value>
+  </data>
+  <data name="Transcripts.Deleted" xml:space="preserve">
+    <value>转写已删除。</value>
+  </data>
+  <data name="Common.Accept" xml:space="preserve">
+    <value>接受</value>
+  </data>
+  <data name="Common.Optional" xml:space="preserve">
+    <value>可选</value>
+  </data>
+  <data name="Common.Open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Common.Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Quiz.DeletedWord" xml:space="preserve">
+    <value>已删除 {0}。</value>
+  </data>
+  <data name="Quiz.DeletedNamed" xml:space="preserve">
+    <value>已删除 {0}。</value>
+  </data>
+  <data name="Quiz.NowPublic" xml:space="preserve">
+    <value>测验现已公开。</value>
+  </data>
+  <data name="Quiz.NowPrivate" xml:space="preserve">
+    <value>测验已设为私有。</value>
+  </data>
+  <data name="Quiz.VisibilityFailed" xml:space="preserve">
+    <value>无法更新测验可见性。</value>
+  </data>
+  <data name="Quiz.CollectionNowPublic" xml:space="preserve">
+    <value>集合已设为公开。</value>
+  </data>
+  <data name="Quiz.CollectionNowPrivate" xml:space="preserve">
+    <value>集合已设为私有。</value>
+  </data>
+  <data name="Quiz.CollectionVisibilityFailed" xml:space="preserve">
+    <value>无法更新集合可见性。</value>
+  </data>
+  <data name="Quiz.CollectionCreated" xml:space="preserve">
+    <value>已创建集合 {0}。</value>
+  </data>
+  <data name="Quiz.CollectionCreateFailed" xml:space="preserve">
+    <value>无法创建该集合。请检查其名称和父集合。</value>
+  </data>
+  <data name="Common.All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Settings.Title" xml:space="preserve">
+    <value>测验设置</value>
+  </data>
+  <data name="Settings.FlashcardQuiz" xml:space="preserve">
+    <value>单词卡测验</value>
+  </data>
+  <data name="Settings.Source" xml:space="preserve">
+    <value>源语言</value>
+  </data>
+  <data name="Settings.Target" xml:space="preserve">
+    <value>目标语言</value>
+  </data>
+  <data name="Settings.Configuration" xml:space="preserve">
+    <value>配置</value>
+  </data>
+  <data name="Settings.Intro" xml:space="preserve">
+    <value>选择一个快速练习并复习此测验。</value>
+  </data>
+  <data name="Settings.SessionLength" xml:space="preserve">
+    <value>练习时长</value>
+  </data>
+  <data name="Settings.Words" xml:space="preserve">
+    <value>单词</value>
+  </data>
+  <data name="Settings.AvailableLower" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="Settings.Quick" xml:space="preserve">
+    <value>快速</value>
+  </data>
+  <data name="Settings.Standard" xml:space="preserve">
+    <value>标准</value>
+  </data>
+  <data name="Settings.WordRange" xml:space="preserve">
+    <value>单词范围</value>
+  </data>
+  <data name="Settings.RangeHelp" xml:space="preserve">
+    <value>拖动任一滑块手柄可聚焦列表中的一段，例如最新的单词。</value>
+  </data>
+  <data name="Settings.Newest20" xml:space="preserve">
+    <value>最新 20%</value>
+  </data>
+  <data name="Settings.Newest50" xml:space="preserve">
+    <value>最新 50%</value>
+  </data>
+  <data name="Settings.Oldest20" xml:space="preserve">
+    <value>最旧 20%</value>
+  </data>
+  <data name="Settings.AllWordsOrder" xml:space="preserve">
+    <value>按从旧到新的顺序练习所有单词。</value>
+  </data>
+  <data name="Settings.ChooseIndividually" xml:space="preserve">
+    <value>逐个选择单词…</value>
+  </data>
+  <data name="Settings.ClearSelection" xml:space="preserve">
+    <value>清除选择</value>
+  </data>
+  <data name="Settings.ChooseWords" xml:space="preserve">
+    <value>选择要练习的单词</value>
+  </data>
+  <data name="Settings.SelectAll" xml:space="preserve">
+    <value>全选</value>
+  </data>
+  <data name="Settings.DeselectAll" xml:space="preserve">
+    <value>取消全选</value>
+  </data>
+  <data name="Settings.FilterWords" xml:space="preserve">
+    <value>筛选单词…</value>
+  </data>
+  <data name="Settings.ApplySelection" xml:space="preserve">
+    <value>应用选择</value>
+  </data>
+  <data name="Settings.PracticeContent" xml:space="preserve">
+    <value>练习内容</value>
+  </data>
+  <data name="Settings.ContentHelp" xml:space="preserve">
+    <value>选择单词或完整句子。</value>
+  </data>
+  <data name="Settings.Sentences" xml:space="preserve">
+    <value>句子</value>
+  </data>
+  <data name="Settings.QuizMode" xml:space="preserve">
+    <value>测验模式</value>
+  </data>
+  <data name="Settings.ModeHelp" xml:space="preserve">
+    <value>选择用于回忆的单词卡，或用于主动拼写练习的输入。</value>
+  </data>
+  <data name="Settings.Flashcards" xml:space="preserve">
+    <value>单词卡</value>
+  </data>
+  <data name="Settings.Typing" xml:space="preserve">
+    <value>输入</value>
+  </data>
+  <data name="Settings.Choices" xml:space="preserve">
+    <value>选项</value>
+  </data>
+  <data name="Settings.PracticeDirection" xml:space="preserve">
+    <value>练习方向</value>
+  </data>
+  <data name="Settings.DirectionHelp" xml:space="preserve">
+    <value>选择先显示哪种语言。</value>
+  </data>
+  <data name="Settings.NeedWord" xml:space="preserve">
+    <value>开始练习前请至少添加一个单词。</value>
+  </data>
+  <data name="Settings.Quiz" xml:space="preserve">
+    <value>测验</value>
+  </data>
+  <data name="Settings.Content" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Settings.Available" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="Settings.Mode" xml:space="preserve">
+    <value>模式</value>
+  </data>
+  <data name="Settings.Range" xml:space="preserve">
+    <value>范围</value>
+  </data>
+  <data name="Settings.Direction" xml:space="preserve">
+    <value>方向</value>
+  </data>
+  <data name="Settings.StartQuiz" xml:space="preserve">
+    <value>开始测验</value>
+  </data>
+  <data name="Settings.WordsLower" xml:space="preserve">
+    <value>单词</value>
+  </data>
+  <data name="Settings.SentencesLower" xml:space="preserve">
+    <value>句子</value>
+  </data>
+  <data name="Settings.WordLower" xml:space="preserve">
+    <value>单词</value>
+  </data>
+  <data name="Settings.SentenceLower" xml:space="preserve">
+    <value>句子</value>
+  </data>
+  <data name="Settings.NeedItem" xml:space="preserve">
+    <value>开始练习前请至少添加一个{0}。</value>
+  </data>
+  <data name="Settings.Newest" xml:space="preserve">
+    <value>最新 {0}%</value>
+  </data>
+  <data name="Settings.Oldest" xml:space="preserve">
+    <value>最旧 {0}%</value>
+  </data>
+  <data name="Settings.RangeDynamic" xml:space="preserve">
+    <value>练习列表中的 {0}（从旧到新）。</value>
+  </data>
+  <data name="Settings.SelectedCount" xml:space="preserve">
+    <value>已选 {0}/{1}</value>
+  </data>
+  <data name="Settings.PickedWords" xml:space="preserve">
+    <value>已逐个选择 {0}/{1} 个单词</value>
+  </data>
+  <data name="Settings.PickedCount" xml:space="preserve">
+    <value>已选择 {0} 个</value>
+  </data>
+  <data name="Explore.Title" xml:space="preserve">
+    <value>探索</value>
+  </data>
+  <data name="Explore.Discover" xml:space="preserve">
+    <value>发现新内容</value>
+  </data>
+  <data name="Explore.Intro" xml:space="preserve">
+    <value>浏览其他学习者分享的词汇，然后将启发你的内容复制到自己的资料库。</value>
+  </data>
+  <data name="Explore.Summary" xml:space="preserve">
+    <value>公开资料库摘要</value>
+  </data>
+  <data name="Explore.CommunityLibrary" xml:space="preserve">
+    <value>社区资料库</value>
+  </data>
+  <data name="Explore.SharedCollections" xml:space="preserve">
+    <value>共享集合</value>
+  </data>
+  <data name="Explore.CollectionsHelp" xml:space="preserve">
+    <value>探索社区精选的完整学习集。</value>
+  </data>
+  <data name="Explore.SharedCollection" xml:space="preserve">
+    <value>共享集合</value>
+  </data>
+  <data name="Explore.CopyNamed" xml:space="preserve">
+    <value>将 {0} 复制到你的资料库</value>
+  </data>
+  <data name="Explore.CommunityQuizzes" xml:space="preserve">
+    <value>社区测验</value>
+  </data>
+  <data name="Explore.QuizzesHelp" xml:space="preserve">
+    <value>预览测验，然后将个人副本添加到你的资料库。</value>
+  </data>
+  <data name="Explore.CommunityQuiz" xml:space="preserve">
+    <value>社区测验</value>
+  </data>
+  <data name="Explore.NothingPublic" xml:space="preserve">
+    <value>{0} 目前还没有公开内容</value>
+  </data>
+  <data name="Explore.EmptyHelp" xml:space="preserve">
+    <value>当学习者分享此语言的测验或集合时，它们会显示在这里。</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Common.Play" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="Quiz.AssistantEmpty" xml:space="preserve">
+    <value>开始围绕此测验进行对话。</value>
+  </data>
+  <data name="Quiz.AssistantPlaceholder" xml:space="preserve">
+    <value>询问有关此测验的问题...</value>
+  </data>
+  <data name="Quiz.Public" xml:space="preserve">
+    <value>公开</value>
+  </data>
+  <data name="Quiz.Word" xml:space="preserve">
+    <value>单词</value>
+  </data>
+  <data name="Quiz.WordExample" xml:space="preserve">
+    <value>例如 Bibliothèque</value>
+  </data>
+  <data name="Quiz.TranslationExample" xml:space="preserve">
+    <value>例如 Library</value>
+  </data>
+  <data name="Quiz.AddWord" xml:space="preserve">
+    <value>添加单词</value>
+  </data>
+  <data name="Quiz.ItemsIn" xml:space="preserve">
+    <value>{0} 个{1}，在 {2} 中</value>
+  </data>
+  <data name="Quiz.ContentAria" xml:space="preserve">
+    <value>测验内容</value>
+  </data>
+  <data name="Quiz.OpenWiktionary" xml:space="preserve">
+    <value>在 Wiktionary 上打开 {0}</value>
+  </data>
+  <data name="Quiz.DeleteWordConfirm" xml:space="preserve">
+    <value>删除此单词？</value>
+  </data>
+  <data name="Quiz.NoWords" xml:space="preserve">
+    <value>还没有单词。请先用上方栏添加第一个单词。</value>
+  </data>
+  <data name="Quiz.LinkedWords" xml:space="preserve">
+    <value>{0} 个已关联{1}</value>
+  </data>
+  <data name="Quiz.NoSentences" xml:space="preserve">
+    <value>还没有句子。请让助手添加句子，或从文本中提取。</value>
+  </data>
+  <data name="Payments.PackageUnavailable" xml:space="preserve">
+    <value>该积分包已不再可用。</value>
+  </data>
+  <data name="Payments.CreditsReady" xml:space="preserve">
+    <value>付款已确认。你的积分已准备好。</value>
+  </data>
+  <data name="Payments.AwaitingOrFailed" xml:space="preserve">
+    <value>付款仍在等待确认，或无法验证。</value>
+  </data>
+  <data name="Payments.GetCredits" xml:space="preserve">
+    <value>获取积分</value>
+  </data>
+  <data name="Payments.GlosifyCredits" xml:space="preserve">
+    <value>GlobeGlotter 积分</value>
+  </data>
+  <data name="Payments.Hero" xml:space="preserve">
+    <value>让你的学习循环持续进行。</value>
+  </data>
+  <data name="Payments.Intro" xml:space="preserve">
+    <value>积分可支持 GlobeGlotter 的 AI 辅助学习功能和实时字幕。</value>
+  </data>
+  <data name="Payments.NotAvailable" xml:space="preserve">
+    <value>付款暂不可用</value>
+  </data>
+  <data name="Payments.NotConnected" xml:space="preserve">
+    <value>此 GlobeGlotter 部署尚未连接到 Stripe。</value>
+  </data>
+  <data name="Payments.CreditPack" xml:space="preserve">
+    <value>积分包</value>
+  </data>
+  <data name="Payments.CreditCount" xml:space="preserve">
+    <value>{0} 积分</value>
+  </data>
+  <data name="Payments.ContinueCheckout" xml:space="preserve">
+    <value>继续安全结账</value>
+  </data>
+  <data name="Payments.StripeNotice" xml:space="preserve">
+    <value>结账由 Stripe 托管。GlobeGlotter 不会接收或存储卡片详情。</value>
+  </data>
+  <data name="Payments.Status" xml:space="preserve">
+    <value>付款状态</value>
+  </data>
+  <data name="Payments.Confirmed" xml:space="preserve">
+    <value>付款已确认</value>
+  </data>
+  <data name="Payments.Processing" xml:space="preserve">
+    <value>付款处理中</value>
+  </data>
+  <data name="Payments.Back" xml:space="preserve">
+    <value>返回 GlobeGlotter</value>
+  </data>
+  <data name="Payments.AiCredits" xml:space="preserve">
+    <value>AI 积分</value>
+  </data>
+  <data name="Payments.AiCreditAdmin" xml:space="preserve">
+    <value>AI 积分管理</value>
+  </data>
+  <data name="Error.StartupDelay" xml:space="preserve">
+    <value>临时启动延迟</value>
+  </data>
+  <data name="Error.RequestFailed" xml:space="preserve">
+    <value>请求失败</value>
+  </data>
+  <data name="Error.RequestId" xml:space="preserve">
+    <value>请求 ID：</value>
+  </data>
+  <data name="Error.WarmupTitle" xml:space="preserve">
+    <value>此服务正在启动</value>
+  </data>
+  <data name="Error.WarmupMessage" xml:space="preserve">
+    <value>请稍等片刻后重试。</value>
+  </data>
+  <data name="Error.GenericTitle" xml:space="preserve">
+    <value>出错了</value>
+  </data>
+  <data name="Error.GenericMessage" xml:space="preserve">
+    <value>无法完成该请求。请重试。</value>
+  </data>
+  <data name="Common.Undo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="Common.Preview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="Explore.PublicQuiz" xml:space="preserve">
+    <value>公开测验</value>
+  </data>
+  <data name="Explore.NoPublicWords" xml:space="preserve">
+    <value>此公开测验尚未添加任何词汇。</value>
+  </data>
+  <data name="Explore.NoPublicSentences" xml:space="preserve">
+    <value>此公开测验尚未添加任何句子。</value>
+  </data>
+  <data name="Explore.PublicCollection" xml:space="preserve">
+    <value>公开合集</value>
+  </data>
+  <data name="Explore.CollectionIntro" xml:space="preserve">
+    <value>浏览 {0} {1}，覆盖 {2} 个合集，然后将整套复制到你的资料库。</value>
+  </data>
+  <data name="Explore.CollectionSummary" xml:space="preserve">
+    <value>合集摘要</value>
+  </data>
+  <data name="Explore.CopyCollection" xml:space="preserve">
+    <value>复制合集</value>
+  </data>
+  <data name="Explore.InCollection" xml:space="preserve">
+    <value>在此合集内</value>
+  </data>
+  <data name="Explore.FiledInside" xml:space="preserve">
+    <value>直接归入 {0} 的测验。</value>
+  </data>
+  <data name="Explore.NoDirectQuizzes" xml:space="preserve">
+    <value>此合集内没有直接包含的测验。</value>
+  </data>
+  <data name="Common.Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="Common.NextMonth" xml:space="preserve">
+    <value>下个月初</value>
+  </data>
+  <data name="Reader.ReadingSentence" xml:space="preserve">
+    <value>正在阅读第 {0} 页 · 第 {1}/{2} 句</value>
+  </data>
+  <data name="Reader.ReadingSelectionPart" xml:space="preserve">
+    <value>正在阅读所选内容 · 第 {0}/{1} 部分</value>
+  </data>
+  <data name="Reader.ReadingSelection" xml:space="preserve">
+    <value>正在阅读所选文本…</value>
+  </data>
+  <data name="Reader.ReadingPage" xml:space="preserve">
+    <value>正在阅读第 {0} 页…</value>
+  </data>
+  <data name="Reader.FinishedSelection" xml:space="preserve">
+    <value>所选内容已读完。</value>
+  </data>
+  <data name="Reader.FinishedPage" xml:space="preserve">
+    <value>第 {0} 页已读完。</value>
+  </data>
+  <data name="Reader.ReadingStopped" xml:space="preserve">
+    <value>阅读已停止。</value>
+  </data>
+  <data name="Reader.Detected" xml:space="preserve">
+    <value>检测到 {0}</value>
+  </data>
+  <data name="Reader.DetectedCached" xml:space="preserve">
+    <value>检测到 {0} · 缓存</value>
+  </data>
+  <data name="Reader.CachedTranslation" xml:space="preserve">
+    <value>缓存的译文</value>
+  </data>
+  <data name="Reader.NoSelectableTextPage" xml:space="preserve">
+    <value>此页未找到可选择文本。</value>
+  </data>
+  <data name="Reader.RenderFailed" xml:space="preserve">
+    <value>此页无法渲染。</value>
+  </data>
+  <data name="Reader.PdfLoadFailed" xml:space="preserve">
+    <value>无法加载 PDF。</value>
+  </data>
+  <data name="Explore.QuizNoLongerPublic" xml:space="preserve">
+    <value>该测验已不再公开。</value>
+  </data>
+  <data name="Explore.CollectionNoLongerPublic" xml:space="preserve">
+    <value>该合集已不再公开。</value>
+  </data>
+  <data name="Explore.CopiedToLibrary" xml:space="preserve">
+    <value>已将 {0} 复制到你的库。</value>
+  </data>
+  <data name="Common.Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Account.LogOut" xml:space="preserve">
+    <value>退出登录</value>
+  </data>
+  <data name="Account.LogIn" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Common.Send" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="Anki.AddToAnki" xml:space="preserve"><value>添加到 Anki</value></data>
+  <data name="Quiz.ItemActions" xml:space="preserve"><value>{0} 的操作</value></data>
+  <data name="Quiz.DeleteSentenceConfirm" xml:space="preserve"><value>移除此句子？</value></data>
+  <data name="Quiz.DeletedSentence" xml:space="preserve"><value>句子已移除。</value></data>
+  <data name="Quiz.JsonImportTopLevel" xml:space="preserve"><value>测验库顶层</value></data>
+  <data name="Quiz.JsonImport" xml:space="preserve"><value>导入 JSON</value></data>
+  <data name="Quiz.JsonImportKicker" xml:space="preserve"><value>从外部 AI 导入</value></data>
+  <data name="Quiz.JsonImportTitle" xml:space="preserve"><value>无需使用点数即可创建测验</value></data>
+  <data name="Quiz.JsonImportDescription" xml:space="preserve"><value>让任意 AI 生成 GlobeGlotter JSON，将其粘贴到此处，核对准确结果，然后导入到{0}。</value></data>
+  <data name="Quiz.JsonImportClose" xml:space="preserve"><value>关闭导入对话框</value></data>
+  <data name="Quiz.JsonImportInstructionsSummary" xml:space="preserve"><value>1. 复制给 AI 的说明</value></data>
+  <data name="Quiz.JsonImportInstructionsHelp" xml:space="preserve"><value>添加你想学习的内容，然后将此提示发送给 ChatGPT、Claude、Gemini 或其他 AI。</value></data>
+  <data name="Quiz.JsonImportCopyInstructions" xml:space="preserve"><value>复制 AI 说明</value></data>
+  <data name="Quiz.JsonImportPasteLabel" xml:space="preserve"><value>2. 粘贴生成的 JSON</value></data>
+  <data name="Quiz.JsonImportPastePlaceholder" xml:space="preserve"><value>在此粘贴 JSON 对象...</value></data>
+  <data name="Quiz.JsonImportFreeMeta" xml:space="preserve"><value>免费预览和导入 · 不调用 AI</value></data>
+  <data name="Quiz.JsonImportReviewKicker" xml:space="preserve"><value>3. 创建前检查</value></data>
+  <data name="Quiz.JsonImportPreviewTitle" xml:space="preserve"><value>导入预览</value></data>
+  <data name="Quiz.JsonImportCopyRepair" xml:space="preserve"><value>复制修复提示</value></data>
+  <data name="Quiz.JsonImportRepairWithAi" xml:space="preserve"><value>使用 AI 修复 · 消耗点数</value></data>
+  <data name="Quiz.JsonImportPreviewButton" xml:space="preserve"><value>预览 JSON</value></data>
+  <data name="Quiz.JsonImportApplyButton" xml:space="preserve"><value>全部导入</value></data>
+  <data name="Quiz.JsonImportPrivacy" xml:space="preserve"><value>预览和导入是确定性的，不会联系 AI 提供商。“使用 AI 修复”会将粘贴的文本发送给 GlobeGlotter 配置的 AI 并扣除点数。</value></data>
+  <data name="Home.PracticeRecallText" xml:space="preserve"><value>Use flashcards and typing exercises to make words stick.</value></data>
+  <data name="Nav.Translations" xml:space="preserve"><value>翻译</value></data>
+  <data name="Translations.Title" xml:space="preserve"><value>已保存的翻译</value></data><data name="Translations.Eyebrow" xml:space="preserve"><value>翻译器</value></data><data name="Translations.Saved" xml:space="preserve"><value>已保存的翻译</value></data><data name="Translations.Intro" xml:space="preserve"><value>你在 GlobeGlotter Translator 扩展中明确保存的翻译。</value></data>
+  <data name="Translations.CountOne" xml:space="preserve"><value>{0} 条翻译</value></data><data name="Translations.CountMany" xml:space="preserve"><value>{0} 条翻译</value></data><data name="Translations.None" xml:space="preserve"><value>尚无已保存的翻译</value></data><data name="Translations.NoneHelp" xml:space="preserve"><value>使用 GlobeGlotter Translator 扩展，并在翻译后选择保存。</value></data><data name="Translations.PagesAria" xml:space="preserve"><value>已保存翻译页面</value></data>
+  <data name="Translations.DetailTitle" xml:space="preserve"><value>已保存的翻译</value></data><data name="Translations.SavedAt" xml:space="preserve"><value>保存于</value></data><data name="Translations.DeleteConfirm" xml:space="preserve"><value>删除这条已保存的翻译？</value></data><data name="Translations.Preferences" xml:space="preserve"><value>翻译偏好</value></data><data name="Translations.Source" xml:space="preserve"><value>原文</value></data><data name="Translations.Translation" xml:space="preserve"><value>翻译</value></data><data name="Translations.Deleted" xml:space="preserve"><value>翻译已删除。</value></data>
+  <data name="Translations.Copied" xml:space="preserve"><value>已复制。</value></data><data name="Translations.CopyFailed" xml:space="preserve"><value>无法复制。请选择文本并手动复制。</value></data>
+  <data name="Translations.DeleteSessionConfirm" xml:space="preserve"><value>删除此已保存的翻译会话及其中的所有翻译？</value></data><data name="Translations.SessionDeleted" xml:space="preserve"><value>翻译会话已删除。</value></data>
+  <data name="Settings.Maximum" xml:space="preserve"><value>上限</value></data>
+  <data name="Speech.Title" xml:space="preserve"><value>朗读</value></data>
+  <data name="Speech.Provider" xml:space="preserve"><value>语音服务</value></data>
+  <data name="Speech.Browser" xml:space="preserve"><value>浏览器语音 · 不消耗GlobeGlotter积分</value></data>
+  <data name="Speech.ElevenLabs" xml:space="preserve"><value>ElevenLabs语音 · 消耗AI积分</value></data>
+  <data name="Speech.Credits" xml:space="preserve"><value>ElevenLabs按字符扣除小数积分，包括缓存音频。准备失败不收费。浏览器语音免费。</value></data>
+  <data name="Speech.Language" xml:space="preserve"><value>文本语言</value></data>
+  <data name="Speech.ChooseLanguage" xml:space="preserve"><value>选择语言</value></data>
+  <data name="Speech.Voice" xml:space="preserve"><value>声音</value></data>
+  <data name="Speech.Play" xml:space="preserve"><value>播放</value></data>
+  <data name="Speech.Loading" xml:space="preserve"><value>正在加载声音…</value></data>
+  <data name="Speech.ElevenLabsUnavailable" xml:space="preserve"><value>无法加载ElevenLabs声音。请重试或选择浏览器语音。</value></data>
+  <data name="Speech.NoElevenLabsVoices" xml:space="preserve"><value>当前配置的服务没有此语言的ElevenLabs声音。请选择浏览器语音或其他语言。</value></data>
+  <data name="Speech.NoBrowserVoices" xml:space="preserve"><value>没有此语言的浏览器声音。请选择ElevenLabs或在设备上安装声音。</value></data>
+  <data name="Speech.Price" xml:space="preserve"><value>总计：{0} AI积分（每个音频片段{1}）。</value></data>
+  <data name="Speech.Settings" xml:space="preserve"><value>语音设置</value></data>
+  <data name="Speech.Rate" xml:space="preserve"><value>每段最多{1}个字符，最多消耗{0}个AI积分。按字符计费。保存即接受此上限。</value></data>
+  <data name="Speech.Estimate" xml:space="preserve"><value>总计上限：{0}个AI积分</value></data>
+  <data name="Speech.ReviewRate" xml:space="preserve"><value>朗读前请查看并保存语音设置，以接受当前的ElevenLabs费率。</value></data>
+  <data name="Speech.VoiceUnavailable" xml:space="preserve"><value>已保存的语音不可用。请在语音设置中选择其他语音。</value></data>
+  <data name="Speech.UsesCredits" xml:space="preserve"><value>消耗AI积分</value></data>
+  <data name="Auth.SocialSignupUnavailable" xml:space="preserve"><value>暂时无法注册新账户。现有用户仍可登录。</value></data>
+  <data name="Usage.Title" xml:space="preserve"><value>账户用量</value></data>
+  <data name="Usage.Help" xml:space="preserve"><value>删除已保存的内容以释放空间。达到上限时，现有内容会保留。</value></data>
+  <data name="Usage.LimitReached" xml:space="preserve"><value>已达到存储上限。请打开账户用量以释放空间。</value></data>
+  <data name="Usage.SiteFull" xml:space="preserve"><value>GlobeGlotter的存储容量已满。请稍后重试。</value></data>
+  <data name="Usage.Resource" xml:space="preserve"><value>资源</value></data>
+  <data name="Usage.Used" xml:space="preserve"><value>已使用</value></data>
+  <data name="Usage.Reserved" xml:space="preserve"><value>已预留</value></data>
+  <data name="Usage.Maximum" xml:space="preserve"><value>上限</value></data>
+  <data name="Usage.DeleteHistory" xml:space="preserve"><value>删除练习记录</value></data>
+  <data name="Usage.HistoryHelp" xml:space="preserve"><value>删除测验作答和复习记录以释放空间。卡片及其当前学习计划将保留。</value></data>
+  <data name="Auth.SignupsClosed" xml:space="preserve"><value>新用户注册暂时关闭。现有用户仍可登录。</value></data>
+  <data name="Auth.SignupsLimited" xml:space="preserve"><value>新账户数量已达上限。请稍后重试。</value></data>
+  <data name="Usage.Initializing" xml:space="preserve"><value>正在计算存储使用量。请稍后重试。</value></data>
+  <data name="Usage.Resource.quizzes" xml:space="preserve"><value>测验</value></data>
+  <data name="Usage.Resource.quiz_items" xml:space="preserve"><value>测验题目</value></data>
+  <data name="Usage.Resource.largest_quiz_items" xml:space="preserve"><value>最大测验的题目数</value></data>
+  <data name="Usage.Resource.books" xml:space="preserve"><value>PDF 文件</value></data>
+  <data name="Usage.Resource.collections" xml:space="preserve"><value>合集</value></data>
+  <data name="Usage.Resource.chats" xml:space="preserve"><value>已保存的聊天</value></data>
+  <data name="Usage.Resource.transcripts" xml:space="preserve"><value>已保存的转录</value></data>
+  <data name="Usage.Resource.translations" xml:space="preserve"><value>已保存的翻译</value></data>
+  <data name="Usage.Resource.translation_sessions" xml:space="preserve"><value>翻译会话</value></data>
+  <data name="Usage.Resource.pdf_bytes" xml:space="preserve"><value>PDF 存储空间</value></data>
+  <data name="Usage.Resource.content_bytes" xml:space="preserve"><value>已存储的内容</value></data>
+  <data name="Payments.RoundedBalance" xml:space="preserve"><value>余额向上取整显示。实际扣费取决于使用量。</value></data>
+  <data name="Payments.InsufficientExactBalance" xml:space="preserve"><value>您的实际积分余额不足。显示的余额已向上取整；请充值或减少请求内容。</value></data>
+  <data name="Home.GlobeFocus" xml:space="preserve"><value>以所学语言为中心的地球仪：{0}</value></data>
+  <data name="Home.GlobeAria" xml:space="preserve"><value>世界地球仪</value></data>
+  <data name="Home.GlobeCaption" xml:space="preserve"><value>通过语言探索世界</value></data>
+  <data name="Home.FreestyleDescription" xml:space="preserve"><value>导入资料，将其整理为重点问题，并反复练习直到掌握。</value></data>
+  <data name="Home.Start" xml:space="preserve"><value>开始</value></data>
+  <data name="Home.CreateMaterial" xml:space="preserve"><value>按自己的方式创建学习资料</value></data>
+  <data name="Home.CreateMaterialText" xml:space="preserve"><value>自己编写测验、与 AI 助手一起创建，或从已有内容开始。</value></data>
+  <data name="Home.WriteIt" xml:space="preserve"><value>自己编写</value></data>
+  <data name="Home.AskAi" xml:space="preserve"><value>询问 AI</value></data>
+  <data name="Home.UsePicture" xml:space="preserve"><value>使用图片</value></data>
+  <data name="Home.ComingSoon" xml:space="preserve"><value>即将推出</value></data>
+  <data name="Home.PracticeSet" xml:space="preserve"><value>将资料变成练习集</value></data>
+  <data name="Home.PracticeSetText" xml:space="preserve"><value>选择抽认卡或输入答案，并可双向练习。</value></data>
+  <data name="Home.AnswerQuestion" xml:space="preserve"><value>哪个答案合适？</value></data>
+  <data name="Home.WordQuestion" xml:space="preserve"><value>这个词是什么意思？</value></data>
+  <data name="Home.Revisit" xml:space="preserve"><value>反复练习，直到熟练掌握</value></data>
+  <data name="Home.KeepWords" xml:space="preserve"><value>让实用词汇随手可得</value></data>
+  <data name="Home.RevisitText" xml:space="preserve"><value>重复练习需要巩固的知识，按自己的节奏进步。</value></data>
+  <data name="Home.KeepWordsText" xml:space="preserve"><value>通过重点测验复习，再将所需词汇保存到 Anki。</value></data>
+  <data name="Home.ExploreWays" xml:space="preserve"><value>探索更多学习方式</value></data>
+  <data name="AppSettings.Title" xml:space="preserve"><value>设置</value></data>
+  <data name="AppSettings.General" xml:space="preserve"><value>常规</value></data>
+  <data name="AppSettings.Account" xml:space="preserve"><value>账户</value></data>
+  <data name="AppSettings.Admin" xml:space="preserve"><value>管理</value></data>
+  <data name="AppSettings.Game" xml:space="preserve"><value>游戏</value></data>
+  <data name="AppSettings.GameUsage" xml:space="preserve"><value>游戏使用情况</value></data>
+  <data name="AppSettings.AvatarUsage" xml:space="preserve"><value>Speaking 使用情况</value></data>
+  <data name="Quiz.GotIt" xml:space="preserve"><value>记住了</value></data>
+  <data name="Quiz.Hard" xml:space="preserve"><value>困难</value></data>
+  <data name="Quiz.TwoChoiceSwipeHint" xml:space="preserve"><value>← 再来一次 · 记住了 →</value></data>
+  <data name="Quiz.AnkiSwipeHint" xml:space="preserve"><value>← 再来一次 · 简单 →</value></data>
+  <data name="Layout.Menu" xml:space="preserve"><value>菜单</value></data>
+  <data name="Transcripts.AvatarConversation" xml:space="preserve"><value>Speaking 对话</value></data>
+  <data name="Transcripts.AvatarConversationFor" xml:space="preserve"><value>Speaking 对话 · {0}</value></data>
+  <data name="Transcripts.SpokenTurnOne" xml:space="preserve"><value>{0} 次发言</value></data>
+  <data name="Transcripts.SpokenTurnMany" xml:space="preserve"><value>{0} 次发言</value></data>
+  <data name="Settings.RangeStart" xml:space="preserve"><value>范围起点（%）</value></data>
+  <data name="Settings.RangeEnd" xml:space="preserve"><value>范围终点（%）</value></data>
+  <!-- English guide copy pending translation. -->
+  <data name="Transcripts.Guide.Install" xml:space="preserve"><value>Get the Chrome extension</value></data>
+  <data name="Transcripts.Guide.GuideLink" xml:space="preserve"><value>How live subtitles work</value></data>
+  <data name="Transcripts.Guide.Title" xml:space="preserve"><value>Live subtitles &amp; saved transcripts</value></data>
+  <data name="Transcripts.Guide.Intro" xml:space="preserve"><value>Follow spoken audio in a Chrome tab with live captions, then return to saved original speech in your transcript library.</value></data>
+  <data name="Transcripts.Guide.SetupTitle" xml:space="preserve"><value>1. Install and connect</value></data>
+  <data name="Transcripts.Guide.Setup" xml:space="preserve"><value>Install GlobeGlotter Live Subtitles from the Chrome Web Store and pin it in Chrome. Open a regular web page with spoken audio, open the extension, and choose Connect GlobeGlotter. Sign in in the tab that opens. After it closes, reopen the extension on the tab you want to subtitle.</value></data>
+  <data name="Transcripts.Guide.ChooseTitle" xml:space="preserve"><value>2. Choose your captions</value></data>
+  <data name="Transcripts.Guide.Choose" xml:space="preserve"><value>Choose an available subtitle mode and subtitle language. Spoken-language detection is automatic; use the spoken language hint when available if detection needs help. Available modes, languages, and current credit prices are shown in the extension.</value></data>
+  <data name="Transcripts.Guide.Original" xml:space="preserve"><value>Original captions: captions in the spoken language, without translation.</value></data>
+  <data name="Transcripts.Guide.Scribe" xml:space="preserve"><value>Budget (Scribe + Cloudflare): speech recognition with translated captions. You can turn partial captions off before starting to show only finalized phrases.</value></data>
+  <data name="Transcripts.Guide.Enhanced" xml:space="preserve"><value>Best (Enhanced): streaming translated captions. Saving original speech adds a separate speech-recognition step.</value></data>
+  <data name="Transcripts.Guide.SaveTitle" xml:space="preserve"><value>3. Choose whether to save</value></data>
+  <data name="Transcripts.Guide.Save" xml:space="preserve"><value>Before starting, enable Save original speech transcript if you want to keep the session. This is optional and off by default. Choose the GlobeGlotter quiz language when prompted: this decides which learning-language library contains the transcript. The saved text is finalized original-language speech, not the translated subtitle overlay. Enable saving again for each new session.</value></data>
+  <data name="Transcripts.Guide.StartTitle" xml:space="preserve"><value>4. Start, watch, and stop</value></data>
+  <data name="Transcripts.Guide.Start" xml:space="preserve"><value>Review the displayed credit price and disclosures, then press Start subtitles. Audio from the selected tab keeps playing while captions appear over the page. You can close the extension popup while watching. Reopen it and press Stop subtitles when finished. A full-page navigation stops capture; start again on the new page.</value></data>
+  <data name="Transcripts.Guide.LibraryTitle" xml:space="preserve"><value>5. Revisit your transcripts</value></data>
+  <data name="Transcripts.Guide.Library" xml:space="preserve"><value>Choose View saved transcripts in the extension or open Transcripts on this site. Use the same account and learning language you selected when saving. Open a transcript to read it, rename it, or delete it. Stop an active session before deleting its transcript. This library can also contain saved Speaking conversations.</value></data>
+  <data name="Transcripts.Guide.CreditsTitle" xml:space="preserve"><value>Credits and availability</value></data>
+  <data name="Transcripts.Guide.Credits" xml:space="preserve"><value>Use the live price and balance shown in the extension before starting; prices can differ by mode and saving options. Provider-reported audio usage consumes credits even when captions are interrupted or inaccurate. If credits or service availability prevent starting, follow the message in the extension. A service budget limit may show a reset time.</value></data>
+  <data name="Transcripts.Guide.PrivacyTitle" xml:space="preserve"><value>What is processed and saved?</value></data>
+  <data name="Transcripts.Guide.Privacy" xml:space="preserve"><value>Starting subtitles sends the selected tab’s audio through GlobeGlotter to the providers needed for your mode: ElevenLabs for speech recognition, Cloudflare for Budget translation, and OpenAI for Best translation. GlobeGlotter does not store tab audio. Optional saved transcripts stay in your private account until you delete the transcript or account. Providers may retain service logs under their policies.</value></data>
+  <data name="Transcripts.Guide.TroubleTitle" xml:space="preserve"><value>Troubleshooting</value></data>
+  <data name="Transcripts.Guide.Trouble" xml:space="preserve"><value>No captions? Check that the selected tab is playing speech, that you are on a regular web page rather than a Chrome internal page, and that the extension shows an active session. Reopen it to check connection, credit, or service messages. If speech is detected incorrectly, try the spoken language hint. After navigation or a stopped connection, start a new session.</value></data>
+  <data name="Transcripts.Guide.Missing" xml:space="preserve"><value>Missing transcript? Check that saving was enabled before that session, that you are signed in to the same account, and that the site’s learning language matches the quiz language chosen in the extension. Sessions started with saving off do not appear retroactively.</value></data>
+  <data name="Transcripts.Guide.Accuracy" xml:space="preserve"><value>Captions and translations are AI-generated and can be wrong. Use the original audio to check important details.</value></data>
+  <data name="Transcripts.Guide.Back" xml:space="preserve"><value>Open transcript library</value></data>
+  <data name="Client.MoveQuizFailed" xml:space="preserve"><value>无法移动此测验。</value></data>
+  <data name="Guest.Sample" xml:space="preserve"><value>示例内容。可以在这里练习，更改不会保存。</value></data>
+  <data name="Guest.Library" xml:space="preserve"><value>我的资料库</value></data>
+  <data name="Guest.Create" xml:space="preserve"><value>登录以创建自己的内容</value></data>
+  <data name="Layout.Skip" xml:space="preserve"><value>跳至内容</value></data>
+  <data name="Layout.Speaking" xml:space="preserve"><value>口语练习</value></data>
+  <data name="AppSettings.Dark" xml:space="preserve"><value>深色模式</value></data>
+  <data name="AppSettings.Light" xml:space="preserve"><value>浅色模式</value></data>
+  <data name="Home.FreestyleTitle" xml:space="preserve"><value>使用 Freestyle 学习任意主题</value></data>
+  <data name="Speech.SignIn" xml:space="preserve"><value>登录以使用 ElevenLabs 语音</value></data>
+  <data name="Common.PageLabel" xml:space="preserve"><value>页</value></data>
+  <data name="Common.NoMatches" xml:space="preserve"><value>没有匹配项</value></data>
+  <data name="Error.NotFound" xml:space="preserve"><value>找不到页面</value></data>
+  <data name="Quiz.Prompt" xml:space="preserve"><value>问题</value></data>
+  <data name="Quiz.Prompts" xml:space="preserve"><value>问题</value></data>
+  <data name="Quiz.PromptLower" xml:space="preserve"><value>问题</value></data>
+  <data name="Quiz.PromptsLower" xml:space="preserve"><value>问题</value></data>
+  <data name="Quiz.NewPrompt" xml:space="preserve"><value>请先在上方添加问题和答案。</value></data>
+  <data name="Quiz.PromptExample" xml:space="preserve"><value>哪颗行星离太阳最近？</value></data>
+  <data name="Quiz.AnswerExample" xml:space="preserve"><value>水星</value></data>
+  <data name="Quiz.AddItem" xml:space="preserve"><value>添加条目</value></data>
+  <data name="Quiz.Moved" xml:space="preserve"><value>测验已移动</value></data>
+  <data name="Quiz.Move" xml:space="preserve"><value>移动</value></data>
+  <data name="Quiz.CollectionRemoval" xml:space="preserve"><value>此集合中的测验将移至顶层。</value></data>
+  <data name="Quiz.ImageInfo" xml:space="preserve"><value>从不超过 8 MB 的图片中提取文字。图片将发送给 AI 处理并消耗点数。</value></data>
+  <data name="Quiz.Image" xml:space="preserve"><value>图片</value></data>
+  <data name="Quiz.ImageSize" xml:space="preserve"><value>请选择较小的图片。</value></data>
+  <data name="Quiz.ImageText" xml:space="preserve"><value>提取的文字</value></data>
+  <data name="Quiz.Extract" xml:space="preserve"><value>提取文字</value></data>
+  <data name="Anki.Added" xml:space="preserve"><value>已添加到 Anki</value></data>
+  <data name="Quiz.ContentChanged" xml:space="preserve"><value>学习内容已更改。请重新打开测验以继续。</value></data>
+  <data name="Quiz.MoveNamed" xml:space="preserve"><value>移动{0}</value></data>
+  <data name="Import.Bytes" xml:space="preserve"><value>{0} / {1} 字节</value></data>
+  <data name="Import.One" xml:space="preserve"><value>已导入 {0} 个测验</value></data>
+  <data name="Import.Many" xml:space="preserve"><value>已导入 {0} 个测验</value></data>
+  <data name="Import.ReviewRepair" xml:space="preserve"><value>请先检查 AI 修复的内容再导入。</value></data>
+  <data name="Import.Review" xml:space="preserve"><value>请先检查更新的内容再导入。</value></data>
+  <data name="Import.Repaired" xml:space="preserve"><value>已免费修复格式。请检查更新后的 JSON。</value></data>
+  <data name="Import.Edits" xml:space="preserve"><value>已保留修改。请重新预览更新后的 JSON。</value></data>
+  <data name="Import.EditsPaid" xml:space="preserve"><value>已保留修改。已放弃的 AI 修复仍可能消耗了点数。</value></data>
+  <data name="Import.RepairTimeout" xml:space="preserve"><value>修复超时。重试前请查看点数使用情况。</value></data>
+  <data name="Import.Timeout" xml:space="preserve"><value>预览超时。请重试。</value></data>
+  <data name="Import.Unknown" xml:space="preserve"><value>导入状态未知。重试前请检查资料库。</value></data>
+  <data name="Anki.Focus" xml:space="preserve"><value>专注模式</value></data>
+  <data name="Anki.Empty" xml:space="preserve"><value>你的 Anki 集合为空</value></data>
+  <data name="Anki.EmptyHint" xml:space="preserve"><value>选择测验或单个条目来开始间隔复习。</value></data>
+  <data name="Anki.Updated" xml:space="preserve"><value>Anki 已更新</value></data>
+  <data name="Anki.Unlinked" xml:space="preserve"><value>已从 Anki 中移除测验。</value></data>
+  <data name="Anki.Linked" xml:space="preserve"><value>测验已添加到 Anki。</value></data>
+  <data name="Anki.Sentences" xml:space="preserve"><value>包含句子</value></data>
+  <data name="Anki.LinkHelp" xml:space="preserve"><value>关联的测验将包含日后新增的内容。你也可以在下方单独选择条目。</value></data>
+  <data name="Anki.Limit" xml:space="preserve"><value>请先保存这 {0} 项更改再继续选择。</value></data>
+  <data name="Anki.Save" xml:space="preserve"><value>保存更改</value></data>
+  <data name="Anki.SaveOne" xml:space="preserve"><value>保存 {0} 项更改</value></data>
+  <data name="Anki.SaveMany" xml:space="preserve"><value>保存 {0} 项更改</value></data>
+  <data name="Anki.Quizzes" xml:space="preserve"><value>已添加的测验</value></data>
+  <data name="Anki.Remove" xml:space="preserve"><value>从 Anki 移除{0}</value></data>
+  <data name="Anki.AddedCount" xml:space="preserve"><value>已添加到 Anki · {0}</value></data>
+  <data name="Anki.RemovedCount" xml:space="preserve"><value>已从 Anki 移除 · {0}</value></data>
+  <data name="Anki.AddedOne" xml:space="preserve"><value>已添加 1 个条目到 Anki。</value></data>
+  <data name="Anki.RemovedOne" xml:space="preserve"><value>已从 Anki 移除 1 个条目。</value></data>
+  <data name="Common.Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="Anki.Changed" xml:space="preserve"><value>学习内容已更改。</value></data>
+  <data name="Anki.Update" xml:space="preserve"><value>更新复习</value></data>
+  <data name="Anki.Today" xml:space="preserve"><value>此方向今天的学习</value></data>
+  <data name="Anki.Due" xml:space="preserve"><value>待复习 {0} 张</value></data>
+  <data name="Anki.New" xml:space="preserve"><value>新卡片 {0} 张</value></data>
+  <data name="Anki.DoneToday" xml:space="preserve"><value>今日已复习 {0} 张</value></data>
+  <data name="Anki.Retention" xml:space="preserve"><value>记忆保持率 {0}%</value></data>
+  <data name="Anki.NoCards" xml:space="preserve"><value>此方向没有卡片</value></data>
+  <data name="Anki.Done" xml:space="preserve"><value>暂时已全部完成</value></data>
+  <data name="Anki.NextDue" xml:space="preserve"><value>下一张卡片的复习时间为 {0}</value></data>
+  <data name="Anki.NoneDue" xml:space="preserve"><value>此方向没有待复习的卡片。</value></data>
+  <data name="Anki.Stats" xml:space="preserve"><value>复习统计</value></data>
+  <data name="Anki.Total" xml:space="preserve"><value>{0} 张卡片</value></data>
+  <data name="Anki.Learning" xml:space="preserve"><value>学习中 {0} 张</value></data>
+  <data name="Anki.Month" xml:space="preserve"><value>过去 30 天复习 {0} 次</value></data>
+  <data name="Anki.Activity" xml:space="preserve"><value>复习活动</value></data>
+  <data name="Anki.Forecast" xml:space="preserve"><value>复习计划</value></data>
+  <data name="Anki.Retry" xml:space="preserve"><value>重试原评分</value></data>
+  <data name="Anki.CardChanged" xml:space="preserve"><value>卡片已更改。请重新加载本次学习以继续。</value></data>
+  <data name="Quiz.ImageType" xml:space="preserve"><value>请选择 PNG 或 JPEG 图片。</value></data>
+  <data name="Payments.InvalidLink" xml:space="preserve"><value>无法打开结账页面。请重试。</value></data>
+  <data name="Usage.HistoryDeleted" xml:space="preserve"><value>已删除练习记录</value></data>
+  <data name="Assistant.HelpfulQuestion" xml:space="preserve"><value>这有帮助吗？</value></data>
+  <data name="Assistant.Reason.helpful" xml:space="preserve"><value>有帮助</value></data>
+  <data name="Assistant.NotHelpful" xml:space="preserve"><value>没有帮助</value></data>
+  <data name="Assistant.Thanks" xml:space="preserve"><value>感谢你的反馈。</value></data>
+  <data name="Assistant.OptionalDetails" xml:space="preserve"><value>更多说明（可选）</value></data>
+  <data name="Assistant.Clear" xml:space="preserve"><value>清除</value></data>
+  <data name="Assistant.OpenQuiz" xml:space="preserve"><value>打开测验</value></data>
+  <data name="Assistant.Applied" xml:space="preserve"><value>已应用</value></data>
+  <data name="Assistant.Rejected" xml:space="preserve"><value>已拒绝</value></data>
+  <data name="Assistant.Apply" xml:space="preserve"><value>应用</value></data>
+  <data name="Assistant.Reject" xml:space="preserve"><value>拒绝</value></data>
+  <data name="Assistant.Rename" xml:space="preserve"><value>重命名聊天</value></data>
+  <data name="Assistant.ChatName" xml:space="preserve"><value>聊天名称</value></data>
+  <data name="Assistant.DeleteConfirm" xml:space="preserve"><value>删除“{0}”及其所有消息吗？</value></data>
+  <data name="Assistant.FromConversation" xml:space="preserve"><value>根据这段口语对话创建测验。</value></data>
+  <data name="Assistant.SpeakingContext" xml:space="preserve"><value>当前口语对话</value></data>
+  <data name="Assistant.QuizSelected" xml:space="preserve"><value>测验已设为“{0}”。</value></data>
+  <data name="Assistant.Reading" xml:space="preserve"><value>正在阅读“{0}”。</value></data>
+  <data name="Assistant.Vocabulary" xml:space="preserve"><value>请从这段文字添加实用词汇</value></data>
+  <data name="Assistant.Reason.correct" xml:space="preserve"><value>正确</value></data>
+  <data name="Assistant.Reason.clear" xml:space="preserve"><value>清楚</value></data>
+  <data name="Assistant.Reason.saved_time" xml:space="preserve"><value>节省了时间</value></data>
+  <data name="Assistant.Reason.tool_worked" xml:space="preserve"><value>操作成功</value></data>
+  <data name="Assistant.Reason.other" xml:space="preserve"><value>其他</value></data>
+  <data name="Assistant.Reason.incorrect" xml:space="preserve"><value>错误</value></data>
+  <data name="Assistant.Reason.irrelevant" xml:space="preserve"><value>不相关</value></data>
+  <data name="Assistant.Reason.confusing" xml:space="preserve"><value>令人困惑</value></data>
+  <data name="Assistant.Reason.too_slow" xml:space="preserve"><value>太慢</value></data>
+  <data name="Assistant.Reason.tool_failed" xml:space="preserve"><value>操作失败</value></data>
+  <data name="Assistant.Reason.unsafe_or_inappropriate" xml:space="preserve"><value>不恰当</value></data>
+  <data name="Assistant.UsingConversation" xml:space="preserve"><value>正在使用当前对话。分享的文字会保留在此聊天中。</value></data>
+  <data name="Assistant.ConversationEnded" xml:space="preserve"><value>对话已结束。分享的文字会保留在此聊天中。</value></data>
+  <data name="Assistant.ContextFailed" xml:space="preserve"><value>无法保存聊天上下文。</value></data>
+  <data name="Assistant.Unavailable" xml:space="preserve"><value>此对话已不可用。请选择文字记录或直接发送。</value></data>
+  <data name="Assistant.QuizCreated" xml:space="preserve"><value>测验已创建。</value></data>
+  <data name="Legal.LocalPreview" xml:space="preserve"><value>本地预览。尚未配置联系信息。</value></data>
+  <data name="Legal.NoContact" xml:space="preserve"><value>暂无联系方式</value></data>
+  <data name="Admin.Captures" xml:space="preserve"><value>翻译捕获记录</value></data>
+  <data name="Admin.CapturesHelp" xml:space="preserve"><value>下载你最近的捕获记录，或输入会话 ID。</value></data>
+  <data name="Admin.SessionId" xml:space="preserve"><value>会话 ID</value></data>
+  <data name="Admin.LatestCapture" xml:space="preserve"><value>最近的记录</value></data>
+  <data name="Admin.DownloadJson" xml:space="preserve"><value>下载 JSON</value></data>
+  <data name="Admin.Granted" xml:space="preserve"><value>已记录额度发放</value></data>
+  <data name="Admin.CreditsIntro" xml:space="preserve"><value>账户余额、发放、预留和使用情况。</value></data>
+  <data name="Admin.DownloadLatest" xml:space="preserve"><value>下载最近的 Scribe 记录</value></data>
+  <data name="Admin.SearchUsers" xml:space="preserve"><value>按邮箱搜索用户</value></data>
+  <data name="Admin.Users" xml:space="preserve"><value>用户</value></data>
+  <data name="Admin.User" xml:space="preserve"><value>用户</value></data>
+  <data name="Admin.Balance" xml:space="preserve"><value>余额</value></data>
+  <data name="Admin.Available" xml:space="preserve"><value>可用</value></data>
+  <data name="Admin.Trial" xml:space="preserve"><value>试用</value></data>
+  <data name="Admin.CreditSummary" xml:space="preserve"><value>可用 {0} · 已预留 {1}</value></data>
+  <data name="Admin.GrantCredits" xml:space="preserve"><value>发放额度</value></data>
+  <data name="Admin.GrantReason" xml:space="preserve"><value>发放原因</value></data>
+  <data name="Admin.Grant" xml:space="preserve"><value>发放</value></data>
+  <data name="Admin.Empty" xml:space="preserve"><value>没有匹配的记录。</value></data>
+  <data name="Admin.Transactions" xml:space="preserve"><value>最近的交易</value></data>
+  <data name="Admin.When" xml:space="preserve"><value>时间</value></data>
+  <data name="Admin.Type" xml:space="preserve"><value>类型</value></data>
+  <data name="Admin.Feature" xml:space="preserve"><value>功能</value></data>
+  <data name="Admin.Credits" xml:space="preserve"><value>额度</value></data>
+  <data name="Admin.Tokens" xml:space="preserve"><value>令牌</value></data>
+  <data name="Admin.Note" xml:space="preserve"><value>备注</value></data>
+  <data name="Admin.Pricing" xml:space="preserve"><value>客户实际价格</value></data>
+  <data name="Admin.TokenFeatures" xml:space="preserve"><value>按令牌计费的功能</value></data>
+  <data name="Admin.Multipliers" xml:space="preserve"><value>模型倍率</value></data>
+  <data name="Admin.Subtitles" xml:space="preserve"><value>字幕</value></data>
+  <data name="Admin.Service" xml:space="preserve"><value>服务</value></data>
+  <data name="Admin.Code" xml:space="preserve"><value>代码</value></data>
+  <data name="Admin.Rate" xml:space="preserve"><value>费率</value></data>
+  <data name="Admin.Source" xml:space="preserve"><value>来源</value></data>
+  <data name="Admin.Provider" xml:space="preserve"><value>提供商</value></data>
+  <data name="Admin.Model" xml:space="preserve"><value>模型</value></data>
+  <data name="Admin.Operation" xml:space="preserve"><value>操作</value></data>
+  <data name="Admin.GameHelp" xml:space="preserve"><value>以美元估算的提供商费用。游戏不会消耗学习额度。</value></data>
+  <data name="Admin.SpeakingHelp" xml:space="preserve"><value>瑞典克朗估算值与扣除的额度分开计算。收听时长包括提交的静音。</value></data>
+  <data name="Admin.OpenGame" xml:space="preserve"><value>打开游戏</value></data>
+  <data name="Admin.From" xml:space="preserve"><value>从</value></data>
+  <data name="Admin.To" xml:space="preserve"><value>到</value></data>
+  <data name="Admin.Filter" xml:space="preserve"><value>筛选</value></data>
+  <data name="Admin.Reset" xml:space="preserve"><value>重置</value></data>
+  <data name="Admin.Calls" xml:space="preserve"><value>调用</value></data>
+  <data name="Admin.Unpriced" xml:space="preserve"><value>未定价</value></data>
+  <data name="Admin.Pending" xml:space="preserve"><value>待处理</value></data>
+  <data name="Admin.EstimatedUsd" xml:space="preserve"><value>估算金额（美元）</value></data>
+  <data name="Admin.EstimatedSek" xml:space="preserve"><value>估算金额（瑞典克朗）</value></data>
+  <data name="Admin.SavedSek" xml:space="preserve"><value>节省金额（瑞典克朗）</value></data>
+  <data name="Admin.TokenCalls" xml:space="preserve"><value>令牌调用</value></data>
+  <data name="Admin.Audio" xml:space="preserve"><value>音频（秒）</value></data>
+  <data name="Admin.Characters" xml:space="preserve"><value>字符</value></data>
+  <data name="Admin.Input" xml:space="preserve"><value>输入</value></data>
+  <data name="Admin.Output" xml:space="preserve"><value>输出</value></data>
+  <data name="Admin.Other" xml:space="preserve"><value>其他</value></data>
+  <data name="Admin.TotalTokens" xml:space="preserve"><value>令牌总数</value></data>
+  <data name="Admin.Time" xml:space="preserve"><value>时间（UTC）</value></data>
+  <data name="Admin.Session" xml:space="preserve"><value>会话</value></data>
+  <data name="Admin.Endpoint" xml:space="preserve"><value>终结点</value></data>
+  <data name="Admin.Tier" xml:space="preserve"><value>层级</value></data>
+  <data name="Admin.Outcome" xml:space="preserve"><value>结果</value></data>
+  <data name="Admin.Cached" xml:space="preserve"><value>已缓存</value></data>
+  <data name="Admin.CacheWrites" xml:space="preserve"><value>缓存写入</value></data>
+  <data name="Admin.Measurement" xml:space="preserve"><value>计量</value></data>
+  <data name="Admin.Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Admin.Breakdown" xml:space="preserve"><value>按提供商、模型和操作分类</value></data>
+  <data name="Admin.RecentCalls" xml:space="preserve"><value>最近的调用</value></data>
+  <data name="Admin.TotalHelp" xml:space="preserve"><value>总计涵盖所有匹配的事件。选择会话以查看调用。</value></data>
+  <data name="Admin.SessionCount" xml:space="preserve"><value>{0} 次会话</value></data>
+  <data name="Admin.Active" xml:space="preserve"><value>活跃时间（秒）</value></data>
+  <data name="Admin.Latest" xml:space="preserve"><value>最新（UTC）</value></data>
+  <data name="Avatar.Failed" xml:space="preserve"><value>对话场景加载失败。请重新加载。</value></data>
+  <data name="Avatar.CloseSettings" xml:space="preserve"><value>关闭对话设置</value></data>
+  <data name="Avatar.OpenSettings" xml:space="preserve"><value>打开对话设置</value></data>
+  <data name="Avatar.Close" xml:space="preserve"><value>关闭设置</value></data>
+  <data name="Avatar.Open" xml:space="preserve"><value>打开设置</value></data>
+  <data name="Avatar.Canvas" xml:space="preserve"><value>你的动画对话伙伴</value></data>
+  <data name="Avatar.PartnerName" xml:space="preserve"><value>{0}，你的动画对话伙伴</value></data>
+  <data name="Avatar.PartnerAi" xml:space="preserve"><value>AI 对话伙伴</value></data>
+  <data name="Avatar.Preparing" xml:space="preserve"><value>正在准备</value></data>
+  <data name="Avatar.PreparePartner" xml:space="preserve"><value>正在准备你的对话伙伴…</value></data>
+  <data name="Avatar.PreparingName" xml:space="preserve"><value>正在准备 {0}…</value></data>
+  <data name="Avatar.Chat" xml:space="preserve"><value>对话聊天</value></data>
+  <data name="Avatar.ExpandChat" xml:space="preserve"><value>展开对话聊天</value></data>
+  <data name="Avatar.MinimizeChat" xml:space="preserve"><value>最小化聊天</value></data>
+  <data name="Avatar.Conversation" xml:space="preserve"><value>对话</value></data>
+  <data name="Avatar.NewMessages" xml:space="preserve"><value>新消息</value></data>
+  <data name="Avatar.Clear" xml:space="preserve"><value>清空显示</value></data>
+  <data name="Avatar.ClearHelp" xml:space="preserve"><value>清空显示并保留对话上下文</value></data>
+  <data name="Avatar.Messages" xml:space="preserve"><value>对话消息</value></data>
+  <data name="Avatar.Empty" xml:space="preserve"><value>对话将显示在这里。</value></data>
+  <data name="Avatar.CouldSay" xml:space="preserve"><value>你可以这样说</value></data>
+  <data name="Avatar.Resize" xml:space="preserve"><value>调整聊天大小</value></data>
+  <data name="Avatar.ResizeHelp" xml:space="preserve"><value>拖动或按方向键调整大小</value></data>
+  <data name="Avatar.MoveChat" xml:space="preserve"><value>移动聊天</value></data>
+  <data name="Avatar.MoveHelp" xml:space="preserve"><value>拖动或按方向键移动</value></data>
+  <data name="Avatar.Hold" xml:space="preserve"><value>按住录音</value></data>
+  <data name="Avatar.HandsFree" xml:space="preserve"><value>免提对话</value></data>
+  <data name="Avatar.StartHandsFree" xml:space="preserve"><value>开始免提</value></data>
+  <data name="Avatar.PauseHandsFree" xml:space="preserve"><value>暂停免提</value></data>
+  <data name="Avatar.RestartHandsFree" xml:space="preserve"><value>重启免提</value></data>
+  <data name="Avatar.Release" xml:space="preserve"><value>松开发送</value></data>
+  <data name="Avatar.StartOver" xml:space="preserve"><value>重新开始</value></data>
+  <data name="Avatar.Settings" xml:space="preserve"><value>对话设置</value></data>
+  <data name="Avatar.Quality" xml:space="preserve"><value>画面质量</value></data>
+  <data name="Avatar.Auto" xml:space="preserve"><value>自动</value></data>
+  <data name="Avatar.High" xml:space="preserve"><value>高</value></data>
+  <data name="Avatar.Low" xml:space="preserve"><value>低</value></data>
+  <data name="Avatar.QualityHelp" xml:space="preserve"><value>自动模式会先简化背景效果，保持对话伙伴的画面清晰。</value></data>
+  <data name="Avatar.Partner" xml:space="preserve"><value>对话伙伴</value></data>
+  <data name="Avatar.Male" xml:space="preserve"><value>男声</value></data>
+  <data name="Avatar.Female" xml:space="preserve"><value>女声</value></data>
+  <data name="Avatar.ChoosePartner" xml:space="preserve"><value>选择伙伴，然后按住麦克风说话。</value></data>
+  <data name="Avatar.Level" xml:space="preserve"><value>语言水平</value></data>
+  <data name="Avatar.LevelA" xml:space="preserve"><value>A · 简单词汇和短句</value></data>
+  <data name="Avatar.LevelB" xml:space="preserve"><value>B · 日常语言，细节稍多</value></data>
+  <data name="Avatar.LevelC" xml:space="preserve"><value>C · 自然对话</value></data>
+  <data name="Avatar.LevelHelp" xml:space="preserve"><value>A 和 B 简化回复，C 保持通常的对话风格。从你下一次发言起生效。</value></data>
+  <data name="Avatar.Purpose" xml:space="preserve"><value>你想做什么？</value></data>
+  <data name="Avatar.JustTalk" xml:space="preserve"><value>自由对话</value></data>
+  <data name="Avatar.QuizHelp" xml:space="preserve"><value>选择一个测验，在自然对话中练习其中的词句。没有分数，也没有压力。</value></data>
+  <data name="Avatar.Practice" xml:space="preserve"><value>你想练习什么？</value></data>
+  <data name="Avatar.PracticeSample" xml:space="preserve"><value>点咖啡、准备求职面试，或用过去时描述我的周末。</value></data>
+  <data name="Avatar.PracticeHelp" xml:space="preserve"><value>可选。添加想重点练习的话题、情境或技能。更改后会开始新对话。</value></data>
+  <data name="Avatar.Language" xml:space="preserve"><value>伙伴会使用你正在学习的语言。</value></data>
+  <data name="Avatar.Voice" xml:space="preserve"><value>语音与你学习的语言相匹配。</value></data>
+  <data name="Avatar.TalkMode" xml:space="preserve"><value>你想怎么交谈？</value></data>
+  <data name="Avatar.Push" xml:space="preserve"><value>按住说话</value></data>
+  <data name="Avatar.PushHelp" xml:space="preserve"><value>说话时按住按钮</value></data>
+  <data name="Avatar.Free" xml:space="preserve"><value>免提</value></data>
+  <data name="Avatar.FreeHelp" xml:space="preserve"><value>自然说话，随时打断</value></data>
+  <data name="Avatar.Help" xml:space="preserve"><value>对话帮助</value></data>
+  <data name="Avatar.English" xml:space="preserve"><value>英语翻译</value></data>
+  <data name="Avatar.Understand" xml:space="preserve"><value>理解伙伴的回复</value></data>
+  <data name="Avatar.Suggestions" xml:space="preserve"><value>建议回答</value></data>
+  <data name="Avatar.SuggestionHelp" xml:space="preserve"><value>提示接下来可以说什么</value></data>
+  <data name="Avatar.NextReply" xml:space="preserve"><value>下次回复时生效。</value></data>
+  <data name="Avatar.AutoSave" xml:space="preserve"><value>自动保存对话</value></data>
+  <data name="Avatar.AutoSaveHelp" xml:space="preserve"><value>将发言保存到转录库。未保存的对话在 8 小时无活动后失效，服务器重启也会导致对话丢失。</value></data>
+  <data name="Avatar.Ask" xml:space="preserve"><value>询问助手</value></data>
+  <data name="Avatar.MakeQuiz" xml:space="preserve"><value>创建测验</value></data>
+  <data name="Avatar.Save" xml:space="preserve"><value>保存转录</value></data>
+  <data name="Avatar.Update" xml:space="preserve"><value>更新转录</value></data>
+  <data name="Avatar.Saved" xml:space="preserve"><value>已保存转录</value></data>
+  <data name="Avatar.OpenTranscript" xml:space="preserve"><value>打开转录</value></data>
+  <data name="Avatar.New" xml:space="preserve"><value>新对话</value></data>
+  <data name="Avatar.SavePrompt" xml:space="preserve"><value>要保存对话吗？</value></data>
+  <data name="Avatar.SavePromptHelp" xml:space="preserve"><value>还有未保存的发言。请先保存为转录再继续。</value></data>
+  <data name="Avatar.Discard" xml:space="preserve"><value>放弃未保存的发言</value></data>
+  <data name="Avatar.Suppressed" xml:space="preserve"><value>删除后已暂停自动保存。保存即可恢复。</value></data>
+  <data name="Avatar.Unsaved" xml:space="preserve"><value>{0} 条未保存的发言</value></data>
+  <data name="Avatar.UsageEmpty" xml:space="preserve"><value>当前会话 · 0 额度</value></data>
+  <data name="Avatar.Attribution" xml:space="preserve"><value>角色制作人员</value></data>
+  <data name="Avatar.Ready" xml:space="preserve"><value>准备就绪</value></data>
+  <data name="Avatar.Connecting" xml:space="preserve"><value>连接中</value></data>
+  <data name="Avatar.Reconnecting" xml:space="preserve"><value>正在重连</value></data>
+  <data name="Avatar.Listening" xml:space="preserve"><value>正在聆听</value></data>
+  <data name="Avatar.Thinking" xml:space="preserve"><value>思考中</value></data>
+  <data name="Avatar.Speaking" xml:space="preserve"><value>正在说话</value></data>
+  <data name="Avatar.Muted" xml:space="preserve"><value>麦克风已静音</value></data>
+  <data name="Avatar.YourTurn" xml:space="preserve"><value>轮到你了</value></data>
+  <data name="Avatar.You" xml:space="preserve"><value>你</value></data>
+  <data name="Avatar.LoadFailed" xml:space="preserve"><value>加载失败</value></data>
+  <data name="Avatar.LoadFailedName" xml:space="preserve"><value>无法加载 {0}。请选择其他伙伴或刷新重试。</value></data>
+  <data name="Avatar.Practicing" xml:space="preserve"><value>正在练习{0}</value></data>
+  <data name="Avatar.SelectLanguage" xml:space="preserve"><value>在侧栏选择学习语言。</value></data>
+  <data name="Avatar.SelectToStart" xml:space="preserve"><value>在侧栏选择学习语言以开始对话。</value></data>
+  <data name="Avatar.Unavailable" xml:space="preserve"><value>需要先配置语音服务才能开始对话。</value></data>
+  <data name="Avatar.Native" xml:space="preserve"><value>{0} · 母语语音</value></data>
+  <data name="Avatar.Multilingual" xml:space="preserve"><value>{0} · 多语言语音</value></data>
+  <data name="Avatar.Usage" xml:space="preserve"><value>当前会话 · {0} 额度 · 聆听 {1} / 回复 {2} / 语音 {3}</value></data>
+  <data name="Avatar.RequestFailed" xml:space="preserve"><value>语音请求失败，请重试。</value></data>
+  <data name="Avatar.Timeout" xml:space="preserve"><value>语音连接超时，请重试。</value></data>
+  <data name="Avatar.NewReady" xml:space="preserve"><value>新对话已就绪。已保存的转录会保留。</value></data>
+  <data name="Avatar.Lost" xml:space="preserve"><value>连接已断开，正在重连…也可以用对话按钮重新开始。中断的音频不会重播。</value></data>
+  <data name="Avatar.Slow" xml:space="preserve"><value>语音连接耗时过长。请重试麦克风。</value></data>
+  <data name="Avatar.Restored" xml:space="preserve"><value>连接已恢复。请用对话按钮继续，重复刚才被打断的发言。</value></data>
+  <data name="Avatar.Inactive" xml:space="preserve"><value>由于长时间无操作，对话已结束。随时可以重开。</value></data>
+  <data name="Avatar.AllowMicrophone" xml:space="preserve"><value>请允许访问麦克风以开始对话。</value></data>
+  <data name="Avatar.MicrophoneFailed" xml:space="preserve"><value>麦克风无响应。请重试。</value></data>
+  <data name="Avatar.MaleVoice" xml:space="preserve"><value>与你学习的语言相匹配的男声。</value></data>
+  <data name="Avatar.FemaleVoice" xml:space="preserve"><value>与你学习的语言相匹配的女声。</value></data>
+  <data name="Avatar.InvalidMessage" xml:space="preserve"><value>语音连接返回的消息无效，请重新开始。</value></data>
+  <data name="Avatar.Busy" xml:space="preserve"><value>口语练习繁忙，本次暂停的对话已让位给其他学习者。请重新开始以继续。</value></data>
+  <data name="Avatar.Ended" xml:space="preserve"><value>对话已结束。随时可以重开。</value></data>
+  <data name="Avatar.PlaybackFailed" xml:space="preserve"><value>语音播放失败。请重新开始。</value></data>
+  <data name="Avatar.ReconnectFailed" xml:space="preserve"><value>无法重新连接。麦克风已关闭。恢复连接后请开始新对话。</value></data>
+  <data name="Quiz.Backspace" xml:space="preserve"><value>退格</value></data>
+  <data name="Anki.Saving" xml:space="preserve"><value>正在保存更改…</value></data>
+  <data name="Anki.DiscardChanges" xml:space="preserve"><value>要离开 Anki 并放弃未保存的更改吗？</value></data>
+</root>

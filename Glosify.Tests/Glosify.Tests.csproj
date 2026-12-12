@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Glosify\Glosify.csproj" />
+    <ProjectReference Include="..\Glosify.Api\Glosify.Api.csproj" />
   </ItemGroup>
 
 </Project>

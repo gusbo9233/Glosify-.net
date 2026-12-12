@@ -1,0 +1,2052 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="DisplayLanguage.Label" xml:space="preserve">
+    <value>Langue d’affichage</value>
+  </data>
+  <data name="DisplayLanguage.Submit" xml:space="preserve">
+    <value>Changer de langue</value>
+  </data>
+  <data name="Common.English" xml:space="preserve">
+    <value>Anglais</value>
+  </data>
+  <data name="Common.Swedish" xml:space="preserve">
+    <value>Suédois</value>
+  </data>
+  <data name="Common.LogIn" xml:space="preserve">
+    <value>Se connecter</value>
+  </data>
+  <data name="Common.LogOut" xml:space="preserve">
+    <value>Se déconnecter</value>
+  </data>
+  <data name="Common.Delete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Common.Save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Common.Search" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="Common.Back" xml:space="preserve">
+    <value>Retour</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>Suivant</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>Précédent</value>
+  </data>
+  <data name="Layout.MetaDescription" xml:space="preserve">
+    <value>GlobeGlotter transforme ce que vous lisez en vocabulaire que vous pouvez utiliser : créez des listes de mots à partir de livres et de transcriptions, entraînez-vous avec des quiz et des cartes mémoire, puis pratiquez à voix haute avec un partenaire de conversation IA.</value>
+  </data>
+  <data name="Layout.AuthMetaDescription" xml:space="preserve">
+    <value>Connectez-vous à GlobeGlotter pour constituer votre vocabulaire à partir de ce que vous lisez, vous entraîner avec des quiz et le pratiquer avec un partenaire de conversation IA.</value>
+  </data>
+  <data name="Layout.PremiumLearner" xml:space="preserve">
+    <value>Apprenant Premium</value>
+  </data>
+  <data name="Layout.SearchPlaceholder" xml:space="preserve">
+    <value>Que souhaitez-vous apprendre ?</value>
+  </data>
+  <data name="Layout.Notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="Layout.GetCredits" xml:space="preserve">
+    <value>Obtenir des crédits</value>
+  </data>
+  <data name="Layout.SignedInAs" xml:space="preserve">
+    <value>Connecté en tant que</value>
+  </data>
+  <data name="Layout.SignedIn" xml:space="preserve">
+    <value>Connecté</value>
+  </data>
+  <data name="Layout.PrimaryNavigation" xml:space="preserve">
+    <value>Navigation principale</value>
+  </data>
+  <data name="Nav.LanguageSelector" xml:space="preserve">
+    <value>Sélecteur de langue</value>
+  </data>
+  <data name="Nav.Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Nav.Home" xml:space="preserve">
+    <value>Accueil</value>
+  </data>
+  <data name="Nav.Explore" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="Nav.Books" xml:space="preserve">
+    <value>Livres</value>
+  </data>
+  <data name="Nav.Transcripts" xml:space="preserve">
+    <value>Transcriptions</value>
+  </data>
+  <data name="Nav.Quizzes" xml:space="preserve">
+    <value>Quiz</value>
+  </data>
+  <data name="Languages.ModeTitle" xml:space="preserve"><value>Choisir un mode d’apprentissage</value></data>
+  <data name="Languages.ModeTagline" xml:space="preserve"><value>Apprenez une langue ou créez des quiz sur n’importe quel sujet.</value></data>
+  <data name="Languages.CurrentMode" xml:space="preserve"><value>Mode actuel : {0}</value></data>
+  <data name="Languages.ModeFind" xml:space="preserve"><value>Trouver un mode ou une langue</value></data>
+  <data name="Languages.ModeSearchPlaceholder" xml:space="preserve"><value>Rechercher des modes et des langues</value></data>
+  <data name="Languages.ModeCount" xml:space="preserve"><value>{0} modes et langues</value></data>
+  <data name="Languages.ModeCountOne" xml:space="preserve"><value>{0} mode ou langue</value></data>
+  <data name="Languages.ModeNone" xml:space="preserve"><value>Aucun mode ni aucune langue ne correspond</value></data>
+  <data name="Languages.ModeNoneHelp" xml:space="preserve"><value>Essayez un sujet, un nom de langue ou un code.</value></data>
+  <data name="Languages.Title" xml:space="preserve">
+    <value>Sélecteur de langue</value>
+  </data>
+  <data name="Languages.Tagline" xml:space="preserve">
+    <value>Quelle langue souhaitez-vous faire résonner aujourd’hui ?</value>
+  </data>
+  <data name="Languages.Current" xml:space="preserve">
+    <value>Apprentissage actuel : {0}</value>
+  </data>
+  <data name="Languages.Find" xml:space="preserve">
+    <value>Trouver une langue</value>
+  </data>
+  <data name="Languages.SearchPlaceholder" xml:space="preserve">
+    <value>Rechercher en anglais, dans le nom natif ou le code</value>
+  </data>
+  <data name="Languages.Count" xml:space="preserve">
+    <value>{0} langues</value>
+  </data>
+  <data name="Languages.None" xml:space="preserve">
+    <value>Aucune langue correspondante</value>
+  </data>
+  <data name="Languages.NoneHelp" xml:space="preserve">
+    <value>Essayez un nom en anglais, le nom natif ou le code de la langue.</value>
+  </data>
+  <data name="Languages.Pick" xml:space="preserve">
+    <value>Choisir une langue</value>
+  </data>
+  <data name="Assistant.Title" xml:space="preserve">
+    <value>Assistant</value>
+  </data>
+  <data name="Assistant.Empty" xml:space="preserve">
+    <value>Demandez de l’aide n’importe où dans GlobeGlotter.</value>
+  </data>
+  <data name="Assistant.Placeholder" xml:space="preserve">
+    <value>Demander à l’assistant...</value>
+  </data>
+  <data name="Assistant.Workspace" xml:space="preserve">
+    <value>Espace de travail de l’assistant</value>
+  </data>
+  <data name="Assistant.Chat" xml:space="preserve">
+    <value>DISCUSSION</value>
+  </data>
+  <data name="Assistant.Chats" xml:space="preserve">
+    <value>DISCUSSIONS</value>
+  </data>
+  <data name="Assistant.NewChat" xml:space="preserve">
+    <value>Nouvelle discussion</value>
+  </data>
+  <data name="Assistant.Close" xml:space="preserve">
+    <value>Fermer l’assistant</value>
+  </data>
+  <data name="Assistant.QuizContext" xml:space="preserve">
+    <value>Contexte du quiz</value>
+  </data>
+  <data name="Assistant.NoQuiz" xml:space="preserve">
+    <value>Aucun quiz sélectionné</value>
+  </data>
+  <data name="Assistant.ReadingMaterial" xml:space="preserve">
+    <value>Support de lecture</value>
+  </data>
+  <data name="Assistant.NoMaterial" xml:space="preserve">
+    <value>Aucun support sélectionné</value>
+  </data>
+  <data name="Assistant.Picture" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Assistant.Send" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="Assistant.PreviousChats" xml:space="preserve">
+    <value>Discussions précédentes</value>
+  </data>
+  <data name="Assistant.NoChats" xml:space="preserve">
+    <value>Aucune discussion enregistrée pour le moment.</value>
+  </data>
+  <data name="Quiz.FlashcardsTitle" xml:space="preserve">
+    <value>Quiz de cartes mémoire</value>
+  </data>
+  <data name="Quiz.TypingTitle" xml:space="preserve">
+    <value>Quiz de saisie</value>
+  </data>
+  <data name="Quiz.RevealRate" xml:space="preserve">
+    <value>Révélez la réponse, évaluez le rappel, puis continuez.</value>
+  </data>
+  <data name="Quiz.BackWords" xml:space="preserve">
+    <value>Retour aux mots</value>
+  </data>
+  <data name="Quiz.SessionComplete" xml:space="preserve">
+    <value>Session terminée</value>
+  </data>
+  <data name="Quiz.Remembered" xml:space="preserve">
+    <value>Mémorisé</value>
+  </data>
+  <data name="Quiz.ReviewAgain" xml:space="preserve">
+    <value>Réviser à nouveau</value>
+  </data>
+  <data name="Quiz.Skipped" xml:space="preserve">
+    <value>Passé</value>
+  </data>
+  <data name="Quiz.Restart" xml:space="preserve">
+    <value>Recommencer tout le quiz</value>
+  </data>
+  <data name="Quiz.PracticeAgain" xml:space="preserve">
+    <value>Réessayer uniquement les réponses manquées</value>
+  </data>
+  <data name="Quiz.PlayPronunciation" xml:space="preserve">
+    <value>Écouter la prononciation de {0}</value>
+  </data>
+  <data name="Quiz.RevealAnswer" xml:space="preserve">
+    <value>Révéler la réponse pour {0}</value>
+  </data>
+  <data name="Quiz.Again" xml:space="preserve">
+    <value>À nouveau</value>
+  </data>
+  <data name="Quiz.Good" xml:space="preserve">
+    <value>Bien</value>
+  </data>
+  <data name="Quiz.Easy" xml:space="preserve">
+    <value>Facile</value>
+  </data>
+  <data name="Quiz.SwipeHint" xml:space="preserve">
+    <value>Balayez vers la droite pour Bien, vers la gauche pour À nouveau</value>
+  </data>
+  <data name="Quiz.Skip" xml:space="preserve">
+    <value>Passer</value>
+  </data>
+  <data name="Quiz.ShowAnswer" xml:space="preserve">
+    <value>Afficher la réponse</value>
+  </data>
+  <data name="Quiz.Reset" xml:space="preserve">
+    <value>Recommencer tout le quiz</value>
+  </data>
+  <data name="Quiz.NoneYet" xml:space="preserve">
+    <value>Aucun {0} pour le moment</value>
+  </data>
+  <data name="Quiz.AddThenStart" xml:space="preserve">
+    <value>Ajoutez {0} à un quiz, puis lancez une session de {1} à partir de ce quiz.</value>
+  </data>
+  <data name="Quiz.TypeInstruction" xml:space="preserve">
+    <value>Saisissez le {0} {1} complet à partir de l’invite {2}.</value>
+  </data>
+  <data name="Quiz.CheckAnswer" xml:space="preserve">
+    <value>Vérifier la réponse</value>
+  </data>
+  <data name="Quiz.PlayPronunciationGeneric" xml:space="preserve">
+    <value>Écouter la prononciation</value>
+  </data>
+  <data name="Quiz.Answer" xml:space="preserve">
+    <value>Réponse</value>
+  </data>
+  <data name="Quiz.TypePlaceholder" xml:space="preserve">
+    <value>Saisissez votre réponse...</value>
+  </data>
+  <data name="Quiz.CorrectAnswer" xml:space="preserve">
+    <value>Réponse correcte</value>
+  </data>
+  <data name="Quiz.Space" xml:space="preserve">
+    <value>Espace</value>
+  </data>
+  <data name="Quiz.TypingComplete" xml:space="preserve">
+    <value>Saisie terminée</value>
+  </data>
+  <data name="Quiz.Correct" xml:space="preserve">
+    <value>Correct</value>
+  </data>
+  <data name="Quiz.Incorrect" xml:space="preserve">
+    <value>Incorrect</value>
+  </data>
+  <data name="Quiz.PracticeIncorrect" xml:space="preserve">
+    <value>Réessayer uniquement les réponses manquées</value>
+  </data>
+  <data name="Quiz.ChangeSettings" xml:space="preserve">
+    <value>Modifier les paramètres</value>
+  </data>
+  <data name="Transcripts.Title" xml:space="preserve">
+    <value>Transcriptions</value>
+  </data>
+  <data name="Transcripts.Eyebrow" xml:space="preserve">
+    <value>Historique des sous-titres en direct</value>
+  </data>
+  <data name="Transcripts.Saved" xml:space="preserve">
+    <value>Transcriptions enregistrées</value>
+  </data>
+  <data name="Transcripts.Intro" xml:space="preserve">
+    <value>Texte des sous-titres en direct enregistré pour {0}. Les nouvelles sessions contiennent le discours original ; les anciennes sessions restent étiquetées comme des traductions.</value>
+  </data>
+  <data name="Transcripts.SelectedLanguage" xml:space="preserve">
+    <value>la langue sélectionnée</value>
+  </data>
+  <data name="Transcripts.Updated" xml:space="preserve">
+    <value>Mis à jour</value>
+  </data>
+  <data name="Transcripts.None" xml:space="preserve">
+    <value>Aucune transcription enregistrée pour le moment</value>
+  </data>
+  <data name="Transcripts.NoneHelp" xml:space="preserve">
+    <value>Activez « Enregistrer la transcription du discours original » avant de lancer les sous-titres en direct.</value>
+  </data>
+  <data name="Transcripts.PagesAria" xml:space="preserve">
+    <value>Pages de transcription</value>
+  </data>
+  <data name="Common.PageOf" xml:space="preserve">
+    <value>Page {0} sur {1}</value>
+  </data>
+  <data name="Home.Title" xml:space="preserve">
+    <value>Accueil</value>
+  </data>
+  <data name="Home.Coach" xml:space="preserve">
+    <value>Coach d’apprentissage</value>
+  </data>
+  <data name="Home.Kicker" xml:space="preserve">
+    <value>Votre espace d’apprentissage des langues</value>
+  </data>
+  <data name="Home.TitleWithLanguage" xml:space="preserve">
+    <value>Intégrez {0} à votre quotidien.</value>
+  </data>
+  <data name="Home.TitleAnonymous" xml:space="preserve">
+    <value>Transformez de nouveaux mots en conversations réelles.</value>
+  </data>
+  <data name="Home.Description" xml:space="preserve">
+    <value>Développez votre vocabulaire à partir de ce que vous lisez, fixez-le grâce à une pratique ciblée, puis utilisez-le à l’oral avec un partenaire de conversation IA.</value>
+  </data>
+  <data name="Home.StartLearning" xml:space="preserve">
+    <value>Commencer à apprendre</value>
+  </data>
+  <data name="Home.ChooseLanguage" xml:space="preserve">
+    <value>Choisir une langue</value>
+  </data>
+  <data name="Home.BrowseShared" xml:space="preserve">
+    <value>Parcourir les ensembles partagés</value>
+  </data>
+  <data name="Home.OpenQuizzes" xml:space="preserve">
+    <value>Ouvrir mes quiz</value>
+  </data>
+  <data name="Home.WaysAria" xml:space="preserve">
+    <value>Différentes façons d’apprendre avec GlobeGlotter</value>
+  </data>
+  <data name="Home.ReadContext" xml:space="preserve">
+    <value>Lire en contexte</value>
+  </data>
+  <data name="Home.PracticeRecall" xml:space="preserve">
+    <value>Entraîner la mémorisation</value>
+  </data>
+  <data name="Home.LoopAria" xml:space="preserve">
+    <value>Une boucle d’apprentissage connectée, de la lecture à la mémorisation active</value>
+  </data>
+  <data name="Home.Discover" xml:space="preserve">
+    <value>Découvrir</value>
+  </data>
+  <data name="Home.Remember" xml:space="preserve">
+    <value>Mémoriser</value>
+  </data>
+  <data name="Home.LearningLoop" xml:space="preserve">
+    <value>Votre boucle d’apprentissage</value>
+  </data>
+  <data name="Home.TodayMindset" xml:space="preserve">
+    <value>L’état d’esprit du jour</value>
+  </data>
+  <data name="Home.SmallSteps" xml:space="preserve">
+    <value>De petits pas. De vrais progrès.</value>
+  </data>
+  <data name="Home.QuickStart" xml:space="preserve">
+    <value>Démarrage rapide</value>
+  </data>
+  <data name="Home.ChooseNext" xml:space="preserve">
+    <value>Choisissez votre prochaine étape</value>
+  </data>
+  <data name="Home.LearningLanguage" xml:space="preserve">
+    <value>Apprendre le {0}</value>
+  </data>
+  <data name="Home.BuildVocabulary" xml:space="preserve">
+    <value>Développer son vocabulaire</value>
+  </data>
+  <data name="Home.BuildVocabularyText" xml:space="preserve">
+    <value>Créez des ensembles ciblés à partir des mots que vous voulez vraiment utiliser.</value>
+  </data>
+  <data name="Home.ConnectedKicker" xml:space="preserve">
+    <value>Un espace de travail connecté</value>
+  </data>
+  <data name="Home.ConnectedTitle" xml:space="preserve">
+    <value>Apprenez à partir de tout ce qui retient déjà votre attention.</value>
+  </data>
+  <data name="Home.ConnectedText" xml:space="preserve">
+    <value>Un livre ou une liste de mots partagée peuvent devenir le point de départ de votre prochaine séance de pratique. Votre vocabulaire reste à portée de main où que vous alliez ensuite.</value>
+  </data>
+  <data name="Home.ExploreCollections" xml:space="preserve">
+    <value>Explorer les collections de la communauté</value>
+  </data>
+  <data name="Home.ReadCollect" xml:space="preserve">
+    <value>Lire et collecter</value>
+  </data>
+  <data name="Home.ReadCollectText" xml:space="preserve">
+    <value>Transformez un PDF en vocabulaire sans quitter la page.</value>
+  </data>
+  <data name="Home.ExploreTogether" xml:space="preserve">
+    <value>Explorer ensemble</value>
+  </data>
+  <data name="Home.ExploreTogetherText" xml:space="preserve">
+    <value>Copiez des quiz et des collections publics dans votre bibliothèque.</value>
+  </data>
+  <data name="Home.YourTurn" xml:space="preserve">
+    <value>À vous de jouer</value>
+  </data>
+  <data name="Home.TodayLanguage" xml:space="preserve">
+    <value>Que ferez-vous aujourd’hui en {0} ?</value>
+  </data>
+  <data name="Home.PickFirstWord" xml:space="preserve">
+    <value>Choisissez une langue et commencez par un mot utile.</value>
+  </data>
+  <data name="Home.ContinueLearning" xml:space="preserve">
+    <value>Continuer à apprendre</value>
+  </data>
+  <data name="Home.PickLanguage" xml:space="preserve">
+    <value>Choisir une langue</value>
+  </data>
+  <data name="Home.CreateAccount" xml:space="preserve">
+    <value>Créer un compte</value>
+  </data>
+  <data name="Auth.BrandTagline" xml:space="preserve">
+    <value>Immersion linguistique sonore</value>
+  </data>
+  <data name="Auth.LoginTitle" xml:space="preserve">
+    <value>Connexion</value>
+  </data>
+  <data name="Auth.WelcomeBack" xml:space="preserve">
+    <value>Bon retour</value>
+  </data>
+  <data name="Auth.LoginIntro" xml:space="preserve">
+    <value>Veuillez saisir vos informations pour reprendre votre parcours.</value>
+  </data>
+  <data name="Auth.TrialLabel" xml:space="preserve">
+    <value>Offre d’essai :</value>
+  </data>
+  <data name="Auth.TrialText" xml:space="preserve">
+    <value>recevez {0} crédits une seule fois lorsque vous vous connectez avec Google ou Microsoft. Les comptes avec mot de passe ne reçoivent pas de crédits d’essai automatiques.</value>
+  </data>
+  <data name="Auth.EmailAddress" xml:space="preserve">
+    <value>Adresse e-mail</value>
+  </data>
+  <data name="Auth.Password" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="Auth.Forgot" xml:space="preserve">
+    <value>Mot de passe oublié ?</value>
+  </data>
+  <data name="Auth.OrContinue" xml:space="preserve">
+    <value>Ou continuer avec</value>
+  </data>
+  <data name="Auth.ContinueProvider" xml:space="preserve">
+    <value>Continuer avec {0}</value>
+  </data>
+  <data name="Auth.NoAccount" xml:space="preserve">
+    <value>Vous n’avez pas de compte ?</value>
+  </data>
+  <data name="Auth.CreateAccount" xml:space="preserve">
+    <value>Créer un compte</value>
+  </data>
+  <data name="Auth.RegisterTitle" xml:space="preserve">
+    <value>S’inscrire</value>
+  </data>
+  <data name="Auth.CreateYourAccount" xml:space="preserve">
+    <value>Créez votre compte</value>
+  </data>
+  <data name="Auth.RegisterIntro" xml:space="preserve">
+    <value>Commencez dès aujourd’hui votre parcours d’immersion linguistique.</value>
+  </data>
+  <data name="Auth.RegisterTrialLabel" xml:space="preserve">
+    <value>Essai de {0} crédits :</value>
+  </data>
+  <data name="Auth.RegisterTrialText" xml:space="preserve">
+    <value>disponible une seule fois après avoir associé votre compte et vous être connecté avec Google ou Microsoft. La création d’un compte avec mot de passe seule n’ajoute pas de crédits d’essai.</value>
+  </data>
+  <data name="Auth.ConfirmPassword" xml:space="preserve">
+    <value>Confirmer le mot de passe</value>
+  </data>
+  <data name="Auth.AlreadyAccount" xml:space="preserve">
+    <value>Vous avez déjà un compte ?</value>
+  </data>
+  <data name="Auth.ForgotTitle" xml:space="preserve">
+    <value>Mot de passe oublié</value>
+  </data>
+  <data name="Auth.ForgotHeading" xml:space="preserve">
+    <value>Réinitialisez votre mot de passe</value>
+  </data>
+  <data name="Auth.ForgotUnavailable" xml:space="preserve">
+    <value>La réinitialisation du mot de passe par e-mail n’est pas encore disponible. Contactez le support si vous avez besoin d’aide pour accéder à votre compte.</value>
+  </data>
+  <data name="Auth.BackToLogin" xml:space="preserve">
+    <value>Retour à la connexion</value>
+  </data>
+  <data name="Auth.InvalidCredentials" xml:space="preserve">
+    <value>E-mail ou mot de passe incorrect.</value>
+  </data>
+  <data name="Auth.AccountLocked" xml:space="preserve">
+    <value>Compte verrouillé. Veuillez réessayer plus tard.</value>
+  </data>
+  <data name="Auth.ExternalNotConfigured" xml:space="preserve">
+    <value>La connexion {0} n’est pas configurée.</value>
+  </data>
+  <data name="Auth.ExternalFailed" xml:space="preserve">
+    <value>Échec de la connexion externe.</value>
+  </data>
+  <data name="Auth.ExternalProviderFailed" xml:space="preserve">
+    <value>Échec de la connexion {0}. Vérifiez l’ID client OAuth local {0} et le secret client, puis réessayez.</value>
+  </data>
+  <data name="Identity.DuplicateUserName" xml:space="preserve">
+    <value>Un compte avec cette adresse e-mail existe déjà.</value>
+  </data>
+  <data name="Identity.DuplicateEmail" xml:space="preserve">
+    <value>Un compte avec cette adresse e-mail existe déjà.</value>
+  </data>
+  <data name="Identity.PasswordTooShort" xml:space="preserve">
+    <value>Le mot de passe est trop court.</value>
+  </data>
+  <data name="Identity.PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>Le mot de passe doit contenir un symbole.</value>
+  </data>
+  <data name="Identity.PasswordRequiresDigit" xml:space="preserve">
+    <value>Le mot de passe doit contenir un chiffre.</value>
+  </data>
+  <data name="Identity.PasswordRequiresLower" xml:space="preserve">
+    <value>Le mot de passe doit contenir une lettre minuscule.</value>
+  </data>
+  <data name="Identity.PasswordRequiresUpper" xml:space="preserve">
+    <value>Le mot de passe doit contenir une lettre majuscule.</value>
+  </data>
+  <data name="Identity.DefaultError" xml:space="preserve">
+    <value>Le compte n’a pas pu être créé. Vérifiez vos informations et réessayez.</value>
+  </data>
+  <data name="Validation.PasswordsMismatch" xml:space="preserve">
+    <value>Les mots de passe ne correspondent pas.</value>
+  </data>
+  <data name="Validation.Required" xml:space="preserve">
+    <value>Le champ {0} est obligatoire.</value>
+  </data>
+  <data name="Validation.Email" xml:space="preserve">
+    <value>Le champ {0} n’est pas une adresse e-mail valide.</value>
+  </data>
+  <data name="Validation.MinLength" xml:space="preserve">
+    <value>Le champ {0} doit être une chaîne ou un tableau d’une longueur minimale de « {1} ».</value>
+  </data>
+  <data name="Legal.Label" xml:space="preserve">
+    <value>Mentions légales</value>
+  </data>
+  <data name="Legal.PrivacyPolicy" xml:space="preserve">
+    <value>Politique de confidentialité</value>
+  </data>
+  <data name="Legal.TermsOfService" xml:space="preserve">
+    <value>Conditions d’utilisation</value>
+  </data>
+  <data name="Legal.Support" xml:space="preserve">
+    <value>Assistance</value>
+  </data>
+  <data name="Legal.PrivacyTitle" xml:space="preserve">
+    <value>Confidentialité</value>
+  </data>
+  <data name="Legal.TermsTitle" xml:space="preserve">
+    <value>Conditions</value>
+  </data>
+  <data name="Legal.EnglishGoverns" xml:space="preserve">
+    <value>Cette traduction est fournie pour plus de commodité. Si elle diffère de la version anglaise, la version anglaise fait foi.</value>
+  </data>
+  <data name="Transcripts.CountOne" xml:space="preserve">
+    <value>{0} enregistré</value>
+  </data>
+  <data name="Transcripts.CountMany" xml:space="preserve">
+    <value>{0} enregistrés</value>
+  </data>
+  <data name="Transcripts.CaptionOne" xml:space="preserve">
+    <value>{0} sous-titre</value>
+  </data>
+  <data name="Transcripts.CaptionMany" xml:space="preserve">
+    <value>{0} sous-titres</value>
+  </data>
+  <data name="Quiz.Progress" xml:space="preserve">
+    <value>{0} sur {1} {2}</value>
+  </data>
+  <data name="Quiz.CorrectCount" xml:space="preserve">
+    <value>{0} correct</value>
+  </data>
+  <data name="Quiz.PromptLabel" xml:space="preserve">
+    <value>invite {0}</value>
+  </data>
+  <data name="Quiz.UkrainianKeyboard" xml:space="preserve">
+    <value>Clavier virtuel ukrainien</value>
+  </data>
+  <data name="Books.Title" xml:space="preserve">
+    <value>Livres</value>
+  </data>
+  <data name="Books.YourBooks" xml:space="preserve">
+    <value>Vos livres</value>
+  </data>
+  <data name="Books.LanguageBooks" xml:space="preserve">
+    <value>Vos livres en {0}</value>
+  </data>
+  <data name="Books.LanguageTitle" xml:space="preserve">
+    <value>Livres en {0}</value>
+  </data>
+  <data name="Books.YourLibrary" xml:space="preserve">
+    <value>Votre bibliothèque</value>
+  </data>
+  <data name="Books.HeroPrefix" xml:space="preserve">
+    <value>Transformez chaque page en</value>
+  </data>
+  <data name="Books.Progress" xml:space="preserve">
+    <value>progression.</value>
+  </data>
+  <data name="Books.HeroText" xml:space="preserve">
+    <value>Apportez votre propre support de lecture et utilisez GlobeGlotter pour explorer chaque page, chaque expression et chaque nouveau mot.</value>
+  </data>
+  <data name="Books.SummaryAria" xml:space="preserve">
+    <value>Résumé de la bibliothèque</value>
+  </data>
+  <data name="Books.BookOne" xml:space="preserve">
+    <value>livre</value>
+  </data>
+  <data name="Books.BookMany" xml:space="preserve">
+    <value>livres</value>
+  </data>
+  <data name="Books.PageOne" xml:space="preserve">
+    <value>page</value>
+  </data>
+  <data name="Books.PageMany" xml:space="preserve">
+    <value>pages</value>
+  </data>
+  <data name="Books.AddShelf" xml:space="preserve">
+    <value>Ajouter à votre étagère</value>
+  </data>
+  <data name="Books.UploadPdf" xml:space="preserve">
+    <value>Téléverser un PDF</value>
+  </data>
+  <data name="Books.ChoosePdf" xml:space="preserve">
+    <value>Choisir un PDF</value>
+  </data>
+  <data name="Books.PdfLimit" xml:space="preserve">
+    <value>PDF textuel · jusqu’à 25 Mo</value>
+  </data>
+  <data name="Books.Browse" xml:space="preserve">
+    <value>Parcourir</value>
+  </data>
+  <data name="Books.AddLibrary" xml:space="preserve">
+    <value>Ajouter à la bibliothèque</value>
+  </data>
+  <data name="Books.KeepReading" xml:space="preserve">
+    <value>Continuer la lecture</value>
+  </data>
+  <data name="Books.OnShelf" xml:space="preserve">
+    <value>{0} sur votre étagère</value>
+  </data>
+  <data name="Books.DeleteConfirm" xml:space="preserve">
+    <value>Supprimer définitivement « {0} » et ses pages ? Les chats qui l’ont utilisé sont conservés.</value>
+  </data>
+  <data name="Books.Delete" xml:space="preserve">
+    <value>Supprimer {0}</value>
+  </data>
+  <data name="Books.Read" xml:space="preserve">
+    <value>Lire {0}</value>
+  </data>
+  <data name="Books.ReaderEdition" xml:space="preserve">
+    <value>Édition lecteur</value>
+  </data>
+  <data name="Books.Added" xml:space="preserve">
+    <value>Ajouté</value>
+  </data>
+  <data name="Books.PageCountOne" xml:space="preserve">
+    <value>{0} page</value>
+  </data>
+  <data name="Books.PageCountMany" xml:space="preserve">
+    <value>{0} pages</value>
+  </data>
+  <data name="Books.StartReading" xml:space="preserve">
+    <value>Commencer la lecture</value>
+  </data>
+  <data name="Books.ShelfReady" xml:space="preserve">
+    <value>Votre étagère est prête</value>
+  </data>
+  <data name="Books.NoLanguageBooks" xml:space="preserve">
+    <value>Aucun livre en {0} pour le moment</value>
+  </data>
+  <data name="Books.EmptyText" xml:space="preserve">
+    <value>Téléversez votre premier PDF textuel ci-dessus et commencez à apprendre à partir des choses que vous aimez déjà lire.</value>
+  </data>
+  <data name="Books.EmptyLanguageText" xml:space="preserve">
+    <value> Il sera ajouté à votre étagère en {0}.</value>
+  </data>
+  <data name="Books.ChooseFirst" xml:space="preserve">
+    <value>Choisissez votre premier livre</value>
+  </data>
+  <data name="Common.First" xml:space="preserve">
+    <value>Premier</value>
+  </data>
+  <data name="Common.Last" xml:space="preserve">
+    <value>Dernier</value>
+  </data>
+  <data name="Common.Page" xml:space="preserve">
+    <value>Page {0}</value>
+  </data>
+  <data name="Common.Go" xml:space="preserve">
+    <value>Aller</value>
+  </data>
+  <data name="Transcripts.AssistantTitle" xml:space="preserve">
+    <value>Assistant de transcription</value>
+  </data>
+  <data name="Transcripts.AssistantEmpty" xml:space="preserve">
+    <value>Posez une question sur cette transcription ou utilisez-la avec vos quiz existants.</value>
+  </data>
+  <data name="Transcripts.AssistantPlaceholder" xml:space="preserve">
+    <value>Posez une question sur cette transcription...</value>
+  </data>
+  <data name="Transcripts.OriginalFor" xml:space="preserve">
+    <value>Discours original enregistré pour l’apprentissage du {0}</value>
+  </data>
+  <data name="Transcripts.LegacyFor" xml:space="preserve">
+    <value>Sous-titres traduits hérités · apprentissage du {0}</value>
+  </data>
+  <data name="Transcripts.Started" xml:space="preserve">
+    <value>a commencé</value>
+  </data>
+  <data name="Transcripts.NameLabel" xml:space="preserve">
+    <value>Titre de la transcription</value>
+  </data>
+  <data name="Transcripts.Rename" xml:space="preserve">
+    <value>Renommer</value>
+  </data>
+  <data name="Transcripts.DeleteConfirm" xml:space="preserve">
+    <value>Supprimer définitivement cette transcription enregistrée ?</value>
+  </data>
+  <data name="Transcripts.StopBeforeDelete" xml:space="preserve">
+    <value>Arrêtez les sous-titres en direct avant de supprimer</value>
+  </data>
+  <data name="Transcripts.StreamAria" xml:space="preserve">
+    <value>Flux de sous-titres</value>
+  </data>
+  <data name="Transcripts.OriginalSpeech" xml:space="preserve">
+    <value>Discours original</value>
+  </data>
+  <data name="Transcripts.Translation" xml:space="preserve">
+    <value>Traduction</value>
+  </data>
+  <data name="Transcripts.TranslationNote" xml:space="preserve">
+    <value>Traduit en direct à partir du même audio par un autre modèle. Utile pour vérifier le sens lorsque le discours original a été mal entendu.</value>
+  </data>
+  <data name="Transcripts.OriginalNote" xml:space="preserve">
+    <value>Ce que le moteur de reconnaissance vocale a entendu. Passez à la traduction pour vérifier les passages peu clairs.</value>
+  </data>
+  <data name="Transcripts.SavedTranslationAria" xml:space="preserve">
+    <value>Sous-titres traduits enregistrés</value>
+  </data>
+  <data name="Transcripts.SavedOriginalAria" xml:space="preserve">
+    <value>Discours original enregistré</value>
+  </data>
+  <data name="Transcripts.TextPagesAria" xml:space="preserve">
+    <value>Pages de texte de la transcription</value>
+  </data>
+  <data name="Transcripts.JumpPage" xml:space="preserve">
+    <value>Aller à la page</value>
+  </data>
+  <data name="Common.Off" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="Reader.AssistantTitle" xml:space="preserve">
+    <value>Assistant de page</value>
+  </data>
+  <data name="Reader.AssistantEmpty" xml:space="preserve">
+    <value>Demandez du vocabulaire ou des phrases à partir de cette page.</value>
+  </data>
+  <data name="Reader.AssistantPlaceholder" xml:space="preserve">
+    <value>Créer un quiz à partir de cette page...</value>
+  </data>
+  <data name="Reader.TranslatedPage" xml:space="preserve">
+    <value>Page traduite</value>
+  </data>
+  <data name="Reader.BackBooks" xml:space="preserve">
+    <value>Retour aux livres</value>
+  </data>
+  <data name="Reader.PdfControls" xml:space="preserve">
+    <value>Commandes d’affichage du PDF</value>
+  </data>
+  <data name="Reader.ZoomOut" xml:space="preserve">
+    <value>Dézoomer</value>
+  </data>
+  <data name="Reader.ResetZoom100" xml:space="preserve">
+    <value>Réinitialiser le zoom à 100 %</value>
+  </data>
+  <data name="Reader.ResetZoom" xml:space="preserve">
+    <value>Réinitialiser le zoom</value>
+  </data>
+  <data name="Reader.ZoomIn" xml:space="preserve">
+    <value>Zoomer</value>
+  </data>
+  <data name="Reader.FitPage" xml:space="preserve">
+    <value>Ajuster à la page</value>
+  </data>
+  <data name="Reader.Rotate" xml:space="preserve">
+    <value>Faire pivoter dans le sens horaire</value>
+  </data>
+  <data name="Reader.PolishVoice" xml:space="preserve">
+    <value>Voix de lecture polie</value>
+  </data>
+  <data name="Reader.ReadAloud" xml:space="preserve">
+    <value>Lire cette page à voix haute</value>
+  </data>
+  <data name="Reader.Read" xml:space="preserve">
+    <value>Lire</value>
+  </data>
+  <data name="Reader.TranslationControls" xml:space="preserve">
+    <value>Commandes de traduction de la page</value>
+  </data>
+  <data name="Reader.TranslateOffAria" xml:space="preserve">
+    <value>La traduction est désactivée. Traduire cette page</value>
+  </data>
+  <data name="Reader.TranslateOffTitle" xml:space="preserve">
+    <value>La traduction est désactivée. Cliquez pour traduire cette page</value>
+  </data>
+  <data name="Reader.Translation" xml:space="preserve">
+    <value>Traduction</value>
+  </data>
+  <data name="Reader.TranslationLanguage" xml:space="preserve">
+    <value>Langue de traduction</value>
+  </data>
+  <data name="Reader.SplitAria" xml:space="preserve">
+    <value>Afficher l’original et la traduction côte à côte</value>
+  </data>
+  <data name="Reader.SplitView" xml:space="preserve">
+    <value>Vue partagée</value>
+  </data>
+  <data name="Reader.Original" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="Reader.PreviousPage" xml:space="preserve">
+    <value>Page précédente</value>
+  </data>
+  <data name="Reader.NextPage" xml:space="preserve">
+    <value>Page suivante</value>
+  </data>
+  <data name="Client.GenericError" xml:space="preserve">
+    <value>Une erreur s’est produite. Veuillez réessayer.</value>
+  </data>
+  <data name="Client.NetworkError" xml:space="preserve">
+    <value>Erreur réseau. Veuillez réessayer.</value>
+  </data>
+  <data name="Client.TryAgain" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="Client.Loading" xml:space="preserve">
+    <value>Chargement…</value>
+  </data>
+  <data name="Client.Correct" xml:space="preserve">
+    <value>Correct</value>
+  </data>
+  <data name="Client.Incorrect" xml:space="preserve">
+    <value>Incorrect</value>
+  </data>
+  <data name="Client.NextWord" xml:space="preserve">
+    <value>Mot suivant</value>
+  </data>
+  <data name="Client.CheckFailed" xml:space="preserve">
+    <value>Impossible de vérifier cette réponse. Réessayez.</value>
+  </data>
+  <data name="Client.DeleteChat" xml:space="preserve">
+    <value>Supprimer la conversation</value>
+  </data>
+  <data name="Client.DeleteChatConfirm" xml:space="preserve">
+    <value>Supprimer cette conversation ?</value>
+  </data>
+  <data name="Client.ApplyFailed" xml:space="preserve">
+    <value>Impossible d’appliquer les modifications.</value>
+  </data>
+  <data name="Client.ApplyNetwork" xml:space="preserve">
+    <value>Erreur réseau lors de l’application des modifications.</value>
+  </data>
+  <data name="Client.RejectNetwork" xml:space="preserve">
+    <value>Erreur réseau lors du rejet des modifications.</value>
+  </data>
+  <data name="Client.AssistantFailed" xml:space="preserve">
+    <value>L’assistant n’a pas pu répondre.</value>
+  </data>
+  <data name="Client.AssistantNetwork" xml:space="preserve">
+    <value>Erreur réseau lors de la communication avec l’assistant.</value>
+  </data>
+  <data name="Client.AssistantRunQueued" xml:space="preserve"><value>En file d’attente</value></data>
+  <data name="Client.AssistantRunWorking" xml:space="preserve"><value>En cours…</value></data>
+  <data name="Client.AssistantRunRetrying" xml:space="preserve"><value>Nouvelle tentative bientôt</value></data>
+  <data name="Client.AssistantRunAwaitingInput" xml:space="preserve"><value>En attente de votre réponse</value></data>
+  <data name="Client.AssistantRunAwaitingApproval" xml:space="preserve"><value>En attente de votre approbation</value></data>
+  <data name="Client.AssistantRunPaused" xml:space="preserve"><value>En pause</value></data>
+  <data name="Client.AssistantRunStopped" xml:space="preserve"><value>Arrêté</value></data>
+  <data name="Client.AssistantRunFailed" xml:space="preserve"><value>Impossible de terminer</value></data>
+  <data name="Client.AssistantResume" xml:space="preserve"><value>Reprendre</value></data>
+  <data name="Client.AssistantApprove" xml:space="preserve"><value>Approuver</value></data>
+  <data name="Client.AssistantApproveAlways" xml:space="preserve"><value>Toujours autoriser dans cette discussion</value></data>
+  <data name="Client.AssistantDecline" xml:space="preserve"><value>Refuser</value></data>
+  <data name="Client.AssistantDeclineReason" xml:space="preserve"><value>Pourquoi pas ? (facultatif)</value></data>
+  <data name="Client.AssistantApprovalTitle" xml:space="preserve"><value>Approuver ces modifications ?</value></data>
+  <data name="Client.AssistantAnswerPlaceholder" xml:space="preserve"><value>Ou saisissez votre propre réponse</value></data>
+  <data name="Client.AssistantAnswer" xml:space="preserve"><value>Répondre</value></data>
+  <data name="Client.AssistantPlan" xml:space="preserve"><value>Plan</value></data>
+  <data name="Client.AssistantUndo" xml:space="preserve"><value>Annuler les modifications</value></data>
+  <data name="Client.AssistantUndone" xml:space="preserve"><value>Modifications annulées</value></data>
+  <data name="Client.AssistantUndoKept" xml:space="preserve"><value>{0} annulées · {1} conservées car vous les avez modifiées</value></data>
+  <data name="Client.AssistantSaved" xml:space="preserve"><value>{0} enregistrées</value></data>
+  <data name="Client.AssistantUndoConfirm" xml:space="preserve"><value>Annuler toutes les modifications de cette réponse ?</value></data>
+  <data name="Client.PictureFailed" xml:space="preserve">
+    <value>Impossible de lire le texte de cette image.</value>
+  </data>
+  <data name="Client.PictureNetwork" xml:space="preserve">
+    <value>Erreur réseau lors de la lecture de l’image.</value>
+  </data>
+  <data name="Client.MessageFailed" xml:space="preserve">
+    <value>L’envoi du message a échoué.</value>
+  </data>
+  <data name="Client.PageOf" xml:space="preserve">
+    <value>Page {0} sur {1}</value>
+  </data>
+  <data name="Client.TtsNoText" xml:space="preserve">
+    <value>Aucun texte sélectionnable n’est disponible pour la lecture.</value>
+  </data>
+  <data name="Client.TtsUnavailable" xml:space="preserve">
+    <value>La synthèse vocale n’est pas disponible dans ce navigateur.</value>
+  </data>
+  <data name="Client.TtsFailed" xml:space="preserve">
+    <value>La lecture de la synthèse vocale a échoué.</value>
+  </data>
+  <data name="Client.TranslationFailed" xml:space="preserve">
+    <value>La page n’a pas pu être traduite.</value>
+  </data>
+  <data name="Client.PreferenceFailed" xml:space="preserve">
+    <value>La préférence de langue n’a pas pu être enregistrée.</value>
+  </data>
+  <data name="Client.On" xml:space="preserve">
+    <value>Activé</value>
+  </data>
+  <data name="Client.Off" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="Client.Translating" xml:space="preserve">
+    <value>Traduction…</value>
+  </data>
+  <data name="Client.TranslationError" xml:space="preserve">
+    <value>Erreur</value>
+  </data>
+  <data name="Client.Read" xml:space="preserve">
+    <value>Lire</value>
+  </data>
+  <data name="Client.Stop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="Client.MessageRateLimited" xml:space="preserve">
+    <value>Vous envoyez des messages trop rapidement. Veuillez patienter un instant.</value>
+  </data>
+  <data name="Client.SessionExpired" xml:space="preserve">
+    <value>Session expirée. Redémarrez le quiz pour continuer.</value>
+  </data>
+  <data name="Client.NotQuite" xml:space="preserve">
+    <value>Pas tout à fait</value>
+  </data>
+  <data name="Client.ShowResults" xml:space="preserve">
+    <value>Afficher les résultats</value>
+  </data>
+  <data name="Quiz.LibraryTitle" xml:space="preserve">
+    <value>Sélectionner un quiz</value>
+  </data>
+  <data name="Quiz.SelectQuiz" xml:space="preserve">
+    <value>Sélectionner un quiz</value>
+  </data>
+  <data name="Quiz.ShowingLanguage" xml:space="preserve">
+    <value>Affichage de vos quiz en {0}.</value>
+  </data>
+  <data name="Quiz.LanguageCollection" xml:space="preserve">
+    <value>Collection {0}.</value>
+  </data>
+  <data name="Quiz.Library" xml:space="preserve">
+    <value>Bibliothèque de quiz</value>
+  </data>
+  <data name="Quiz.ChangeLanguage" xml:space="preserve">
+    <value>Changer de langue</value>
+  </data>
+  <data name="Quiz.MakePrivate" xml:space="preserve">
+    <value>Rendre la collection privée</value>
+  </data>
+  <data name="Quiz.MakePublic" xml:space="preserve">
+    <value>Rendre la collection publique</value>
+  </data>
+  <data name="Quiz.PublicSubtree" xml:space="preserve">
+    <value>Sous-arborescence publique</value>
+  </data>
+  <data name="Quiz.Private" xml:space="preserve">
+    <value>Privé</value>
+  </data>
+  <data name="Quiz.LibrarySummary" xml:space="preserve">
+    <value>Résumé de la bibliothèque</value>
+  </data>
+  <data name="Quiz.CollectionOne" xml:space="preserve">
+    <value>collection</value>
+  </data>
+  <data name="Quiz.CollectionMany" xml:space="preserve">
+    <value>collections</value>
+  </data>
+  <data name="Quiz.QuizOne" xml:space="preserve">
+    <value>quiz</value>
+  </data>
+  <data name="Quiz.QuizMany" xml:space="preserve">
+    <value>quiz</value>
+  </data>
+  <data name="Quiz.NewCollection" xml:space="preserve">
+    <value>Nouvelle collection</value>
+  </data>
+  <data name="Quiz.NewQuiz" xml:space="preserve">
+    <value>Nouveau quiz</value>
+  </data>
+  <data name="Quiz.Collections" xml:space="preserve">
+    <value>Collections</value>
+  </data>
+  <data name="Quiz.CollectionsHelp" xml:space="preserve">
+    <value>Regroupez les quiz associés et gardez votre parcours d’apprentissage bien organisé.</value>
+  </data>
+  <data name="Quiz.DropInto" xml:space="preserve">
+    <value>Déposez les quiz dans {0}</value>
+  </data>
+  <data name="Quiz.NestedCount" xml:space="preserve">
+    <value>{0} imbriqués</value>
+  </data>
+  <data name="Quiz.YourQuizzes" xml:space="preserve">
+    <value>Vos quiz</value>
+  </data>
+  <data name="Quiz.DragHelp" xml:space="preserve">
+    <value>Ouvrez un quiz pour étudier, ou faites-le glisser sur une collection pour l’organiser.</value>
+  </data>
+  <data name="Quiz.ChooseHelp" xml:space="preserve">
+    <value>Choisissez un quiz et poursuivez votre progression d’apprentissage.</value>
+  </data>
+  <data name="Quiz.DeleteConfirm" xml:space="preserve">
+    <value>Supprimer ce quiz et tous ses mots ?</value>
+  </data>
+  <data name="Quiz.DeleteNamed" xml:space="preserve">
+    <value>Supprimer {0}</value>
+  </data>
+  <data name="Quiz.Delete" xml:space="preserve">
+    <value>Supprimer le quiz</value>
+  </data>
+  <data name="Quiz.EmptyTitle" xml:space="preserve">
+    <value>Aucun quiz ni collection pour le moment</value>
+  </data>
+  <data name="Quiz.EmptyText" xml:space="preserve">
+    <value>Créez une collection pour organiser votre vocabulaire, ou créez votre premier quiz.</value>
+  </data>
+  <data name="Quiz.CreateCollection" xml:space="preserve">
+    <value>Créer une collection</value>
+  </data>
+  <data name="Quiz.CreateQuiz" xml:space="preserve">
+    <value>Créer un quiz</value>
+  </data>
+  <data name="Quiz.CreateNewCollection" xml:space="preserve">
+    <value>Créer une nouvelle collection</value>
+  </data>
+  <data name="Quiz.CollectionName" xml:space="preserve">
+    <value>Nom de la collection</value>
+  </data>
+  <data name="Quiz.CollectionExample" xml:space="preserve">
+    <value>p. ex. Phrases de voyage</value>
+  </data>
+  <data name="Quiz.CreateNewQuiz" xml:space="preserve">
+    <value>Créer un nouveau quiz</value>
+  </data>
+  <data name="Quiz.Name" xml:space="preserve">
+    <value>Nom du quiz</value>
+  </data>
+  <data name="Quiz.NameExample" xml:space="preserve">
+    <value>p. ex. Bases du français</value>
+  </data>
+  <data name="Quiz.SourceLanguage" xml:space="preserve">
+    <value>Langue source</value>
+  </data>
+  <data name="Quiz.SelectLanguage" xml:space="preserve">
+    <value>Sélectionner une langue...</value>
+  </data>
+  <data name="Quiz.TargetLanguage" xml:space="preserve">
+    <value>Langue cible</value>
+  </data>
+  <data name="Books.UploadRequired" xml:space="preserve">
+    <value>Choisissez un fichier PDF à téléverser.</value>
+  </data>
+  <data name="Books.Uploaded" xml:space="preserve">
+    <value>{0} téléversé.</value>
+  </data>
+  <data name="Books.UploadInvalid" xml:space="preserve">
+    <value>Choisissez un PDF textuel valide de moins de 25 Mo.</value>
+  </data>
+  <data name="Books.ProcessFailed" xml:space="preserve">
+    <value>Le PDF n’a pas pu être traité. Essayez un PDF textuel.</value>
+  </data>
+  <data name="Books.Deleted" xml:space="preserve">
+    <value>{0} supprimé.</value>
+  </data>
+  <data name="Books.PaidUnavailable" xml:space="preserve">
+    <value>Les fonctionnalités payantes de {0} seront de nouveau disponibles à {1}.</value>
+  </data>
+  <data name="Books.PaidReason" xml:space="preserve">
+    <value>Le budget mensuel de l’application a été atteint.</value>
+  </data>
+  <data name="Transcripts.Renamed" xml:space="preserve">
+    <value>Transcription renommée.</value>
+  </data>
+  <data name="Transcripts.InvalidTitle" xml:space="preserve">
+    <value>Les titres des transcriptions doivent comporter entre 1 et 160 caractères.</value>
+  </data>
+  <data name="Transcripts.Deleted" xml:space="preserve">
+    <value>Transcription supprimée.</value>
+  </data>
+  <data name="Common.Accept" xml:space="preserve">
+    <value>Accepter</value>
+  </data>
+  <data name="Common.Optional" xml:space="preserve">
+    <value>Facultatif</value>
+  </data>
+  <data name="Common.Open" xml:space="preserve">
+    <value>Ouvrir</value>
+  </data>
+  <data name="Common.Copy" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="Quiz.DeletedWord" xml:space="preserve">
+    <value>{0} supprimé.</value>
+  </data>
+  <data name="Quiz.DeletedNamed" xml:space="preserve">
+    <value>{0} supprimé.</value>
+  </data>
+  <data name="Quiz.NowPublic" xml:space="preserve">
+    <value>Le quiz est désormais public.</value>
+  </data>
+  <data name="Quiz.NowPrivate" xml:space="preserve">
+    <value>Le quiz est désormais privé.</value>
+  </data>
+  <data name="Quiz.VisibilityFailed" xml:space="preserve">
+    <value>Impossible de mettre à jour la visibilité du quiz.</value>
+  </data>
+  <data name="Quiz.CollectionNowPublic" xml:space="preserve">
+    <value>La collection est désormais publique.</value>
+  </data>
+  <data name="Quiz.CollectionNowPrivate" xml:space="preserve">
+    <value>La collection est désormais privée.</value>
+  </data>
+  <data name="Quiz.CollectionVisibilityFailed" xml:space="preserve">
+    <value>Impossible de mettre à jour la visibilité de la collection.</value>
+  </data>
+  <data name="Quiz.CollectionCreated" xml:space="preserve">
+    <value>Collection {0} créée.</value>
+  </data>
+  <data name="Quiz.CollectionCreateFailed" xml:space="preserve">
+    <value>La collection n’a pas pu être créée. Vérifiez son nom et sa collection parente.</value>
+  </data>
+  <data name="Common.All" xml:space="preserve">
+    <value>Tout</value>
+  </data>
+  <data name="Settings.Title" xml:space="preserve">
+    <value>Configuration du quiz</value>
+  </data>
+  <data name="Settings.FlashcardQuiz" xml:space="preserve">
+    <value>Quiz de cartes mémoire</value>
+  </data>
+  <data name="Settings.Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Settings.Target" xml:space="preserve">
+    <value>Cible</value>
+  </data>
+  <data name="Settings.Configuration" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
+  <data name="Settings.Intro" xml:space="preserve">
+    <value>Choisissez une session d’entraînement rapide et révisez ce quiz.</value>
+  </data>
+  <data name="Settings.SessionLength" xml:space="preserve">
+    <value>Durée de la session</value>
+  </data>
+  <data name="Settings.Words" xml:space="preserve">
+    <value>Mots</value>
+  </data>
+  <data name="Settings.AvailableLower" xml:space="preserve">
+    <value>disponibles</value>
+  </data>
+  <data name="Settings.Quick" xml:space="preserve">
+    <value>Rapide</value>
+  </data>
+  <data name="Settings.Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Settings.WordRange" xml:space="preserve">
+    <value>Plage de mots</value>
+  </data>
+  <data name="Settings.RangeHelp" xml:space="preserve">
+    <value>Faites glisser l’une ou l’autre poignée pour vous concentrer sur une partie de votre liste, par exemple uniquement les mots les plus récents.</value>
+  </data>
+  <data name="Settings.Newest20" xml:space="preserve">
+    <value>20 % les plus récents</value>
+  </data>
+  <data name="Settings.Newest50" xml:space="preserve">
+    <value>50 % les plus récents</value>
+  </data>
+  <data name="Settings.Oldest20" xml:space="preserve">
+    <value>20 % les plus anciens</value>
+  </data>
+  <data name="Settings.AllWordsOrder" xml:space="preserve">
+    <value>Entraînement sur tous les mots, du plus ancien au plus récent.</value>
+  </data>
+  <data name="Settings.ChooseIndividually" xml:space="preserve">
+    <value>Choisir les mots individuellement…</value>
+  </data>
+  <data name="Settings.ClearSelection" xml:space="preserve">
+    <value>Effacer la sélection</value>
+  </data>
+  <data name="Settings.ChooseWords" xml:space="preserve">
+    <value>Choisir les mots à pratiquer</value>
+  </data>
+  <data name="Settings.SelectAll" xml:space="preserve">
+    <value>Tout sélectionner</value>
+  </data>
+  <data name="Settings.DeselectAll" xml:space="preserve">
+    <value>Tout désélectionner</value>
+  </data>
+  <data name="Settings.FilterWords" xml:space="preserve">
+    <value>Filtrer les mots…</value>
+  </data>
+  <data name="Settings.ApplySelection" xml:space="preserve">
+    <value>Appliquer la sélection</value>
+  </data>
+  <data name="Settings.PracticeContent" xml:space="preserve">
+    <value>Contenu de l’entraînement</value>
+  </data>
+  <data name="Settings.ContentHelp" xml:space="preserve">
+    <value>Choisissez des mots ou des phrases complètes.</value>
+  </data>
+  <data name="Settings.Sentences" xml:space="preserve">
+    <value>Phrases</value>
+  </data>
+  <data name="Settings.QuizMode" xml:space="preserve">
+    <value>Mode de quiz</value>
+  </data>
+  <data name="Settings.ModeHelp" xml:space="preserve">
+    <value>Choisissez des cartes mémoire pour la mémorisation ou la saisie pour un entraînement actif à l’orthographe.</value>
+  </data>
+  <data name="Settings.Flashcards" xml:space="preserve">
+    <value>Cartes mémoire</value>
+  </data>
+  <data name="Settings.Typing" xml:space="preserve">
+    <value>Saisie</value>
+  </data>
+  <data name="Settings.Choices" xml:space="preserve">
+    <value>Choix</value>
+  </data>
+  <data name="Settings.PracticeDirection" xml:space="preserve">
+    <value>Sens de l’entraînement</value>
+  </data>
+  <data name="Settings.DirectionHelp" xml:space="preserve">
+    <value>Choisissez quelle langue apparaît en premier.</value>
+  </data>
+  <data name="Settings.NeedWord" xml:space="preserve">
+    <value>Ajoutez au moins un mot avant de commencer une session d’entraînement.</value>
+  </data>
+  <data name="Settings.Quiz" xml:space="preserve">
+    <value>Quiz</value>
+  </data>
+  <data name="Settings.Content" xml:space="preserve">
+    <value>Contenu</value>
+  </data>
+  <data name="Settings.Available" xml:space="preserve">
+    <value>Disponible</value>
+  </data>
+  <data name="Settings.Mode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="Settings.Range" xml:space="preserve">
+    <value>Plage</value>
+  </data>
+  <data name="Settings.Direction" xml:space="preserve">
+    <value>Sens</value>
+  </data>
+  <data name="Settings.StartQuiz" xml:space="preserve">
+    <value>Commencer le quiz</value>
+  </data>
+  <data name="Settings.WordsLower" xml:space="preserve">
+    <value>mots</value>
+  </data>
+  <data name="Settings.SentencesLower" xml:space="preserve">
+    <value>phrases</value>
+  </data>
+  <data name="Settings.WordLower" xml:space="preserve">
+    <value>mot</value>
+  </data>
+  <data name="Settings.SentenceLower" xml:space="preserve">
+    <value>phrase</value>
+  </data>
+  <data name="Settings.NeedItem" xml:space="preserve">
+    <value>Ajoutez au moins un(e) {0} avant de commencer une session d’entraînement.</value>
+  </data>
+  <data name="Settings.Newest" xml:space="preserve">
+    <value>Les {0} % les plus récents</value>
+  </data>
+  <data name="Settings.Oldest" xml:space="preserve">
+    <value>Les {0} % les plus anciens</value>
+  </data>
+  <data name="Settings.RangeDynamic" xml:space="preserve">
+    <value>Entraînement sur {0} de la liste (du plus ancien au plus récent).</value>
+  </data>
+  <data name="Settings.SelectedCount" xml:space="preserve">
+    <value>{0} sur {1} sélectionnés</value>
+  </data>
+  <data name="Settings.PickedWords" xml:space="preserve">
+    <value>{0} mots choisis individuellement sur {1}</value>
+  </data>
+  <data name="Settings.PickedCount" xml:space="preserve">
+    <value>{0} choisis</value>
+  </data>
+  <data name="Explore.Title" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="Explore.Discover" xml:space="preserve">
+    <value>Découvrez quelque chose de nouveau</value>
+  </data>
+  <data name="Explore.Intro" xml:space="preserve">
+    <value>Parcourez le vocabulaire partagé par d’autres apprenants, puis ajoutez à votre bibliothèque ce qui vous inspire.</value>
+  </data>
+  <data name="Explore.Summary" xml:space="preserve">
+    <value>Résumé de la bibliothèque publique</value>
+  </data>
+  <data name="Explore.CommunityLibrary" xml:space="preserve">
+    <value>Bibliothèque de la communauté</value>
+  </data>
+  <data name="Explore.SharedCollections" xml:space="preserve">
+    <value>Collections partagées</value>
+  </data>
+  <data name="Explore.CollectionsHelp" xml:space="preserve">
+    <value>Explorez des ensembles d’apprentissage complets élaborés par la communauté.</value>
+  </data>
+  <data name="Explore.SharedCollection" xml:space="preserve">
+    <value>Collection partagée</value>
+  </data>
+  <data name="Explore.CopyNamed" xml:space="preserve">
+    <value>Copier {0} dans votre bibliothèque</value>
+  </data>
+  <data name="Explore.CommunityQuizzes" xml:space="preserve">
+    <value>Quiz de la communauté</value>
+  </data>
+  <data name="Explore.QuizzesHelp" xml:space="preserve">
+    <value>Prévisualisez un quiz, puis ajoutez-en une copie personnelle à votre bibliothèque.</value>
+  </data>
+  <data name="Explore.CommunityQuiz" xml:space="preserve">
+    <value>Quiz de la communauté</value>
+  </data>
+  <data name="Explore.NothingPublic" xml:space="preserve">
+    <value>Rien de public pour {0} pour le moment</value>
+  </data>
+  <data name="Explore.EmptyHelp" xml:space="preserve">
+    <value>Lorsque des apprenants partagent des quiz ou des collections dans cette langue, ils apparaîtront ici.</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="Common.Play" xml:space="preserve">
+    <value>Jouer</value>
+  </data>
+  <data name="Quiz.AssistantEmpty" xml:space="preserve">
+    <value>Commencez une conversation sur ce quiz.</value>
+  </data>
+  <data name="Quiz.AssistantPlaceholder" xml:space="preserve">
+    <value>Posez une question sur ce quiz...</value>
+  </data>
+  <data name="Quiz.Public" xml:space="preserve">
+    <value>Public</value>
+  </data>
+  <data name="Quiz.Word" xml:space="preserve">
+    <value>Mot</value>
+  </data>
+  <data name="Quiz.WordExample" xml:space="preserve">
+    <value>p. ex. Bibliothèque</value>
+  </data>
+  <data name="Quiz.TranslationExample" xml:space="preserve">
+    <value>p. ex. Library</value>
+  </data>
+  <data name="Quiz.AddWord" xml:space="preserve">
+    <value>Ajouter un mot</value>
+  </data>
+  <data name="Quiz.ItemsIn" xml:space="preserve">
+    <value>{0} {1} dans {2}</value>
+  </data>
+  <data name="Quiz.ContentAria" xml:space="preserve">
+    <value>Contenu du quiz</value>
+  </data>
+  <data name="Quiz.OpenWiktionary" xml:space="preserve">
+    <value>Ouvrir {0} sur Wiktionary</value>
+  </data>
+  <data name="Quiz.DeleteWordConfirm" xml:space="preserve">
+    <value>Supprimer ce mot ?</value>
+  </data>
+  <data name="Quiz.NoWords" xml:space="preserve">
+    <value>Aucun mot pour le moment. Ajoutez le premier mot avec la barre ci-dessus.</value>
+  </data>
+  <data name="Quiz.LinkedWords" xml:space="preserve">
+    <value>{0} mots liés {1}</value>
+  </data>
+  <data name="Quiz.NoSentences" xml:space="preserve">
+    <value>Aucune phrase pour le moment. Demandez à l’assistant d’ajouter des phrases ou de les extraire du texte.</value>
+  </data>
+  <data name="Payments.PackageUnavailable" xml:space="preserve">
+    <value>Ce pack de crédits n’est plus disponible.</value>
+  </data>
+  <data name="Payments.CreditsReady" xml:space="preserve">
+    <value>Paiement confirmé. Vos crédits sont prêts.</value>
+  </data>
+  <data name="Payments.AwaitingOrFailed" xml:space="preserve">
+    <value>Le paiement est toujours en attente de confirmation ou n’a pas pu être vérifié.</value>
+  </data>
+  <data name="Payments.GetCredits" xml:space="preserve">
+    <value>Obtenir des crédits</value>
+  </data>
+  <data name="Payments.GlosifyCredits" xml:space="preserve">
+    <value>Crédits GlobeGlotter</value>
+  </data>
+  <data name="Payments.Hero" xml:space="preserve">
+    <value>Poursuivez votre boucle d’apprentissage.</value>
+  </data>
+  <data name="Payments.Intro" xml:space="preserve">
+    <value>Les crédits alimentent les fonctionnalités d’apprentissage assistées par AI de GlobeGlotter et les sous-titres en direct.</value>
+  </data>
+  <data name="Payments.NotAvailable" xml:space="preserve">
+    <value>Les paiements ne sont pas encore disponibles</value>
+  </data>
+  <data name="Payments.NotConnected" xml:space="preserve">
+    <value>Ce déploiement de GlobeGlotter n’a pas été connecté à Stripe.</value>
+  </data>
+  <data name="Payments.CreditPack" xml:space="preserve">
+    <value>Pack de crédits</value>
+  </data>
+  <data name="Payments.CreditCount" xml:space="preserve">
+    <value>{0} crédits</value>
+  </data>
+  <data name="Payments.ContinueCheckout" xml:space="preserve">
+    <value>Continuer vers le paiement sécurisé</value>
+  </data>
+  <data name="Payments.StripeNotice" xml:space="preserve">
+    <value>Le paiement est hébergé par Stripe. GlobeGlotter ne reçoit ni ne stocke jamais les données de carte.</value>
+  </data>
+  <data name="Payments.Status" xml:space="preserve">
+    <value>État du paiement</value>
+  </data>
+  <data name="Payments.Confirmed" xml:space="preserve">
+    <value>Paiement confirmé</value>
+  </data>
+  <data name="Payments.Processing" xml:space="preserve">
+    <value>Paiement en cours de traitement</value>
+  </data>
+  <data name="Payments.Back" xml:space="preserve">
+    <value>Retour à GlobeGlotter</value>
+  </data>
+  <data name="Payments.AiCredits" xml:space="preserve">
+    <value>Crédits AI</value>
+  </data>
+  <data name="Payments.AiCreditAdmin" xml:space="preserve">
+    <value>Administration des crédits AI</value>
+  </data>
+  <data name="Error.StartupDelay" xml:space="preserve">
+    <value>Retard de démarrage temporaire</value>
+  </data>
+  <data name="Error.RequestFailed" xml:space="preserve">
+    <value>Échec de la requête</value>
+  </data>
+  <data name="Error.RequestId" xml:space="preserve">
+    <value>ID de requête :</value>
+  </data>
+  <data name="Error.WarmupTitle" xml:space="preserve">
+    <value>Ce service démarre</value>
+  </data>
+  <data name="Error.WarmupMessage" xml:space="preserve">
+    <value>Veuillez patienter un instant, puis réessayez.</value>
+  </data>
+  <data name="Error.GenericTitle" xml:space="preserve">
+    <value>Une erreur s’est produite</value>
+  </data>
+  <data name="Error.GenericMessage" xml:space="preserve">
+    <value>La requête n’a pas pu être traitée. Veuillez réessayer.</value>
+  </data>
+  <data name="Common.Undo" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Common.Preview" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
+  <data name="Explore.PublicQuiz" xml:space="preserve">
+    <value>Quiz public</value>
+  </data>
+  <data name="Explore.NoPublicWords" xml:space="preserve">
+    <value>Aucun mot n’a encore été ajouté à ce quiz public.</value>
+  </data>
+  <data name="Explore.NoPublicSentences" xml:space="preserve">
+    <value>Aucune phrase n’a encore été ajoutée à ce quiz public.</value>
+  </data>
+  <data name="Explore.PublicCollection" xml:space="preserve">
+    <value>Collection publique</value>
+  </data>
+  <data name="Explore.CollectionIntro" xml:space="preserve">
+    <value>Explorez {0} {1} dans {2} collections, puis copiez l’ensemble complet dans votre bibliothèque.</value>
+  </data>
+  <data name="Explore.CollectionSummary" xml:space="preserve">
+    <value>Résumé de la collection</value>
+  </data>
+  <data name="Explore.CopyCollection" xml:space="preserve">
+    <value>Copier la collection</value>
+  </data>
+  <data name="Explore.InCollection" xml:space="preserve">
+    <value>Dans cette collection</value>
+  </data>
+  <data name="Explore.FiledInside" xml:space="preserve">
+    <value>Quiz classés directement dans {0}.</value>
+  </data>
+  <data name="Explore.NoDirectQuizzes" xml:space="preserve">
+    <value>Aucun quiz directement dans cette collection.</value>
+  </data>
+  <data name="Common.Remove" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="Common.NextMonth" xml:space="preserve">
+    <value>le début du mois prochain</value>
+  </data>
+  <data name="Reader.ReadingSentence" xml:space="preserve">
+    <value>Lecture de la page {0} · phrase {1} sur {2}</value>
+  </data>
+  <data name="Reader.ReadingSelectionPart" xml:space="preserve">
+    <value>Lecture de la sélection · partie {0} sur {1}</value>
+  </data>
+  <data name="Reader.ReadingSelection" xml:space="preserve">
+    <value>Lecture du texte sélectionné…</value>
+  </data>
+  <data name="Reader.ReadingPage" xml:space="preserve">
+    <value>Lecture de la page {0}…</value>
+  </data>
+  <data name="Reader.FinishedSelection" xml:space="preserve">
+    <value>Lecture de la sélection terminée.</value>
+  </data>
+  <data name="Reader.FinishedPage" xml:space="preserve">
+    <value>Lecture de la page {0} terminée.</value>
+  </data>
+  <data name="Reader.ReadingStopped" xml:space="preserve">
+    <value>Lecture arrêtée.</value>
+  </data>
+  <data name="Reader.Detected" xml:space="preserve">
+    <value>{0} détecté</value>
+  </data>
+  <data name="Reader.DetectedCached" xml:space="preserve">
+    <value>{0} détecté · en cache</value>
+  </data>
+  <data name="Reader.CachedTranslation" xml:space="preserve">
+    <value>Traduction en cache</value>
+  </data>
+  <data name="Reader.NoSelectableTextPage" xml:space="preserve">
+    <value>Aucun texte sélectionnable trouvé sur cette page.</value>
+  </data>
+  <data name="Reader.RenderFailed" xml:space="preserve">
+    <value>Cette page n’a pas pu être rendue.</value>
+  </data>
+  <data name="Reader.PdfLoadFailed" xml:space="preserve">
+    <value>Le PDF n’a pas pu être chargé.</value>
+  </data>
+  <data name="Explore.QuizNoLongerPublic" xml:space="preserve">
+    <value>Ce quiz n’est plus public.</value>
+  </data>
+  <data name="Explore.CollectionNoLongerPublic" xml:space="preserve">
+    <value>Cette collection n’est plus publique.</value>
+  </data>
+  <data name="Explore.CopiedToLibrary" xml:space="preserve">
+    <value>{0} copié dans votre bibliothèque.</value>
+  </data>
+  <data name="Common.Unknown" xml:space="preserve">
+    <value>Inconnu</value>
+  </data>
+  <data name="Account.LogOut" xml:space="preserve">
+    <value>Se déconnecter</value>
+  </data>
+  <data name="Account.LogIn" xml:space="preserve">
+    <value>Se connecter</value>
+  </data>
+  <data name="Common.Send" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="Anki.AddToAnki" xml:space="preserve"><value>Ajouter à Anki</value></data>
+  <data name="Quiz.ItemActions" xml:space="preserve"><value>Actions pour {0}</value></data>
+  <data name="Quiz.DeleteSentenceConfirm" xml:space="preserve"><value>Supprimer cette phrase ?</value></data>
+  <data name="Quiz.DeletedSentence" xml:space="preserve"><value>Phrase supprimée.</value></data>
+  <data name="Quiz.JsonImportTopLevel" xml:space="preserve"><value>le niveau supérieur de la bibliothèque de quiz</value></data>
+  <data name="Quiz.JsonImport" xml:space="preserve"><value>Importer du JSON</value></data>
+  <data name="Quiz.JsonImportKicker" xml:space="preserve"><value>Importation depuis une IA externe</value></data>
+  <data name="Quiz.JsonImportTitle" xml:space="preserve"><value>Créez des quiz sans utiliser de crédits</value></data>
+  <data name="Quiz.JsonImportDescription" xml:space="preserve"><value>Demandez un JSON GlobeGlotter à l’IA de votre choix, collez-le ici, vérifiez le résultat exact, puis importez-le dans {0}.</value></data>
+  <data name="Quiz.JsonImportClose" xml:space="preserve"><value>Fermer la boîte de dialogue d’importation</value></data>
+  <data name="Quiz.JsonImportInstructionsSummary" xml:space="preserve"><value>1. Copiez les instructions pour votre IA</value></data>
+  <data name="Quiz.JsonImportInstructionsHelp" xml:space="preserve"><value>Ajoutez ce que vous souhaitez apprendre, puis envoyez cette consigne à ChatGPT, Claude, Gemini ou une autre IA.</value></data>
+  <data name="Quiz.JsonImportCopyInstructions" xml:space="preserve"><value>Copier les instructions pour l’IA</value></data>
+  <data name="Quiz.JsonImportPasteLabel" xml:space="preserve"><value>2. Collez le JSON généré</value></data>
+  <data name="Quiz.JsonImportPastePlaceholder" xml:space="preserve"><value>Collez l’objet JSON ici...</value></data>
+  <data name="Quiz.JsonImportFreeMeta" xml:space="preserve"><value>Aperçu et importation gratuits · aucun appel à l’IA</value></data>
+  <data name="Quiz.JsonImportReviewKicker" xml:space="preserve"><value>3. Vérifiez avant de créer</value></data>
+  <data name="Quiz.JsonImportPreviewTitle" xml:space="preserve"><value>Aperçu de l’importation</value></data>
+  <data name="Quiz.JsonImportCopyRepair" xml:space="preserve"><value>Copier la consigne de réparation</value></data>
+  <data name="Quiz.JsonImportRepairWithAi" xml:space="preserve"><value>Réparer avec l’IA · utilise des crédits</value></data>
+  <data name="Quiz.JsonImportPreviewButton" xml:space="preserve"><value>Prévisualiser le JSON</value></data>
+  <data name="Quiz.JsonImportApplyButton" xml:space="preserve"><value>Tout importer</value></data>
+  <data name="Quiz.JsonImportPrivacy" xml:space="preserve"><value>L’aperçu et l’importation sont déterministes et ne contactent aucun fournisseur d’IA. « Réparer avec l’IA » envoie le texte collé à l’IA configurée de GlobeGlotter et débite des crédits.</value></data>
+  <data name="Home.PracticeRecallText" xml:space="preserve"><value>Use flashcards and typing exercises to make words stick.</value></data>
+  <data name="Nav.Translations" xml:space="preserve"><value>Traductions</value></data>
+  <data name="Translations.Title" xml:space="preserve"><value>Traductions enregistrées</value></data><data name="Translations.Eyebrow" xml:space="preserve"><value>Traducteur</value></data><data name="Translations.Saved" xml:space="preserve"><value>Traductions enregistrées</value></data><data name="Translations.Intro" xml:space="preserve"><value>Traductions que vous avez explicitement enregistrées depuis l’extension GlobeGlotter Translator.</value></data>
+  <data name="Translations.CountOne" xml:space="preserve"><value>{0} traduction</value></data><data name="Translations.CountMany" xml:space="preserve"><value>{0} traductions</value></data><data name="Translations.None" xml:space="preserve"><value>Aucune traduction enregistrée</value></data><data name="Translations.NoneHelp" xml:space="preserve"><value>Utilisez l’extension GlobeGlotter Translator et choisissez Enregistrer après la traduction.</value></data><data name="Translations.PagesAria" xml:space="preserve"><value>Pages de traductions enregistrées</value></data>
+  <data name="Translations.DetailTitle" xml:space="preserve"><value>Traduction enregistrée</value></data><data name="Translations.SavedAt" xml:space="preserve"><value>Enregistrée</value></data><data name="Translations.DeleteConfirm" xml:space="preserve"><value>Supprimer cette traduction enregistrée ?</value></data><data name="Translations.Preferences" xml:space="preserve"><value>Préférences de traduction</value></data><data name="Translations.Source" xml:space="preserve"><value>Texte source</value></data><data name="Translations.Translation" xml:space="preserve"><value>Traduction</value></data><data name="Translations.Deleted" xml:space="preserve"><value>Traduction supprimée.</value></data>
+  <data name="Translations.Copied" xml:space="preserve"><value>Copié.</value></data><data name="Translations.CopyFailed" xml:space="preserve"><value>Impossible de copier. Sélectionnez le texte et copiez-le manuellement.</value></data>
+  <data name="Translations.DeleteSessionConfirm" xml:space="preserve"><value>Supprimer cette session de traduction enregistrée et toutes ses traductions ?</value></data><data name="Translations.SessionDeleted" xml:space="preserve"><value>Session de traduction supprimée.</value></data>
+  <data name="Settings.Maximum" xml:space="preserve"><value>Maximum</value></data>
+  <data name="Speech.Title" xml:space="preserve"><value>Lire à voix haute</value></data>
+  <data name="Speech.Provider" xml:space="preserve"><value>Service vocal</value></data>
+  <data name="Speech.Browser" xml:space="preserve"><value>Voix du navigateur · sans crédits GlobeGlotter</value></data>
+  <data name="Speech.ElevenLabs" xml:space="preserve"><value>Voix ElevenLabs · utilise des crédits IA</value></data>
+  <data name="Speech.Credits" xml:space="preserve"><value>ElevenLabs déduit des fractions de crédit par caractère, y compris pour le son en cache. Une préparation échouée n’est pas facturée. La voix du navigateur est gratuite.</value></data>
+  <data name="Speech.Language" xml:space="preserve"><value>Langue du texte</value></data>
+  <data name="Speech.ChooseLanguage" xml:space="preserve"><value>Choisir une langue</value></data>
+  <data name="Speech.Voice" xml:space="preserve"><value>Voix</value></data>
+  <data name="Speech.Play" xml:space="preserve"><value>Lire</value></data>
+  <data name="Speech.Loading" xml:space="preserve"><value>Chargement des voix…</value></data>
+  <data name="Speech.ElevenLabsUnavailable" xml:space="preserve"><value>Impossible de charger les voix ElevenLabs. Réessayez ou choisissez la voix du navigateur.</value></data>
+  <data name="Speech.NoElevenLabsVoices" xml:space="preserve"><value>Aucune voix ElevenLabs disponible pour cette langue sur le service configuré. Choisissez la voix du navigateur ou une autre langue.</value></data>
+  <data name="Speech.NoBrowserVoices" xml:space="preserve"><value>Aucune voix du navigateur disponible pour cette langue. Choisissez ElevenLabs ou installez une voix sur votre appareil.</value></data>
+  <data name="Speech.Price" xml:space="preserve"><value>Total : {0} crédits IA ({1} par segment audio).</value></data>
+  <data name="Speech.Settings" xml:space="preserve"><value>Paramètres vocaux</value></data>
+  <data name="Speech.Rate" xml:space="preserve"><value>Jusqu’à {0} crédits IA par segment de {1} caractères maximum. Facturation par caractère. Enregistrer accepte ce maximum.</value></data>
+  <data name="Speech.Estimate" xml:space="preserve"><value>Total maximum : {0} crédits IA</value></data>
+  <data name="Speech.ReviewRate" xml:space="preserve"><value>Vérifiez et enregistrez les paramètres vocaux pour accepter le tarif ElevenLabs actuel avant la lecture.</value></data>
+  <data name="Speech.VoiceUnavailable" xml:space="preserve"><value>Votre voix enregistrée est indisponible. Choisissez une autre voix dans les paramètres vocaux.</value></data>
+  <data name="Speech.UsesCredits" xml:space="preserve"><value>Utilise des crédits IA</value></data>
+  <data name="Auth.SocialSignupUnavailable" xml:space="preserve"><value>Les inscriptions sont temporairement indisponibles. Les utilisateurs existants peuvent toujours se connecter.</value></data>
+  <data name="Usage.Title" xml:space="preserve"><value>Utilisation du compte</value></data>
+  <data name="Usage.Help" xml:space="preserve"><value>Supprimez du contenu enregistré pour libérer de l’espace. Le contenu existant est conservé lorsque vous atteignez une limite.</value></data>
+  <data name="Usage.LimitReached" xml:space="preserve"><value>Votre limite de stockage est atteinte. Ouvrez Utilisation du compte pour libérer de l’espace.</value></data>
+  <data name="Usage.SiteFull" xml:space="preserve"><value>La capacité de stockage de GlobeGlotter est atteinte. Réessayez plus tard.</value></data>
+  <data name="Usage.Resource" xml:space="preserve"><value>Ressource</value></data>
+  <data name="Usage.Used" xml:space="preserve"><value>Utilisé</value></data>
+  <data name="Usage.Reserved" xml:space="preserve"><value>Réservé</value></data>
+  <data name="Usage.Maximum" xml:space="preserve"><value>Limite</value></data>
+  <data name="Usage.DeleteHistory" xml:space="preserve"><value>Supprimer l’historique des exercices</value></data>
+  <data name="Usage.HistoryHelp" xml:space="preserve"><value>Supprimez les tentatives de quiz et l’historique des révisions pour libérer de l’espace. Les cartes et leur calendrier d’étude sont conservés.</value></data>
+  <data name="Auth.SignupsClosed" xml:space="preserve"><value>Les nouvelles inscriptions sont temporairement fermées. Les utilisateurs existants peuvent toujours se connecter.</value></data>
+  <data name="Auth.SignupsLimited" xml:space="preserve"><value>La limite de nouveaux comptes est atteinte. Réessayez plus tard.</value></data>
+  <data name="Usage.Initializing" xml:space="preserve"><value>Le calcul du stockage est en cours. Réessayez dans quelques instants.</value></data>
+  <data name="Usage.Resource.quizzes" xml:space="preserve"><value>Quiz</value></data>
+  <data name="Usage.Resource.quiz_items" xml:space="preserve"><value>Questions des quiz</value></data>
+  <data name="Usage.Resource.largest_quiz_items" xml:space="preserve"><value>Questions du plus grand quiz</value></data>
+  <data name="Usage.Resource.books" xml:space="preserve"><value>PDF</value></data>
+  <data name="Usage.Resource.collections" xml:space="preserve"><value>Collections</value></data>
+  <data name="Usage.Resource.chats" xml:space="preserve"><value>Discussions enregistrées</value></data>
+  <data name="Usage.Resource.transcripts" xml:space="preserve"><value>Transcriptions enregistrées</value></data>
+  <data name="Usage.Resource.translations" xml:space="preserve"><value>Traductions enregistrées</value></data>
+  <data name="Usage.Resource.translation_sessions" xml:space="preserve"><value>Sessions de traduction</value></data>
+  <data name="Usage.Resource.pdf_bytes" xml:space="preserve"><value>Stockage PDF</value></data>
+  <data name="Usage.Resource.content_bytes" xml:space="preserve"><value>Contenu stocké</value></data>
+  <data name="Payments.RoundedBalance" xml:space="preserve"><value>Les soldes sont arrondis à l’entier supérieur. Les déductions réelles dépendent de l’utilisation.</value></data>
+  <data name="Payments.InsufficientExactBalance" xml:space="preserve"><value>Votre solde exact est insuffisant. Les soldes affichés sont arrondis au supérieur ; ajoutez des crédits ou réduisez la demande.</value></data>
+  <data name="Home.GlobeFocus" xml:space="preserve"><value>Globe centré sur la langue étudiée : {0}</value></data>
+  <data name="Home.GlobeAria" xml:space="preserve"><value>Un globe terrestre</value></data>
+  <data name="Home.GlobeCaption" xml:space="preserve"><value>Explorez le monde par les langues</value></data>
+  <data name="Home.FreestyleDescription" xml:space="preserve"><value>Apportez du contenu, transformez-le en questions ciblées et revenez-y jusqu’à le retenir.</value></data>
+  <data name="Home.Start" xml:space="preserve"><value>Commencer</value></data>
+  <data name="Home.CreateMaterial" xml:space="preserve"><value>Créez vos supports d’apprentissage à votre façon</value></data>
+  <data name="Home.CreateMaterialText" xml:space="preserve"><value>Rédigez un quiz, créez-en un avec l’assistant IA ou partez d’un contenu que vous avez déjà.</value></data>
+  <data name="Home.WriteIt" xml:space="preserve"><value>Rédiger</value></data>
+  <data name="Home.AskAi" xml:space="preserve"><value>Demander à l’IA</value></data>
+  <data name="Home.UsePicture" xml:space="preserve"><value>Utiliser une image</value></data>
+  <data name="Home.ComingSoon" xml:space="preserve"><value>Bientôt disponible</value></data>
+  <data name="Home.PracticeSet" xml:space="preserve"><value>Transformez le contenu en exercices</value></data>
+  <data name="Home.PracticeSetText" xml:space="preserve"><value>Choisissez des cartes mémoire ou des réponses saisies, et entraînez-vous dans les deux sens.</value></data>
+  <data name="Home.AnswerQuestion" xml:space="preserve"><value>Quelle réponse convient ?</value></data>
+  <data name="Home.WordQuestion" xml:space="preserve"><value>Que signifie ce mot ?</value></data>
+  <data name="Home.Revisit" xml:space="preserve"><value>Révisez jusqu’à ce que cela devienne naturel</value></data>
+  <data name="Home.KeepWords" xml:space="preserve"><value>Gardez les mots utiles à portée de main</value></data>
+  <data name="Home.RevisitText" xml:space="preserve"><value>Reprenez les notions à travailler et avancez à votre rythme.</value></data>
+  <data name="Home.KeepWordsText" xml:space="preserve"><value>Révisez avec des quiz ciblés, puis enregistrez les mots souhaités dans Anki.</value></data>
+  <data name="Home.ExploreWays" xml:space="preserve"><value>Découvrez d’autres façons d’apprendre</value></data>
+  <data name="AppSettings.Title" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="AppSettings.General" xml:space="preserve"><value>Général</value></data>
+  <data name="AppSettings.Account" xml:space="preserve"><value>Compte</value></data>
+  <data name="AppSettings.Admin" xml:space="preserve"><value>Administration</value></data>
+  <data name="AppSettings.Game" xml:space="preserve"><value>Jeu</value></data>
+  <data name="AppSettings.GameUsage" xml:space="preserve"><value>Utilisation du jeu</value></data>
+  <data name="AppSettings.AvatarUsage" xml:space="preserve"><value>Utilisation de Speaking</value></data>
+  <data name="Quiz.GotIt" xml:space="preserve"><value>Je savais</value></data>
+  <data name="Quiz.Hard" xml:space="preserve"><value>Difficile</value></data>
+  <data name="Quiz.TwoChoiceSwipeHint" xml:space="preserve"><value>← À nouveau · Je savais →</value></data>
+  <data name="Quiz.AnkiSwipeHint" xml:space="preserve"><value>← À nouveau · Facile →</value></data>
+  <data name="Layout.Menu" xml:space="preserve"><value>Menu</value></data>
+  <data name="Transcripts.AvatarConversation" xml:space="preserve"><value>Conversation Speaking</value></data>
+  <data name="Transcripts.AvatarConversationFor" xml:space="preserve"><value>Conversation Speaking · {0}</value></data>
+  <data name="Transcripts.SpokenTurnOne" xml:space="preserve"><value>{0} prise de parole</value></data>
+  <data name="Transcripts.SpokenTurnMany" xml:space="preserve"><value>{0} prises de parole</value></data>
+  <data name="Settings.RangeStart" xml:space="preserve"><value>Début de la plage (%)</value></data>
+  <data name="Settings.RangeEnd" xml:space="preserve"><value>Fin de la plage (%)</value></data>
+  <!-- English guide copy pending translation. -->
+  <data name="Transcripts.Guide.Install" xml:space="preserve"><value>Get the Chrome extension</value></data>
+  <data name="Transcripts.Guide.GuideLink" xml:space="preserve"><value>How live subtitles work</value></data>
+  <data name="Transcripts.Guide.Title" xml:space="preserve"><value>Live subtitles &amp; saved transcripts</value></data>
+  <data name="Transcripts.Guide.Intro" xml:space="preserve"><value>Follow spoken audio in a Chrome tab with live captions, then return to saved original speech in your transcript library.</value></data>
+  <data name="Transcripts.Guide.SetupTitle" xml:space="preserve"><value>1. Install and connect</value></data>
+  <data name="Transcripts.Guide.Setup" xml:space="preserve"><value>Install GlobeGlotter Live Subtitles from the Chrome Web Store and pin it in Chrome. Open a regular web page with spoken audio, open the extension, and choose Connect GlobeGlotter. Sign in in the tab that opens. After it closes, reopen the extension on the tab you want to subtitle.</value></data>
+  <data name="Transcripts.Guide.ChooseTitle" xml:space="preserve"><value>2. Choose your captions</value></data>
+  <data name="Transcripts.Guide.Choose" xml:space="preserve"><value>Choose an available subtitle mode and subtitle language. Spoken-language detection is automatic; use the spoken language hint when available if detection needs help. Available modes, languages, and current credit prices are shown in the extension.</value></data>
+  <data name="Transcripts.Guide.Original" xml:space="preserve"><value>Original captions: captions in the spoken language, without translation.</value></data>
+  <data name="Transcripts.Guide.Scribe" xml:space="preserve"><value>Budget (Scribe + Cloudflare): speech recognition with translated captions. You can turn partial captions off before starting to show only finalized phrases.</value></data>
+  <data name="Transcripts.Guide.Enhanced" xml:space="preserve"><value>Best (Enhanced): streaming translated captions. Saving original speech adds a separate speech-recognition step.</value></data>
+  <data name="Transcripts.Guide.SaveTitle" xml:space="preserve"><value>3. Choose whether to save</value></data>
+  <data name="Transcripts.Guide.Save" xml:space="preserve"><value>Before starting, enable Save original speech transcript if you want to keep the session. This is optional and off by default. Choose the GlobeGlotter quiz language when prompted: this decides which learning-language library contains the transcript. The saved text is finalized original-language speech, not the translated subtitle overlay. Enable saving again for each new session.</value></data>
+  <data name="Transcripts.Guide.StartTitle" xml:space="preserve"><value>4. Start, watch, and stop</value></data>
+  <data name="Transcripts.Guide.Start" xml:space="preserve"><value>Review the displayed credit price and disclosures, then press Start subtitles. Audio from the selected tab keeps playing while captions appear over the page. You can close the extension popup while watching. Reopen it and press Stop subtitles when finished. A full-page navigation stops capture; start again on the new page.</value></data>
+  <data name="Transcripts.Guide.LibraryTitle" xml:space="preserve"><value>5. Revisit your transcripts</value></data>
+  <data name="Transcripts.Guide.Library" xml:space="preserve"><value>Choose View saved transcripts in the extension or open Transcripts on this site. Use the same account and learning language you selected when saving. Open a transcript to read it, rename it, or delete it. Stop an active session before deleting its transcript. This library can also contain saved Speaking conversations.</value></data>
+  <data name="Transcripts.Guide.CreditsTitle" xml:space="preserve"><value>Credits and availability</value></data>
+  <data name="Transcripts.Guide.Credits" xml:space="preserve"><value>Use the live price and balance shown in the extension before starting; prices can differ by mode and saving options. Provider-reported audio usage consumes credits even when captions are interrupted or inaccurate. If credits or service availability prevent starting, follow the message in the extension. A service budget limit may show a reset time.</value></data>
+  <data name="Transcripts.Guide.PrivacyTitle" xml:space="preserve"><value>What is processed and saved?</value></data>
+  <data name="Transcripts.Guide.Privacy" xml:space="preserve"><value>Starting subtitles sends the selected tab’s audio through GlobeGlotter to the providers needed for your mode: ElevenLabs for speech recognition, Cloudflare for Budget translation, and OpenAI for Best translation. GlobeGlotter does not store tab audio. Optional saved transcripts stay in your private account until you delete the transcript or account. Providers may retain service logs under their policies.</value></data>
+  <data name="Transcripts.Guide.TroubleTitle" xml:space="preserve"><value>Troubleshooting</value></data>
+  <data name="Transcripts.Guide.Trouble" xml:space="preserve"><value>No captions? Check that the selected tab is playing speech, that you are on a regular web page rather than a Chrome internal page, and that the extension shows an active session. Reopen it to check connection, credit, or service messages. If speech is detected incorrectly, try the spoken language hint. After navigation or a stopped connection, start a new session.</value></data>
+  <data name="Transcripts.Guide.Missing" xml:space="preserve"><value>Missing transcript? Check that saving was enabled before that session, that you are signed in to the same account, and that the site’s learning language matches the quiz language chosen in the extension. Sessions started with saving off do not appear retroactively.</value></data>
+  <data name="Transcripts.Guide.Accuracy" xml:space="preserve"><value>Captions and translations are AI-generated and can be wrong. Use the original audio to check important details.</value></data>
+  <data name="Transcripts.Guide.Back" xml:space="preserve"><value>Open transcript library</value></data>
+  <data name="Client.MoveQuizFailed" xml:space="preserve"><value>Impossible de déplacer ce quiz.</value></data>
+  <data name="Guest.Sample" xml:space="preserve"><value>Contenu de démonstration. Entraînez-vous ici sans enregistrer vos modifications.</value></data>
+  <data name="Guest.Library" xml:space="preserve"><value>Ma bibliothèque</value></data>
+  <data name="Guest.Create" xml:space="preserve"><value>Connectez-vous pour créer votre contenu</value></data>
+  <data name="Layout.Skip" xml:space="preserve"><value>Aller au contenu</value></data>
+  <data name="Layout.Speaking" xml:space="preserve"><value>Expression orale</value></data>
+  <data name="AppSettings.Dark" xml:space="preserve"><value>Mode sombre</value></data>
+  <data name="AppSettings.Light" xml:space="preserve"><value>Mode clair</value></data>
+  <data name="Home.FreestyleTitle" xml:space="preserve"><value>Étudiez le sujet de votre choix avec Freestyle</value></data>
+  <data name="Speech.SignIn" xml:space="preserve"><value>Connectez-vous pour utiliser les voix ElevenLabs</value></data>
+  <data name="Common.PageLabel" xml:space="preserve"><value>Page</value></data>
+  <data name="Common.NoMatches" xml:space="preserve"><value>Aucun résultat</value></data>
+  <data name="Error.NotFound" xml:space="preserve"><value>Page introuvable</value></data>
+  <data name="Quiz.Prompt" xml:space="preserve"><value>Question</value></data>
+  <data name="Quiz.Prompts" xml:space="preserve"><value>Questions</value></data>
+  <data name="Quiz.PromptLower" xml:space="preserve"><value>question</value></data>
+  <data name="Quiz.PromptsLower" xml:space="preserve"><value>questions</value></data>
+  <data name="Quiz.NewPrompt" xml:space="preserve"><value>Ajoutez une question et une réponse ci-dessus pour commencer.</value></data>
+  <data name="Quiz.PromptExample" xml:space="preserve"><value>Quelle planète est la plus proche du Soleil ?</value></data>
+  <data name="Quiz.AnswerExample" xml:space="preserve"><value>Mercure</value></data>
+  <data name="Quiz.AddItem" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="Quiz.Moved" xml:space="preserve"><value>Quiz déplacé</value></data>
+  <data name="Quiz.Move" xml:space="preserve"><value>Déplacer</value></data>
+  <data name="Quiz.CollectionRemoval" xml:space="preserve"><value>Les quiz de cette collection seront déplacés à la racine.</value></data>
+  <data name="Quiz.ImageInfo" xml:space="preserve"><value>Extrayez le texte d’une image de 8 Mo maximum. L’image est envoyée à l’IA pour traitement, ce qui utilise des crédits.</value></data>
+  <data name="Quiz.Image" xml:space="preserve"><value>Image</value></data>
+  <data name="Quiz.ImageSize" xml:space="preserve"><value>Choisissez une image plus petite.</value></data>
+  <data name="Quiz.ImageText" xml:space="preserve"><value>Texte extrait</value></data>
+  <data name="Quiz.Extract" xml:space="preserve"><value>Extraire le texte</value></data>
+  <data name="Anki.Added" xml:space="preserve"><value>Ajouté à Anki</value></data>
+  <data name="Quiz.ContentChanged" xml:space="preserve"><value>Le contenu a changé. Rouvrez le quiz pour continuer.</value></data>
+  <data name="Quiz.MoveNamed" xml:space="preserve"><value>Déplacer {0}</value></data>
+  <data name="Import.Bytes" xml:space="preserve"><value>{0} / {1} octets</value></data>
+  <data name="Import.One" xml:space="preserve"><value>{0} quiz importé</value></data>
+  <data name="Import.Many" xml:space="preserve"><value>{0} quiz importés</value></data>
+  <data name="Import.ReviewRepair" xml:space="preserve"><value>Vérifiez la correction de l’IA avant l’importation.</value></data>
+  <data name="Import.Review" xml:space="preserve"><value>Vérifiez le contenu mis à jour avant l’importation.</value></data>
+  <data name="Import.Repaired" xml:space="preserve"><value>La mise en forme a été corrigée gratuitement. Vérifiez le JSON mis à jour.</value></data>
+  <data name="Import.Edits" xml:space="preserve"><value>Vos modifications ont été conservées. Prévisualisez à nouveau le JSON mis à jour.</value></data>
+  <data name="Import.EditsPaid" xml:space="preserve"><value>Vos modifications ont été conservées. La correction de l’IA ignorée a pu utiliser des crédits.</value></data>
+  <data name="Import.RepairTimeout" xml:space="preserve"><value>Le délai de correction a expiré. Vérifiez les crédits utilisés avant de réessayer.</value></data>
+  <data name="Import.Timeout" xml:space="preserve"><value>Le délai de prévisualisation a expiré. Réessayez.</value></data>
+  <data name="Import.Unknown" xml:space="preserve"><value>L’état de l’importation est inconnu. Vérifiez la bibliothèque avant de réessayer.</value></data>
+  <data name="Anki.Focus" xml:space="preserve"><value>Mode concentration</value></data>
+  <data name="Anki.Empty" xml:space="preserve"><value>Votre collection Anki est vide</value></data>
+  <data name="Anki.EmptyHint" xml:space="preserve"><value>Choisissez un quiz ou des éléments pour commencer la répétition espacée.</value></data>
+  <data name="Anki.Updated" xml:space="preserve"><value>Anki mis à jour</value></data>
+  <data name="Anki.Unlinked" xml:space="preserve"><value>Quiz retiré d’Anki.</value></data>
+  <data name="Anki.Linked" xml:space="preserve"><value>Quiz ajouté à Anki.</value></data>
+  <data name="Anki.Sentences" xml:space="preserve"><value>Inclure les phrases</value></data>
+  <data name="Anki.LinkHelp" xml:space="preserve"><value>Les ajouts futurs aux quiz liés sont inclus. Vous pouvez aussi choisir des éléments ci-dessous.</value></data>
+  <data name="Anki.Limit" xml:space="preserve"><value>Enregistrez ces {0} modifications avant d’en sélectionner d’autres.</value></data>
+  <data name="Anki.Save" xml:space="preserve"><value>Enregistrer les modifications</value></data>
+  <data name="Anki.SaveOne" xml:space="preserve"><value>Enregistrer {0} modification</value></data>
+  <data name="Anki.SaveMany" xml:space="preserve"><value>Enregistrer {0} modifications</value></data>
+  <data name="Anki.Quizzes" xml:space="preserve"><value>Quiz ajoutés</value></data>
+  <data name="Anki.Remove" xml:space="preserve"><value>Retirer {0} d’Anki</value></data>
+  <data name="Anki.AddedCount" xml:space="preserve"><value>Ajouts à Anki · {0}</value></data>
+  <data name="Anki.RemovedCount" xml:space="preserve"><value>Retraits d’Anki · {0}</value></data>
+  <data name="Anki.AddedOne" xml:space="preserve"><value>1 élément ajouté à Anki.</value></data>
+  <data name="Anki.RemovedOne" xml:space="preserve"><value>1 élément retiré d’Anki.</value></data>
+  <data name="Common.Refresh" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="Anki.Changed" xml:space="preserve"><value>Le contenu a changé.</value></data>
+  <data name="Anki.Update" xml:space="preserve"><value>Actualiser la révision</value></data>
+  <data name="Anki.Today" xml:space="preserve"><value>Aujourd’hui dans ce sens</value></data>
+  <data name="Anki.Due" xml:space="preserve"><value>{0} à réviser</value></data>
+  <data name="Anki.New" xml:space="preserve"><value>{0} nouvelles</value></data>
+  <data name="Anki.DoneToday" xml:space="preserve"><value>{0} révisées aujourd’hui</value></data>
+  <data name="Anki.Retention" xml:space="preserve"><value>{0} % de mémorisation</value></data>
+  <data name="Anki.NoCards" xml:space="preserve"><value>Aucune carte dans ce sens</value></data>
+  <data name="Anki.Done" xml:space="preserve"><value>Vous avez terminé pour le moment</value></data>
+  <data name="Anki.NextDue" xml:space="preserve"><value>Prochaine carte le {0}</value></data>
+  <data name="Anki.NoneDue" xml:space="preserve"><value>Aucune carte en attente dans ce sens.</value></data>
+  <data name="Anki.Stats" xml:space="preserve"><value>Statistiques de révision</value></data>
+  <data name="Anki.Total" xml:space="preserve"><value>{0} cartes</value></data>
+  <data name="Anki.Learning" xml:space="preserve"><value>{0} en apprentissage</value></data>
+  <data name="Anki.Month" xml:space="preserve"><value>{0} révisions en 30 jours</value></data>
+  <data name="Anki.Activity" xml:space="preserve"><value>Activité de révision</value></data>
+  <data name="Anki.Forecast" xml:space="preserve"><value>Révisions à venir</value></data>
+  <data name="Anki.Retry" xml:space="preserve"><value>Renvoyer l’évaluation initiale</value></data>
+  <data name="Anki.CardChanged" xml:space="preserve"><value>La carte a changé. Rechargez la séance pour continuer.</value></data>
+  <data name="Quiz.ImageType" xml:space="preserve"><value>Choisissez une image PNG ou JPEG.</value></data>
+  <data name="Payments.InvalidLink" xml:space="preserve"><value>Impossible d’ouvrir la page de paiement. Réessayez.</value></data>
+  <data name="Usage.HistoryDeleted" xml:space="preserve"><value>Historique d’entraînement supprimé</value></data>
+  <data name="Assistant.HelpfulQuestion" xml:space="preserve"><value>Cette réponse vous a-t-elle aidé ?</value></data>
+  <data name="Assistant.Reason.helpful" xml:space="preserve"><value>Utile</value></data>
+  <data name="Assistant.NotHelpful" xml:space="preserve"><value>Pas utile</value></data>
+  <data name="Assistant.Thanks" xml:space="preserve"><value>Merci pour votre avis.</value></data>
+  <data name="Assistant.OptionalDetails" xml:space="preserve"><value>Précisions facultatives</value></data>
+  <data name="Assistant.Clear" xml:space="preserve"><value>Effacer</value></data>
+  <data name="Assistant.OpenQuiz" xml:space="preserve"><value>Ouvrir le quiz</value></data>
+  <data name="Assistant.Applied" xml:space="preserve"><value>Appliqué</value></data>
+  <data name="Assistant.Rejected" xml:space="preserve"><value>Refusé</value></data>
+  <data name="Assistant.Apply" xml:space="preserve"><value>Appliquer</value></data>
+  <data name="Assistant.Reject" xml:space="preserve"><value>Refuser</value></data>
+  <data name="Assistant.Rename" xml:space="preserve"><value>Renommer la discussion</value></data>
+  <data name="Assistant.ChatName" xml:space="preserve"><value>Nom de la discussion</value></data>
+  <data name="Assistant.DeleteConfirm" xml:space="preserve"><value>Supprimer « {0} » et tous ses messages ?</value></data>
+  <data name="Assistant.FromConversation" xml:space="preserve"><value>Créez un quiz à partir de cette conversation orale.</value></data>
+  <data name="Assistant.SpeakingContext" xml:space="preserve"><value>Conversation orale en cours</value></data>
+  <data name="Assistant.QuizSelected" xml:space="preserve"><value>Quiz sélectionné : {0}.</value></data>
+  <data name="Assistant.Reading" xml:space="preserve"><value>Lecture de {0}.</value></data>
+  <data name="Assistant.Vocabulary" xml:space="preserve"><value>Ajoutez le vocabulaire utile de ce texte</value></data>
+  <data name="Assistant.Reason.correct" xml:space="preserve"><value>Correct</value></data>
+  <data name="Assistant.Reason.clear" xml:space="preserve"><value>Clair</value></data>
+  <data name="Assistant.Reason.saved_time" xml:space="preserve"><value>Gain de temps</value></data>
+  <data name="Assistant.Reason.tool_worked" xml:space="preserve"><value>Action réussie</value></data>
+  <data name="Assistant.Reason.other" xml:space="preserve"><value>Autre</value></data>
+  <data name="Assistant.Reason.incorrect" xml:space="preserve"><value>Incorrect</value></data>
+  <data name="Assistant.Reason.irrelevant" xml:space="preserve"><value>Hors sujet</value></data>
+  <data name="Assistant.Reason.confusing" xml:space="preserve"><value>Confus</value></data>
+  <data name="Assistant.Reason.too_slow" xml:space="preserve"><value>Trop lent</value></data>
+  <data name="Assistant.Reason.tool_failed" xml:space="preserve"><value>Échec de l’action</value></data>
+  <data name="Assistant.Reason.unsafe_or_inappropriate" xml:space="preserve"><value>Inapproprié</value></data>
+  <data name="Assistant.UsingConversation" xml:space="preserve"><value>La conversation en cours est utilisée. Le texte partagé reste dans cette discussion.</value></data>
+  <data name="Assistant.ConversationEnded" xml:space="preserve"><value>La conversation est terminée. Le texte partagé reste dans cette discussion.</value></data>
+  <data name="Assistant.ContextFailed" xml:space="preserve"><value>Impossible d’enregistrer le contexte de la discussion.</value></data>
+  <data name="Assistant.Unavailable" xml:space="preserve"><value>Cette conversation n’est plus disponible. Choisissez une transcription ou envoyez votre message sans elle.</value></data>
+  <data name="Assistant.QuizCreated" xml:space="preserve"><value>Quiz créé.</value></data>
+  <data name="Legal.LocalPreview" xml:space="preserve"><value>Aperçu local. Les coordonnées ne sont pas encore configurées.</value></data>
+  <data name="Legal.NoContact" xml:space="preserve"><value>coordonnées indisponibles</value></data>
+  <data name="Admin.Captures" xml:space="preserve"><value>Captures de traduction</value></data>
+  <data name="Admin.CapturesHelp" xml:space="preserve"><value>Téléchargez votre dernière capture ou saisissez un identifiant de session.</value></data>
+  <data name="Admin.SessionId" xml:space="preserve"><value>Identifiant de session</value></data>
+  <data name="Admin.LatestCapture" xml:space="preserve"><value>Dernière capture</value></data>
+  <data name="Admin.DownloadJson" xml:space="preserve"><value>Télécharger le JSON</value></data>
+  <data name="Admin.Granted" xml:space="preserve"><value>Attribution de crédits enregistrée</value></data>
+  <data name="Admin.CreditsIntro" xml:space="preserve"><value>Soldes, attributions, réservations et utilisation des comptes.</value></data>
+  <data name="Admin.DownloadLatest" xml:space="preserve"><value>Télécharger la dernière capture Scribe</value></data>
+  <data name="Admin.SearchUsers" xml:space="preserve"><value>Rechercher des utilisateurs par e-mail</value></data>
+  <data name="Admin.Users" xml:space="preserve"><value>Utilisateurs</value></data>
+  <data name="Admin.User" xml:space="preserve"><value>Utilisateur</value></data>
+  <data name="Admin.Balance" xml:space="preserve"><value>Solde</value></data>
+  <data name="Admin.Available" xml:space="preserve"><value>Disponible</value></data>
+  <data name="Admin.Trial" xml:space="preserve"><value>Essai</value></data>
+  <data name="Admin.CreditSummary" xml:space="preserve"><value>{0} disponibles · {1} réservés</value></data>
+  <data name="Admin.GrantCredits" xml:space="preserve"><value>Attribuer des crédits</value></data>
+  <data name="Admin.GrantReason" xml:space="preserve"><value>Motif de l’attribution</value></data>
+  <data name="Admin.Grant" xml:space="preserve"><value>Attribuer</value></data>
+  <data name="Admin.Empty" xml:space="preserve"><value>Aucun enregistrement correspondant.</value></data>
+  <data name="Admin.Transactions" xml:space="preserve"><value>Transactions récentes</value></data>
+  <data name="Admin.When" xml:space="preserve"><value>Date</value></data>
+  <data name="Admin.Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Admin.Feature" xml:space="preserve"><value>Fonctionnalité</value></data>
+  <data name="Admin.Credits" xml:space="preserve"><value>Crédits</value></data>
+  <data name="Admin.Tokens" xml:space="preserve"><value>Jetons</value></data>
+  <data name="Admin.Note" xml:space="preserve"><value>Note</value></data>
+  <data name="Admin.Pricing" xml:space="preserve"><value>Tarifs en vigueur pour les clients</value></data>
+  <data name="Admin.TokenFeatures" xml:space="preserve"><value>Fonctions facturées au jeton</value></data>
+  <data name="Admin.Multipliers" xml:space="preserve"><value>Coefficients des modèles</value></data>
+  <data name="Admin.Subtitles" xml:space="preserve"><value>Sous-titres</value></data>
+  <data name="Admin.Service" xml:space="preserve"><value>Service</value></data>
+  <data name="Admin.Code" xml:space="preserve"><value>Code</value></data>
+  <data name="Admin.Rate" xml:space="preserve"><value>Tarif</value></data>
+  <data name="Admin.Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Admin.Provider" xml:space="preserve"><value>Fournisseur</value></data>
+  <data name="Admin.Model" xml:space="preserve"><value>Modèle</value></data>
+  <data name="Admin.Operation" xml:space="preserve"><value>Opération</value></data>
+  <data name="Admin.GameHelp" xml:space="preserve"><value>Coûts estimés des fournisseurs en USD. Le jeu ne consomme aucun crédit d’étude.</value></data>
+  <data name="Admin.SpeakingHelp" xml:space="preserve"><value>Les estimations en SEK sont distinctes des crédits facturés. L’écoute inclut les silences transmis.</value></data>
+  <data name="Admin.OpenGame" xml:space="preserve"><value>Ouvrir le jeu</value></data>
+  <data name="Admin.From" xml:space="preserve"><value>Du</value></data>
+  <data name="Admin.To" xml:space="preserve"><value>Au</value></data>
+  <data name="Admin.Filter" xml:space="preserve"><value>Filtrer</value></data>
+  <data name="Admin.Reset" xml:space="preserve"><value>Réinitialiser</value></data>
+  <data name="Admin.Calls" xml:space="preserve"><value>Appels</value></data>
+  <data name="Admin.Unpriced" xml:space="preserve"><value>Sans tarif</value></data>
+  <data name="Admin.Pending" xml:space="preserve"><value>En attente</value></data>
+  <data name="Admin.EstimatedUsd" xml:space="preserve"><value>Estimation en USD</value></data>
+  <data name="Admin.EstimatedSek" xml:space="preserve"><value>Estimation en SEK</value></data>
+  <data name="Admin.SavedSek" xml:space="preserve"><value>Économie en SEK</value></data>
+  <data name="Admin.TokenCalls" xml:space="preserve"><value>Appels par jeton</value></data>
+  <data name="Admin.Audio" xml:space="preserve"><value>Audio (s)</value></data>
+  <data name="Admin.Characters" xml:space="preserve"><value>Caractères</value></data>
+  <data name="Admin.Input" xml:space="preserve"><value>Entrée</value></data>
+  <data name="Admin.Output" xml:space="preserve"><value>Sortie</value></data>
+  <data name="Admin.Other" xml:space="preserve"><value>Autres</value></data>
+  <data name="Admin.TotalTokens" xml:space="preserve"><value>Total des jetons</value></data>
+  <data name="Admin.Time" xml:space="preserve"><value>Heure (UTC)</value></data>
+  <data name="Admin.Session" xml:space="preserve"><value>Session</value></data>
+  <data name="Admin.Endpoint" xml:space="preserve"><value>Point de terminaison</value></data>
+  <data name="Admin.Tier" xml:space="preserve"><value>Niveau</value></data>
+  <data name="Admin.Outcome" xml:space="preserve"><value>Résultat</value></data>
+  <data name="Admin.Cached" xml:space="preserve"><value>En cache</value></data>
+  <data name="Admin.CacheWrites" xml:space="preserve"><value>Écriture en cache</value></data>
+  <data name="Admin.Measurement" xml:space="preserve"><value>Mesure</value></data>
+  <data name="Admin.Status" xml:space="preserve"><value>État</value></data>
+  <data name="Admin.Breakdown" xml:space="preserve"><value>Par fournisseur, modèle et opération</value></data>
+  <data name="Admin.RecentCalls" xml:space="preserve"><value>Appels récents</value></data>
+  <data name="Admin.TotalHelp" xml:space="preserve"><value>Les totaux incluent tous les événements correspondants. Choisissez une session pour voir ses appels.</value></data>
+  <data name="Admin.SessionCount" xml:space="preserve"><value>{0} sessions</value></data>
+  <data name="Admin.Active" xml:space="preserve"><value>Activité (s)</value></data>
+  <data name="Admin.Latest" xml:space="preserve"><value>Dernier appel (UTC)</value></data>
+  <data name="Avatar.Failed" xml:space="preserve"><value>La scène de conversation n’a pas pu être chargée. Rechargez la page pour réessayer.</value></data>
+  <data name="Avatar.CloseSettings" xml:space="preserve"><value>Fermer les paramètres de conversation</value></data>
+  <data name="Avatar.OpenSettings" xml:space="preserve"><value>Ouvrir les paramètres de conversation</value></data>
+  <data name="Avatar.Close" xml:space="preserve"><value>Fermer les paramètres</value></data>
+  <data name="Avatar.Open" xml:space="preserve"><value>Ouvrir les paramètres</value></data>
+  <data name="Avatar.Canvas" xml:space="preserve"><value>Votre partenaire de conversation animé</value></data>
+  <data name="Avatar.PartnerName" xml:space="preserve"><value>{0}, votre partenaire de conversation animé</value></data>
+  <data name="Avatar.PartnerAi" xml:space="preserve"><value>Partenaire IA</value></data>
+  <data name="Avatar.Preparing" xml:space="preserve"><value>Préparation</value></data>
+  <data name="Avatar.PreparePartner" xml:space="preserve"><value>Préparation de votre partenaire…</value></data>
+  <data name="Avatar.PreparingName" xml:space="preserve"><value>Préparation de {0}…</value></data>
+  <data name="Avatar.Chat" xml:space="preserve"><value>Discussion</value></data>
+  <data name="Avatar.ExpandChat" xml:space="preserve"><value>Agrandir la discussion</value></data>
+  <data name="Avatar.MinimizeChat" xml:space="preserve"><value>Réduire la discussion</value></data>
+  <data name="Avatar.Conversation" xml:space="preserve"><value>Conversation</value></data>
+  <data name="Avatar.NewMessages" xml:space="preserve"><value>Nouveaux messages</value></data>
+  <data name="Avatar.Clear" xml:space="preserve"><value>Effacer l’affichage</value></data>
+  <data name="Avatar.ClearHelp" xml:space="preserve"><value>Effacer l’affichage et conserver le contexte</value></data>
+  <data name="Avatar.Messages" xml:space="preserve"><value>Messages de la conversation</value></data>
+  <data name="Avatar.Empty" xml:space="preserve"><value>Votre conversation s’affichera ici.</value></data>
+  <data name="Avatar.CouldSay" xml:space="preserve"><value>Vous pourriez dire</value></data>
+  <data name="Avatar.Resize" xml:space="preserve"><value>Redimensionner la discussion</value></data>
+  <data name="Avatar.ResizeHelp" xml:space="preserve"><value>Faites glisser ou utilisez les flèches pour redimensionner</value></data>
+  <data name="Avatar.MoveChat" xml:space="preserve"><value>Déplacer la discussion</value></data>
+  <data name="Avatar.MoveHelp" xml:space="preserve"><value>Faites glisser ou utilisez les flèches pour déplacer</value></data>
+  <data name="Avatar.Hold" xml:space="preserve"><value>Maintenez pour enregistrer</value></data>
+  <data name="Avatar.HandsFree" xml:space="preserve"><value>Conversation mains libres</value></data>
+  <data name="Avatar.StartHandsFree" xml:space="preserve"><value>Activer le mode mains libres</value></data>
+  <data name="Avatar.PauseHandsFree" xml:space="preserve"><value>Suspendre le mode mains libres</value></data>
+  <data name="Avatar.RestartHandsFree" xml:space="preserve"><value>Relancer le mode mains libres</value></data>
+  <data name="Avatar.Release" xml:space="preserve"><value>Relâchez pour envoyer</value></data>
+  <data name="Avatar.StartOver" xml:space="preserve"><value>Recommencer</value></data>
+  <data name="Avatar.Settings" xml:space="preserve"><value>Paramètres de conversation</value></data>
+  <data name="Avatar.Quality" xml:space="preserve"><value>Qualité visuelle</value></data>
+  <data name="Avatar.Auto" xml:space="preserve"><value>Automatique</value></data>
+  <data name="Avatar.High" xml:space="preserve"><value>Haute</value></data>
+  <data name="Avatar.Low" xml:space="preserve"><value>Basse</value></data>
+  <data name="Avatar.QualityHelp" xml:space="preserve"><value>Le mode automatique simplifie d’abord l’arrière-plan pour que votre partenaire reste net.</value></data>
+  <data name="Avatar.Partner" xml:space="preserve"><value>Partenaire de conversation</value></data>
+  <data name="Avatar.Male" xml:space="preserve"><value>voix masculine</value></data>
+  <data name="Avatar.Female" xml:space="preserve"><value>voix féminine</value></data>
+  <data name="Avatar.ChoosePartner" xml:space="preserve"><value>Choisissez votre partenaire puis maintenez le bouton du micro pour parler.</value></data>
+  <data name="Avatar.Level" xml:space="preserve"><value>Niveau de langue</value></data>
+  <data name="Avatar.LevelA" xml:space="preserve"><value>A · Mots simples et phrases courtes</value></data>
+  <data name="Avatar.LevelB" xml:space="preserve"><value>B · Langage courant, un peu plus de détails</value></data>
+  <data name="Avatar.LevelC" xml:space="preserve"><value>C · Conversation naturelle</value></data>
+  <data name="Avatar.LevelHelp" xml:space="preserve"><value>A et B simplifient les réponses. C garde le style habituel. Les modifications s’appliquent dès votre prochain tour.</value></data>
+  <data name="Avatar.Purpose" xml:space="preserve"><value>Que souhaitez-vous faire ?</value></data>
+  <data name="Avatar.JustTalk" xml:space="preserve"><value>Discuter librement</value></data>
+  <data name="Avatar.QuizHelp" xml:space="preserve"><value>Choisissez un quiz pour pratiquer naturellement ses mots et phrases, sans note ni pression.</value></data>
+  <data name="Avatar.Practice" xml:space="preserve"><value>Que souhaitez-vous pratiquer ?</value></data>
+  <data name="Avatar.PracticeSample" xml:space="preserve"><value>Commander un café, préparer un entretien d’embauche ou raconter mon week-end au passé.</value></data>
+  <data name="Avatar.PracticeHelp" xml:space="preserve"><value>Facultatif. Indiquez un thème, une situation ou une compétence. Toute modification démarre une nouvelle conversation.</value></data>
+  <data name="Avatar.Language" xml:space="preserve"><value>Votre partenaire utilise la langue que vous apprenez.</value></data>
+  <data name="Avatar.Voice" xml:space="preserve"><value>Une voix adaptée à la langue étudiée.</value></data>
+  <data name="Avatar.TalkMode" xml:space="preserve"><value>Comment souhaitez-vous parler ?</value></data>
+  <data name="Avatar.Push" xml:space="preserve"><value>Appuyer pour parler</value></data>
+  <data name="Avatar.PushHelp" xml:space="preserve"><value>Maintenez le bouton en parlant</value></data>
+  <data name="Avatar.Free" xml:space="preserve"><value>Mains libres</value></data>
+  <data name="Avatar.FreeHelp" xml:space="preserve"><value>Parlez naturellement et interrompez à tout moment</value></data>
+  <data name="Avatar.Help" xml:space="preserve"><value>Aide à la conversation</value></data>
+  <data name="Avatar.English" xml:space="preserve"><value>Traductions en anglais</value></data>
+  <data name="Avatar.Understand" xml:space="preserve"><value>Comprendre les réponses de votre partenaire</value></data>
+  <data name="Avatar.Suggestions" xml:space="preserve"><value>Réponses suggérées</value></data>
+  <data name="Avatar.SuggestionHelp" xml:space="preserve"><value>Un coup de pouce pour trouver quoi dire</value></data>
+  <data name="Avatar.NextReply" xml:space="preserve"><value>S’applique à la prochaine réponse.</value></data>
+  <data name="Avatar.AutoSave" xml:space="preserve"><value>Enregistrer les conversations automatiquement</value></data>
+  <data name="Avatar.AutoSaveHelp" xml:space="preserve"><value>Enregistrez les échanges dans votre bibliothèque de transcriptions. Les conversations non enregistrées sont perdues après 8 heures d’inactivité ou si le serveur redémarre.</value></data>
+  <data name="Avatar.Ask" xml:space="preserve"><value>Interroger l’assistant</value></data>
+  <data name="Avatar.MakeQuiz" xml:space="preserve"><value>Créer un quiz</value></data>
+  <data name="Avatar.Save" xml:space="preserve"><value>Enregistrer la transcription</value></data>
+  <data name="Avatar.Update" xml:space="preserve"><value>Mettre à jour la transcription</value></data>
+  <data name="Avatar.Saved" xml:space="preserve"><value>Transcription enregistrée</value></data>
+  <data name="Avatar.OpenTranscript" xml:space="preserve"><value>Ouvrir la transcription</value></data>
+  <data name="Avatar.New" xml:space="preserve"><value>Nouvelle conversation</value></data>
+  <data name="Avatar.SavePrompt" xml:space="preserve"><value>Enregistrer la conversation ?</value></data>
+  <data name="Avatar.SavePromptHelp" xml:space="preserve"><value>Des échanges n’ont pas été enregistrés. Enregistrez-les dans une transcription avant de continuer.</value></data>
+  <data name="Avatar.Discard" xml:space="preserve"><value>Ignorer les échanges non enregistrés</value></data>
+  <data name="Avatar.Suppressed" xml:space="preserve"><value>L’enregistrement automatique a été suspendu après la suppression. Enregistrez pour reprendre.</value></data>
+  <data name="Avatar.Unsaved" xml:space="preserve"><value>{0} échanges non enregistrés</value></data>
+  <data name="Avatar.UsageEmpty" xml:space="preserve"><value>Session en cours · 0 crédit</value></data>
+  <data name="Avatar.Attribution" xml:space="preserve"><value>Crédits des personnages</value></data>
+  <data name="Avatar.Ready" xml:space="preserve"><value>À vous de commencer</value></data>
+  <data name="Avatar.Connecting" xml:space="preserve"><value>Connexion</value></data>
+  <data name="Avatar.Reconnecting" xml:space="preserve"><value>Reconnexion</value></data>
+  <data name="Avatar.Listening" xml:space="preserve"><value>À l’écoute</value></data>
+  <data name="Avatar.Thinking" xml:space="preserve"><value>Réflexion</value></data>
+  <data name="Avatar.Speaking" xml:space="preserve"><value>Parole en cours</value></data>
+  <data name="Avatar.Muted" xml:space="preserve"><value>Micro coupé</value></data>
+  <data name="Avatar.YourTurn" xml:space="preserve"><value>À vous</value></data>
+  <data name="Avatar.You" xml:space="preserve"><value>Vous</value></data>
+  <data name="Avatar.LoadFailed" xml:space="preserve"><value>Échec du chargement</value></data>
+  <data name="Avatar.LoadFailedName" xml:space="preserve"><value>Impossible de charger {0}. Choisissez un autre partenaire ou rechargez la page.</value></data>
+  <data name="Avatar.Practicing" xml:space="preserve"><value>Pratique de la langue {0}</value></data>
+  <data name="Avatar.SelectLanguage" xml:space="preserve"><value>Choisissez une langue à apprendre dans le menu latéral.</value></data>
+  <data name="Avatar.SelectToStart" xml:space="preserve"><value>Choisissez une langue à apprendre dans le menu latéral pour démarrer la conversation.</value></data>
+  <data name="Avatar.Unavailable" xml:space="preserve"><value>Le service vocal doit être configuré avant de démarrer une conversation.</value></data>
+  <data name="Avatar.Native" xml:space="preserve"><value>{0} · Voix native</value></data>
+  <data name="Avatar.Multilingual" xml:space="preserve"><value>{0} · Voix multilingue</value></data>
+  <data name="Avatar.Usage" xml:space="preserve"><value>Session en cours · {0} crédits · Écoute {1} / Réponses {2} / Voix {3}</value></data>
+  <data name="Avatar.RequestFailed" xml:space="preserve"><value>La demande vocale a échoué. Réessayez.</value></data>
+  <data name="Avatar.Timeout" xml:space="preserve"><value>La connexion vocale a expiré. Réessayez.</value></data>
+  <data name="Avatar.NewReady" xml:space="preserve"><value>Nouvelle conversation prête. Les transcriptions enregistrées sont conservées.</value></data>
+  <data name="Avatar.Lost" xml:space="preserve"><value>Connexion perdue. Reconnexion… Utilisez la commande de conversation pour recommencer. Le son interrompu ne sera pas rejoué.</value></data>
+  <data name="Avatar.Slow" xml:space="preserve"><value>La connexion vocale prend trop de temps. Réessayez avec le micro.</value></data>
+  <data name="Avatar.Restored" xml:space="preserve"><value>Connexion rétablie. Utilisez la commande de conversation et répétez la phrase interrompue.</value></data>
+  <data name="Avatar.Inactive" xml:space="preserve"><value>La conversation a pris fin pour inactivité. Recommencez quand vous voulez.</value></data>
+  <data name="Avatar.AllowMicrophone" xml:space="preserve"><value>Autorisez l’accès au micro pour démarrer la conversation.</value></data>
+  <data name="Avatar.MicrophoneFailed" xml:space="preserve"><value>Le micro ne répond plus. Réessayez.</value></data>
+  <data name="Avatar.MaleVoice" xml:space="preserve"><value>Une voix masculine adaptée à la langue étudiée.</value></data>
+  <data name="Avatar.FemaleVoice" xml:space="preserve"><value>Une voix féminine adaptée à la langue étudiée.</value></data>
+  <data name="Avatar.InvalidMessage" xml:space="preserve"><value>La connexion vocale a renvoyé un message invalide. Recommencez.</value></data>
+  <data name="Avatar.Busy" xml:space="preserve"><value>Le service est très sollicité. Votre conversation en pause a laissé place à un autre élève. Relancez-la pour continuer.</value></data>
+  <data name="Avatar.Ended" xml:space="preserve"><value>Conversation terminée. Recommencez quand vous voulez.</value></data>
+  <data name="Avatar.PlaybackFailed" xml:space="preserve"><value>La lecture a échoué. Recommencez.</value></data>
+  <data name="Avatar.ReconnectFailed" xml:space="preserve"><value>Reconnexion impossible. Le micro est coupé. Démarrez une nouvelle conversation quand la connexion sera rétablie.</value></data>
+  <data name="Quiz.Backspace" xml:space="preserve"><value>Retour arrière</value></data>
+  <data name="Anki.Saving" xml:space="preserve"><value>Enregistrement des modifications…</value></data>
+  <data name="Anki.DiscardChanges" xml:space="preserve"><value>Quitter Anki et abandonner les modifications non enregistrées ?</value></data>
+</root>

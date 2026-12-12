@@ -1,0 +1,2052 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="DisplayLanguage.Label" xml:space="preserve">
+    <value>表示言語</value>
+  </data>
+  <data name="DisplayLanguage.Submit" xml:space="preserve">
+    <value>言語を変更</value>
+  </data>
+  <data name="Common.English" xml:space="preserve">
+    <value>英語</value>
+  </data>
+  <data name="Common.Swedish" xml:space="preserve">
+    <value>スウェーデン語</value>
+  </data>
+  <data name="Common.LogIn" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
+  <data name="Common.LogOut" xml:space="preserve">
+    <value>ログアウト</value>
+  </data>
+  <data name="Common.Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Common.Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Common.Search" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Common.Back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="Common.Next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="Common.Previous" xml:space="preserve">
+    <value>前へ</value>
+  </data>
+  <data name="Layout.MetaDescription" xml:space="preserve">
+    <value>GlobeGlotterは、読んだ内容を使える語彙に変えます。書籍や書き起こしから単語リストを作成し、クイズやフラッシュカードで練習し、AI会話パートナーと声に出して練習できます。</value>
+  </data>
+  <data name="Layout.AuthMetaDescription" xml:space="preserve">
+    <value>GlobeGlotterにサインインして、読んだ内容から語彙を作り、クイズで練習し、AI会話パートナーと話しましょう。</value>
+  </data>
+  <data name="Layout.PremiumLearner" xml:space="preserve">
+    <value>プレミアム学習者</value>
+  </data>
+  <data name="Layout.SearchPlaceholder" xml:space="preserve">
+    <value>何を学びたいですか？</value>
+  </data>
+  <data name="Layout.Notifications" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="Layout.GetCredits" xml:space="preserve">
+    <value>クレジットを取得</value>
+  </data>
+  <data name="Layout.SignedInAs" xml:space="preserve">
+    <value>サインイン中のアカウント</value>
+  </data>
+  <data name="Layout.SignedIn" xml:space="preserve">
+    <value>サインイン済み</value>
+  </data>
+  <data name="Layout.PrimaryNavigation" xml:space="preserve">
+    <value>主要ナビゲーション</value>
+  </data>
+  <data name="Nav.LanguageSelector" xml:space="preserve">
+    <value>言語セレクター</value>
+  </data>
+  <data name="Nav.Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Nav.Home" xml:space="preserve">
+    <value>ホーム</value>
+  </data>
+  <data name="Nav.Explore" xml:space="preserve">
+    <value>探す</value>
+  </data>
+  <data name="Nav.Books" xml:space="preserve">
+    <value>書籍</value>
+  </data>
+  <data name="Nav.Transcripts" xml:space="preserve">
+    <value>書き起こし</value>
+  </data>
+  <data name="Nav.Quizzes" xml:space="preserve">
+    <value>クイズ</value>
+  </data>
+  <data name="Languages.ModeTitle" xml:space="preserve"><value>学習モードを選ぶ</value></data>
+  <data name="Languages.ModeTagline" xml:space="preserve"><value>言語を学ぶか、好きなテーマのクイズを作成できます。</value></data>
+  <data name="Languages.CurrentMode" xml:space="preserve"><value>現在のモード: {0}</value></data>
+  <data name="Languages.ModeFind" xml:space="preserve"><value>モードまたは言語を探す</value></data>
+  <data name="Languages.ModeSearchPlaceholder" xml:space="preserve"><value>モードと言語を検索</value></data>
+  <data name="Languages.ModeCount" xml:space="preserve"><value>{0} 件のモードと言語</value></data>
+  <data name="Languages.ModeCountOne" xml:space="preserve"><value>{0} 件のモードまたは言語</value></data>
+  <data name="Languages.ModeNone" xml:space="preserve"><value>一致するモードまたは言語がありません</value></data>
+  <data name="Languages.ModeNoneHelp" xml:space="preserve"><value>テーマ、言語名、またはコードを試してください。</value></data>
+  <data name="Languages.Title" xml:space="preserve">
+    <value>言語セレクター</value>
+  </data>
+  <data name="Languages.Tagline" xml:space="preserve">
+    <value>今日はどの言語に触れたいですか？</value>
+  </data>
+  <data name="Languages.Current" xml:space="preserve">
+    <value>現在 {0} を学習中</value>
+  </data>
+  <data name="Languages.Find" xml:space="preserve">
+    <value>言語を探す</value>
+  </data>
+  <data name="Languages.SearchPlaceholder" xml:space="preserve">
+    <value>英語名、母語表記、またはコードで検索</value>
+  </data>
+  <data name="Languages.Count" xml:space="preserve">
+    <value>{0} 言語</value>
+  </data>
+  <data name="Languages.None" xml:space="preserve">
+    <value>一致する言語はありません</value>
+  </data>
+  <data name="Languages.NoneHelp" xml:space="preserve">
+    <value>英語名、母語表記、または言語コードをお試しください。</value>
+  </data>
+  <data name="Languages.Pick" xml:space="preserve">
+    <value>言語を選ぶ</value>
+  </data>
+  <data name="Assistant.Title" xml:space="preserve">
+    <value>アシスタント</value>
+  </data>
+  <data name="Assistant.Empty" xml:space="preserve">
+    <value>GlobeGlotterのどこでもヘルプを依頼できます。</value>
+  </data>
+  <data name="Assistant.Placeholder" xml:space="preserve">
+    <value>アシスタントに質問してください...</value>
+  </data>
+  <data name="Assistant.Workspace" xml:space="preserve">
+    <value>アシスタントワークスペース</value>
+  </data>
+  <data name="Assistant.Chat" xml:space="preserve">
+    <value>チャット</value>
+  </data>
+  <data name="Assistant.Chats" xml:space="preserve">
+    <value>チャット</value>
+  </data>
+  <data name="Assistant.NewChat" xml:space="preserve">
+    <value>新しいチャット</value>
+  </data>
+  <data name="Assistant.Close" xml:space="preserve">
+    <value>アシスタントを閉じる</value>
+  </data>
+  <data name="Assistant.QuizContext" xml:space="preserve">
+    <value>クイズのコンテキスト</value>
+  </data>
+  <data name="Assistant.NoQuiz" xml:space="preserve">
+    <value>クイズが選択されていません</value>
+  </data>
+  <data name="Assistant.ReadingMaterial" xml:space="preserve">
+    <value>学習教材</value>
+  </data>
+  <data name="Assistant.NoMaterial" xml:space="preserve">
+    <value>教材が選択されていません</value>
+  </data>
+  <data name="Assistant.Picture" xml:space="preserve">
+    <value>画像</value>
+  </data>
+  <data name="Assistant.Send" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="Assistant.PreviousChats" xml:space="preserve">
+    <value>以前のチャット</value>
+  </data>
+  <data name="Assistant.NoChats" xml:space="preserve">
+    <value>保存されたチャットはまだありません。</value>
+  </data>
+  <data name="Quiz.FlashcardsTitle" xml:space="preserve">
+    <value>フラッシュカードクイズ</value>
+  </data>
+  <data name="Quiz.TypingTitle" xml:space="preserve">
+    <value>タイピングクイズ</value>
+  </data>
+  <data name="Quiz.RevealRate" xml:space="preserve">
+    <value>答えを表示し、記憶度を評価して、次へ進みましょう。</value>
+  </data>
+  <data name="Quiz.BackWords" xml:space="preserve">
+    <value>単語に戻る</value>
+  </data>
+  <data name="Quiz.SessionComplete" xml:space="preserve">
+    <value>セッション完了</value>
+  </data>
+  <data name="Quiz.Remembered" xml:space="preserve">
+    <value>覚えた</value>
+  </data>
+  <data name="Quiz.ReviewAgain" xml:space="preserve">
+    <value>もう一度復習</value>
+  </data>
+  <data name="Quiz.Skipped" xml:space="preserve">
+    <value>スキップ済み</value>
+  </data>
+  <data name="Quiz.Restart" xml:space="preserve">
+    <value>クイズ全体をやり直す</value>
+  </data>
+  <data name="Quiz.PracticeAgain" xml:space="preserve">
+    <value>間違えた問題だけやり直す</value>
+  </data>
+  <data name="Quiz.PlayPronunciation" xml:space="preserve">
+    <value>{0} の発音を再生</value>
+  </data>
+  <data name="Quiz.RevealAnswer" xml:space="preserve">
+    <value>{0} の答えを表示</value>
+  </data>
+  <data name="Quiz.Again" xml:space="preserve">
+    <value>もう一度</value>
+  </data>
+  <data name="Quiz.Good" xml:space="preserve">
+    <value>良い</value>
+  </data>
+  <data name="Quiz.Easy" xml:space="preserve">
+    <value>簡単</value>
+  </data>
+  <data name="Quiz.SwipeHint" xml:space="preserve">
+    <value>右にスワイプで「良い」、左にスワイプで「もう一度」</value>
+  </data>
+  <data name="Quiz.Skip" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="Quiz.ShowAnswer" xml:space="preserve">
+    <value>答えを表示</value>
+  </data>
+  <data name="Quiz.Reset" xml:space="preserve">
+    <value>クイズ全体をやり直す</value>
+  </data>
+  <data name="Quiz.NoneYet" xml:space="preserve">
+    <value>まだ{0}はありません</value>
+  </data>
+  <data name="Quiz.AddThenStart" xml:space="preserve">
+    <value>クイズに{0}を追加してから、そのクイズで{1}セッションを開始してください。</value>
+  </data>
+  <data name="Quiz.TypeInstruction" xml:space="preserve">
+    <value>{2}のプロンプトで、{0} {1}を全文入力してください。</value>
+  </data>
+  <data name="Quiz.CheckAnswer" xml:space="preserve">
+    <value>回答を確認</value>
+  </data>
+  <data name="Quiz.PlayPronunciationGeneric" xml:space="preserve">
+    <value>発音を再生</value>
+  </data>
+  <data name="Quiz.Answer" xml:space="preserve">
+    <value>回答</value>
+  </data>
+  <data name="Quiz.TypePlaceholder" xml:space="preserve">
+    <value>回答を入力してください...</value>
+  </data>
+  <data name="Quiz.CorrectAnswer" xml:space="preserve">
+    <value>正解</value>
+  </data>
+  <data name="Quiz.Space" xml:space="preserve">
+    <value>スペース</value>
+  </data>
+  <data name="Quiz.TypingComplete" xml:space="preserve">
+    <value>入力完了</value>
+  </data>
+  <data name="Quiz.Correct" xml:space="preserve">
+    <value>正解</value>
+  </data>
+  <data name="Quiz.Incorrect" xml:space="preserve">
+    <value>不正解</value>
+  </data>
+  <data name="Quiz.PracticeIncorrect" xml:space="preserve">
+    <value>間違えた問題だけやり直す</value>
+  </data>
+  <data name="Quiz.ChangeSettings" xml:space="preserve">
+    <value>設定を変更</value>
+  </data>
+  <data name="Transcripts.Title" xml:space="preserve">
+    <value>トランスクリプト</value>
+  </data>
+  <data name="Transcripts.Eyebrow" xml:space="preserve">
+    <value>ライブ字幕の履歴</value>
+  </data>
+  <data name="Transcripts.Saved" xml:space="preserve">
+    <value>保存済みのトランスクリプト</value>
+  </data>
+  <data name="Transcripts.Intro" xml:space="preserve">
+    <value>{0}の保存済みライブ字幕テキストです。新しいセッションには元の音声が含まれ、旧セッションは翻訳として表示されたままです。</value>
+  </data>
+  <data name="Transcripts.SelectedLanguage" xml:space="preserve">
+    <value>選択した言語</value>
+  </data>
+  <data name="Transcripts.Updated" xml:space="preserve">
+    <value>更新済み</value>
+  </data>
+  <data name="Transcripts.None" xml:space="preserve">
+    <value>まだ保存済みのトランスクリプトはありません</value>
+  </data>
+  <data name="Transcripts.NoneHelp" xml:space="preserve">
+    <value>ライブ字幕を開始する前に「元の音声のトランスクリプトを保存」を有効にしてください。</value>
+  </data>
+  <data name="Transcripts.PagesAria" xml:space="preserve">
+    <value>トランスクリプトのページ</value>
+  </data>
+  <data name="Common.PageOf" xml:space="preserve">
+    <value>{1}件中{0}ページ目</value>
+  </data>
+  <data name="Home.Title" xml:space="preserve">
+    <value>ホーム</value>
+  </data>
+  <data name="Home.Coach" xml:space="preserve">
+    <value>学習コーチ</value>
+  </data>
+  <data name="Home.Kicker" xml:space="preserve">
+    <value>あなたの語学学習スペース</value>
+  </data>
+  <data name="Home.TitleWithLanguage" xml:space="preserve">
+    <value>{0}を日常に取り入れましょう。</value>
+  </data>
+  <data name="Home.TitleAnonymous" xml:space="preserve">
+    <value>新しい単語を実際の会話につなげましょう。</value>
+  </data>
+  <data name="Home.Description" xml:space="preserve">
+    <value>読んだ内容から語彙を増やし、集中練習で定着させ、AI会話パートナーとの音声会話で使えるようにします。</value>
+  </data>
+  <data name="Home.StartLearning" xml:space="preserve">
+    <value>学習を始める</value>
+  </data>
+  <data name="Home.ChooseLanguage" xml:space="preserve">
+    <value>言語を選ぶ</value>
+  </data>
+  <data name="Home.BrowseShared" xml:space="preserve">
+    <value>共有セットを見る</value>
+  </data>
+  <data name="Home.OpenQuizzes" xml:space="preserve">
+    <value>自分のクイズを開く</value>
+  </data>
+  <data name="Home.WaysAria" xml:space="preserve">
+    <value>GlobeGlotterで学ぶ方法</value>
+  </data>
+  <data name="Home.ReadContext" xml:space="preserve">
+    <value>文脈で読む</value>
+  </data>
+  <data name="Home.PracticeRecall" xml:space="preserve">
+    <value>想起を練習する</value>
+  </data>
+  <data name="Home.LoopAria" xml:space="preserve">
+    <value>読むことから思い出す練習へつながる学習ループ</value>
+  </data>
+  <data name="Home.Discover" xml:space="preserve">
+    <value>見つける</value>
+  </data>
+  <data name="Home.Remember" xml:space="preserve">
+    <value>覚える</value>
+  </data>
+  <data name="Home.LearningLoop" xml:space="preserve">
+    <value>学習ループ</value>
+  </data>
+  <data name="Home.TodayMindset" xml:space="preserve">
+    <value>今日の心がまえ</value>
+  </data>
+  <data name="Home.SmallSteps" xml:space="preserve">
+    <value>小さな一歩。着実な進歩。</value>
+  </data>
+  <data name="Home.QuickStart" xml:space="preserve">
+    <value>クイックスタート</value>
+  </data>
+  <data name="Home.ChooseNext" xml:space="preserve">
+    <value>次の行動を選ぶ</value>
+  </data>
+  <data name="Home.LearningLanguage" xml:space="preserve">
+    <value>{0}を学習中</value>
+  </data>
+  <data name="Home.BuildVocabulary" xml:space="preserve">
+    <value>語彙を増やす</value>
+  </data>
+  <data name="Home.BuildVocabularyText" xml:space="preserve">
+    <value>実際に使いたい単語だけを集めて、重点的に学べるセットを作成します。</value>
+  </data>
+  <data name="Home.ConnectedKicker" xml:space="preserve">
+    <value>ひとつにつながった作業スペース</value>
+  </data>
+  <data name="Home.ConnectedTitle" xml:space="preserve">
+    <value>すでに興味のあるものから学べます。</value>
+  </data>
+  <data name="Home.ConnectedText" xml:space="preserve">
+    <value>本や共有単語リストを、次の学習セッションのきっかけにできます。次にどこへ行っても、語彙はすぐそばにあります。</value>
+  </data>
+  <data name="Home.ExploreCollections" xml:space="preserve">
+    <value>コミュニティのコレクションを見る</value>
+  </data>
+  <data name="Home.ReadCollect" xml:space="preserve">
+    <value>読む・集める</value>
+  </data>
+  <data name="Home.ReadCollectText" xml:space="preserve">
+    <value>ページを離れずに、PDFを語彙に変えられます。</value>
+  </data>
+  <data name="Home.ExploreTogether" xml:space="preserve">
+    <value>みんなで探す</value>
+  </data>
+  <data name="Home.ExploreTogetherText" xml:space="preserve">
+    <value>公開クイズやコレクションを自分のライブラリにコピーできます。</value>
+  </data>
+  <data name="Home.YourTurn" xml:space="preserve">
+    <value>あなたの番です</value>
+  </data>
+  <data name="Home.TodayLanguage" xml:space="preserve">
+    <value>今日は{0}で何をしますか？</value>
+  </data>
+  <data name="Home.PickFirstWord" xml:space="preserve">
+    <value>言語を選んで、役立つ単語を1つから始めましょう。</value>
+  </data>
+  <data name="Home.ContinueLearning" xml:space="preserve">
+    <value>学習を続ける</value>
+  </data>
+  <data name="Home.PickLanguage" xml:space="preserve">
+    <value>言語を選ぶ</value>
+  </data>
+  <data name="Home.CreateAccount" xml:space="preserve">
+    <value>アカウントを作成</value>
+  </data>
+  <data name="Auth.BrandTagline" xml:space="preserve">
+    <value>Sonic Language Immersion</value>
+  </data>
+  <data name="Auth.LoginTitle" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
+  <data name="Auth.WelcomeBack" xml:space="preserve">
+    <value>おかえりなさい</value>
+  </data>
+  <data name="Auth.LoginIntro" xml:space="preserve">
+    <value>続けるには、詳細を入力してください。</value>
+  </data>
+  <data name="Auth.TrialLabel" xml:space="preserve">
+    <value>トライアル特典：</value>
+  </data>
+  <data name="Auth.TrialText" xml:space="preserve">
+    <value>GoogleまたはMicrosoftでサインインすると、{0}クレジットを1回受け取れます。パスワードアカウントには自動トライアルクレジットは付与されません。</value>
+  </data>
+  <data name="Auth.EmailAddress" xml:space="preserve">
+    <value>メールアドレス</value>
+  </data>
+  <data name="Auth.Password" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="Auth.Forgot" xml:space="preserve">
+    <value>お忘れですか？</value>
+  </data>
+  <data name="Auth.OrContinue" xml:space="preserve">
+    <value>または次で続ける</value>
+  </data>
+  <data name="Auth.ContinueProvider" xml:space="preserve">
+    <value>{0}で続ける</value>
+  </data>
+  <data name="Auth.NoAccount" xml:space="preserve">
+    <value>アカウントをお持ちでないですか？</value>
+  </data>
+  <data name="Auth.CreateAccount" xml:space="preserve">
+    <value>アカウントを作成</value>
+  </data>
+  <data name="Auth.RegisterTitle" xml:space="preserve">
+    <value>登録</value>
+  </data>
+  <data name="Auth.CreateYourAccount" xml:space="preserve">
+    <value>アカウントを作成してください</value>
+  </data>
+  <data name="Auth.RegisterIntro" xml:space="preserve">
+    <value>今日から言語没入の旅を始めましょう。</value>
+  </data>
+  <data name="Auth.RegisterTrialLabel" xml:space="preserve">
+    <value>{0}クレジットのトライアル：</value>
+  </data>
+  <data name="Auth.RegisterTrialText" xml:space="preserve">
+    <value>Google または Microsoft に連携してサインインすると、1回だけ利用できます。パスワードアカウントを作成するだけではトライアルクレジットは追加されません。</value>
+  </data>
+  <data name="Auth.ConfirmPassword" xml:space="preserve">
+    <value>パスワードを確認</value>
+  </data>
+  <data name="Auth.AlreadyAccount" xml:space="preserve">
+    <value>すでにアカウントをお持ちですか？</value>
+  </data>
+  <data name="Auth.ForgotTitle" xml:space="preserve">
+    <value>パスワードをお忘れですか</value>
+  </data>
+  <data name="Auth.ForgotHeading" xml:space="preserve">
+    <value>パスワードをリセット</value>
+  </data>
+  <data name="Auth.ForgotUnavailable" xml:space="preserve">
+    <value>メールによるパスワードのリセットはまだ利用できません。アカウントへのアクセスに問題がある場合はサポートにお問い合わせください。</value>
+  </data>
+  <data name="Auth.BackToLogin" xml:space="preserve">
+    <value>ログインに戻る</value>
+  </data>
+  <data name="Auth.InvalidCredentials" xml:space="preserve">
+    <value>メールアドレスまたはパスワードが正しくありません。</value>
+  </data>
+  <data name="Auth.AccountLocked" xml:space="preserve">
+    <value>アカウントがロックされています。しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="Auth.ExternalNotConfigured" xml:space="preserve">
+    <value>{0} ログインは設定されていません。</value>
+  </data>
+  <data name="Auth.ExternalFailed" xml:space="preserve">
+    <value>外部ログインに失敗しました。</value>
+  </data>
+  <data name="Auth.ExternalProviderFailed" xml:space="preserve">
+    <value>{0} ログインに失敗しました。ローカルの {0} OAuth クライアント ID とクライアントシークレットを確認して、もう一度お試しください。</value>
+  </data>
+  <data name="Identity.DuplicateUserName" xml:space="preserve">
+    <value>このメールアドレスのアカウントはすでに存在します。</value>
+  </data>
+  <data name="Identity.DuplicateEmail" xml:space="preserve">
+    <value>このメールアドレスのアカウントはすでに存在します。</value>
+  </data>
+  <data name="Identity.PasswordTooShort" xml:space="preserve">
+    <value>パスワードが短すぎます。</value>
+  </data>
+  <data name="Identity.PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>パスワードには記号を含める必要があります。</value>
+  </data>
+  <data name="Identity.PasswordRequiresDigit" xml:space="preserve">
+    <value>パスワードには数字を含める必要があります。</value>
+  </data>
+  <data name="Identity.PasswordRequiresLower" xml:space="preserve">
+    <value>パスワードには小文字を含める必要があります。</value>
+  </data>
+  <data name="Identity.PasswordRequiresUpper" xml:space="preserve">
+    <value>パスワードには大文字を含める必要があります。</value>
+  </data>
+  <data name="Identity.DefaultError" xml:space="preserve">
+    <value>アカウントを作成できませんでした。入力内容を確認して、もう一度お試しください。</value>
+  </data>
+  <data name="Validation.PasswordsMismatch" xml:space="preserve">
+    <value>パスワードが一致しません。</value>
+  </data>
+  <data name="Validation.Required" xml:space="preserve">
+    <value>{0} は必須です。</value>
+  </data>
+  <data name="Validation.Email" xml:space="preserve">
+    <value>{0} は有効なメールアドレスではありません。</value>
+  </data>
+  <data name="Validation.MinLength" xml:space="preserve">
+    <value>フィールド {0} は、最小長が '{1}' の文字列または配列型である必要があります。</value>
+  </data>
+  <data name="Legal.Label" xml:space="preserve">
+    <value>法的情報</value>
+  </data>
+  <data name="Legal.PrivacyPolicy" xml:space="preserve">
+    <value>プライバシーポリシー</value>
+  </data>
+  <data name="Legal.TermsOfService" xml:space="preserve">
+    <value>利用規約</value>
+  </data>
+  <data name="Legal.Support" xml:space="preserve">
+    <value>サポート</value>
+  </data>
+  <data name="Legal.PrivacyTitle" xml:space="preserve">
+    <value>プライバシー</value>
+  </data>
+  <data name="Legal.TermsTitle" xml:space="preserve">
+    <value>利用規約</value>
+  </data>
+  <data name="Legal.EnglishGoverns" xml:space="preserve">
+    <value>この翻訳は便宜上提供されています。英語版と異なる場合は、英語版が優先されます。</value>
+  </data>
+  <data name="Transcripts.CountOne" xml:space="preserve">
+    <value>{0}件保存済み</value>
+  </data>
+  <data name="Transcripts.CountMany" xml:space="preserve">
+    <value>{0}件保存済み</value>
+  </data>
+  <data name="Transcripts.CaptionOne" xml:space="preserve">
+    <value>{0}件のキャプション</value>
+  </data>
+  <data name="Transcripts.CaptionMany" xml:space="preserve">
+    <value>{0}件のキャプション</value>
+  </data>
+  <data name="Quiz.Progress" xml:space="preserve">
+    <value>{0}/{1} {2}</value>
+  </data>
+  <data name="Quiz.CorrectCount" xml:space="preserve">
+    <value>{0}件正解</value>
+  </data>
+  <data name="Quiz.PromptLabel" xml:space="preserve">
+    <value>{0} のプロンプト</value>
+  </data>
+  <data name="Quiz.UkrainianKeyboard" xml:space="preserve">
+    <value>Ukrainian 仮想キーボード</value>
+  </data>
+  <data name="Books.Title" xml:space="preserve">
+    <value>書籍</value>
+  </data>
+  <data name="Books.YourBooks" xml:space="preserve">
+    <value>あなたの書籍</value>
+  </data>
+  <data name="Books.LanguageBooks" xml:space="preserve">
+    <value>あなたの {0} 書籍</value>
+  </data>
+  <data name="Books.LanguageTitle" xml:space="preserve">
+    <value>{0} の書籍</value>
+  </data>
+  <data name="Books.YourLibrary" xml:space="preserve">
+    <value>あなたのライブラリ</value>
+  </data>
+  <data name="Books.HeroPrefix" xml:space="preserve">
+    <value>すべてのページを</value>
+  </data>
+  <data name="Books.Progress" xml:space="preserve">
+    <value>進捗に変えましょう。</value>
+  </data>
+  <data name="Books.HeroText" xml:space="preserve">
+    <value>お手持ちの読書素材を取り込み、GlobeGlotter でページ、フレーズ、新しい単語のすべてを探求しましょう。</value>
+  </data>
+  <data name="Books.SummaryAria" xml:space="preserve">
+    <value>ライブラリの概要</value>
+  </data>
+  <data name="Books.BookOne" xml:space="preserve">
+    <value>冊</value>
+  </data>
+  <data name="Books.BookMany" xml:space="preserve">
+    <value>冊</value>
+  </data>
+  <data name="Books.PageOne" xml:space="preserve">
+    <value>ページ</value>
+  </data>
+  <data name="Books.PageMany" xml:space="preserve">
+    <value>ページ</value>
+  </data>
+  <data name="Books.AddShelf" xml:space="preserve">
+    <value>本棚に追加</value>
+  </data>
+  <data name="Books.UploadPdf" xml:space="preserve">
+    <value>PDF をアップロード</value>
+  </data>
+  <data name="Books.ChoosePdf" xml:space="preserve">
+    <value>PDF を選択</value>
+  </data>
+  <data name="Books.PdfLimit" xml:space="preserve">
+    <value>テキストベースの PDF · 最大 25 MB</value>
+  </data>
+  <data name="Books.Browse" xml:space="preserve">
+    <value>参照</value>
+  </data>
+  <data name="Books.AddLibrary" xml:space="preserve">
+    <value>ライブラリに追加</value>
+  </data>
+  <data name="Books.KeepReading" xml:space="preserve">
+    <value>読み続ける</value>
+  </data>
+  <data name="Books.OnShelf" xml:space="preserve">
+    <value>本棚の {0}</value>
+  </data>
+  <data name="Books.DeleteConfirm" xml:space="preserve">
+    <value>"{0}" とそのページを完全に削除しますか？それを使ったチャットは保持されます。</value>
+  </data>
+  <data name="Books.Delete" xml:space="preserve">
+    <value>{0} を削除</value>
+  </data>
+  <data name="Books.Read" xml:space="preserve">
+    <value>{0} を読む</value>
+  </data>
+  <data name="Books.ReaderEdition" xml:space="preserve">
+    <value>リーダー版</value>
+  </data>
+  <data name="Books.Added" xml:space="preserve">
+    <value>追加済み</value>
+  </data>
+  <data name="Books.PageCountOne" xml:space="preserve">
+    <value>{0} ページ</value>
+  </data>
+  <data name="Books.PageCountMany" xml:space="preserve">
+    <value>{0} ページ</value>
+  </data>
+  <data name="Books.StartReading" xml:space="preserve">
+    <value>読み始める</value>
+  </data>
+  <data name="Books.ShelfReady" xml:space="preserve">
+    <value>本棚の準備ができました</value>
+  </data>
+  <data name="Books.NoLanguageBooks" xml:space="preserve">
+    <value>まだ {0} の書籍はありません</value>
+  </data>
+  <data name="Books.EmptyText" xml:space="preserve">
+    <value>上のテキストベースの PDF を最初にアップロードして、すでに好きな読書から学び始めましょう。</value>
+  </data>
+  <data name="Books.EmptyLanguageText" xml:space="preserve">
+    <value> これは {0} の本棚に追加されます。</value>
+  </data>
+  <data name="Books.ChooseFirst" xml:space="preserve">
+    <value>最初の書籍を選択</value>
+  </data>
+  <data name="Common.First" xml:space="preserve">
+    <value>最初</value>
+  </data>
+  <data name="Common.Last" xml:space="preserve">
+    <value>最後</value>
+  </data>
+  <data name="Common.Page" xml:space="preserve">
+    <value>ページ {0}</value>
+  </data>
+  <data name="Common.Go" xml:space="preserve">
+    <value>移動</value>
+  </data>
+  <data name="Transcripts.AssistantTitle" xml:space="preserve">
+    <value>文字起こしアシスタント</value>
+  </data>
+  <data name="Transcripts.AssistantEmpty" xml:space="preserve">
+    <value>この文字起こしについて質問するか、既存のクイズで使ってください。</value>
+  </data>
+  <data name="Transcripts.AssistantPlaceholder" xml:space="preserve">
+    <value>この文字起こしについて質問してください...</value>
+  </data>
+  <data name="Transcripts.OriginalFor" xml:space="preserve">
+    <value>{0}学習用に保存された元の発話</value>
+  </data>
+  <data name="Transcripts.LegacyFor" xml:space="preserve">
+    <value>旧翻訳字幕 · {0}学習</value>
+  </data>
+  <data name="Transcripts.Started" xml:space="preserve">
+    <value>開始済み</value>
+  </data>
+  <data name="Transcripts.NameLabel" xml:space="preserve">
+    <value>文字起こしのタイトル</value>
+  </data>
+  <data name="Transcripts.Rename" xml:space="preserve">
+    <value>名前を変更</value>
+  </data>
+  <data name="Transcripts.DeleteConfirm" xml:space="preserve">
+    <value>保存したこの文字起こしを完全に削除しますか？</value>
+  </data>
+  <data name="Transcripts.StopBeforeDelete" xml:space="preserve">
+    <value>削除する前にライブ字幕を停止してください</value>
+  </data>
+  <data name="Transcripts.StreamAria" xml:space="preserve">
+    <value>字幕ストリーム</value>
+  </data>
+  <data name="Transcripts.OriginalSpeech" xml:space="preserve">
+    <value>元の発話</value>
+  </data>
+  <data name="Transcripts.Translation" xml:space="preserve">
+    <value>翻訳</value>
+  </data>
+  <data name="Transcripts.TranslationNote" xml:space="preserve">
+    <value>同じ音声を別のモデルでリアルタイム翻訳したものです。元の発話が聞き取れなかった箇所の意味確認に便利です。</value>
+  </data>
+  <data name="Transcripts.OriginalNote" xml:space="preserve">
+    <value>音声認識が聞き取った内容です。分かりにくい箇所は翻訳に切り替えて照合してください。</value>
+  </data>
+  <data name="Transcripts.SavedTranslationAria" xml:space="preserve">
+    <value>保存された翻訳字幕</value>
+  </data>
+  <data name="Transcripts.SavedOriginalAria" xml:space="preserve">
+    <value>保存された元の発話</value>
+  </data>
+  <data name="Transcripts.TextPagesAria" xml:space="preserve">
+    <value>文字起こしのテキストページ</value>
+  </data>
+  <data name="Transcripts.JumpPage" xml:space="preserve">
+    <value>ページへ移動</value>
+  </data>
+  <data name="Common.Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="Reader.AssistantTitle" xml:space="preserve">
+    <value>ページアシスタント</value>
+  </data>
+  <data name="Reader.AssistantEmpty" xml:space="preserve">
+    <value>このページの語彙や例文を質問してください。</value>
+  </data>
+  <data name="Reader.AssistantPlaceholder" xml:space="preserve">
+    <value>このページからクイズを作成...</value>
+  </data>
+  <data name="Reader.TranslatedPage" xml:space="preserve">
+    <value>翻訳ページ</value>
+  </data>
+  <data name="Reader.BackBooks" xml:space="preserve">
+    <value>本に戻る</value>
+  </data>
+  <data name="Reader.PdfControls" xml:space="preserve">
+    <value>PDF表示の操作</value>
+  </data>
+  <data name="Reader.ZoomOut" xml:space="preserve">
+    <value>縮小</value>
+  </data>
+  <data name="Reader.ResetZoom100" xml:space="preserve">
+    <value>ズームを100%に戻す</value>
+  </data>
+  <data name="Reader.ResetZoom" xml:space="preserve">
+    <value>ズームをリセット</value>
+  </data>
+  <data name="Reader.ZoomIn" xml:space="preserve">
+    <value>拡大</value>
+  </data>
+  <data name="Reader.FitPage" xml:space="preserve">
+    <value>ページに合わせる</value>
+  </data>
+  <data name="Reader.Rotate" xml:space="preserve">
+    <value>時計回りに回転</value>
+  </data>
+  <data name="Reader.PolishVoice" xml:space="preserve">
+    <value>読み上げ音声を洗練</value>
+  </data>
+  <data name="Reader.ReadAloud" xml:space="preserve">
+    <value>このページを読み上げる</value>
+  </data>
+  <data name="Reader.Read" xml:space="preserve">
+    <value>読む</value>
+  </data>
+  <data name="Reader.TranslationControls" xml:space="preserve">
+    <value>ページ翻訳の操作</value>
+  </data>
+  <data name="Reader.TranslateOffAria" xml:space="preserve">
+    <value>翻訳はオフです。このページを翻訳します</value>
+  </data>
+  <data name="Reader.TranslateOffTitle" xml:space="preserve">
+    <value>翻訳はオフです。クリックしてこのページを翻訳します</value>
+  </data>
+  <data name="Reader.Translation" xml:space="preserve">
+    <value>翻訳</value>
+  </data>
+  <data name="Reader.TranslationLanguage" xml:space="preserve">
+    <value>翻訳言語</value>
+  </data>
+  <data name="Reader.SplitAria" xml:space="preserve">
+    <value>原文と翻訳を左右に表示</value>
+  </data>
+  <data name="Reader.SplitView" xml:space="preserve">
+    <value>分割表示</value>
+  </data>
+  <data name="Reader.Original" xml:space="preserve">
+    <value>原文</value>
+  </data>
+  <data name="Reader.PreviousPage" xml:space="preserve">
+    <value>前のページ</value>
+  </data>
+  <data name="Reader.NextPage" xml:space="preserve">
+    <value>次のページ</value>
+  </data>
+  <data name="Client.GenericError" xml:space="preserve">
+    <value>問題が発生しました。もう一度お試しください。</value>
+  </data>
+  <data name="Client.NetworkError" xml:space="preserve">
+    <value>ネットワークエラーです。もう一度お試しください。</value>
+  </data>
+  <data name="Client.TryAgain" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="Client.Loading" xml:space="preserve">
+    <value>読み込み中…</value>
+  </data>
+  <data name="Client.Correct" xml:space="preserve">
+    <value>正解</value>
+  </data>
+  <data name="Client.Incorrect" xml:space="preserve">
+    <value>不正解</value>
+  </data>
+  <data name="Client.NextWord" xml:space="preserve">
+    <value>次の単語</value>
+  </data>
+  <data name="Client.CheckFailed" xml:space="preserve">
+    <value>その回答を確認できませんでした。もう一度お試しください。</value>
+  </data>
+  <data name="Client.DeleteChat" xml:space="preserve">
+    <value>チャットを削除</value>
+  </data>
+  <data name="Client.DeleteChatConfirm" xml:space="preserve">
+    <value>このチャットを削除しますか？</value>
+  </data>
+  <data name="Client.ApplyFailed" xml:space="preserve">
+    <value>変更を適用できませんでした。</value>
+  </data>
+  <data name="Client.ApplyNetwork" xml:space="preserve">
+    <value>変更の適用中にネットワークエラーが発生しました。</value>
+  </data>
+  <data name="Client.RejectNetwork" xml:space="preserve">
+    <value>変更の却下中にネットワークエラーが発生しました。</value>
+  </data>
+  <data name="Client.AssistantFailed" xml:space="preserve">
+    <value>アシスタントが応答できませんでした。</value>
+  </data>
+  <data name="Client.AssistantNetwork" xml:space="preserve">
+    <value>アシスタントとの通信中にネットワークエラーが発生しました。</value>
+  </data>
+  <data name="Client.AssistantRunQueued" xml:space="preserve"><value>待機中</value></data>
+  <data name="Client.AssistantRunWorking" xml:space="preserve"><value>処理中…</value></data>
+  <data name="Client.AssistantRunRetrying" xml:space="preserve"><value>まもなく再試行します</value></data>
+  <data name="Client.AssistantRunAwaitingInput" xml:space="preserve"><value>回答を待っています</value></data>
+  <data name="Client.AssistantRunAwaitingApproval" xml:space="preserve"><value>承認を待っています</value></data>
+  <data name="Client.AssistantRunPaused" xml:space="preserve"><value>一時停止中</value></data>
+  <data name="Client.AssistantRunStopped" xml:space="preserve"><value>停止しました</value></data>
+  <data name="Client.AssistantRunFailed" xml:space="preserve"><value>完了できませんでした</value></data>
+  <data name="Client.AssistantResume" xml:space="preserve"><value>再開</value></data>
+  <data name="Client.AssistantApprove" xml:space="preserve"><value>承認</value></data>
+  <data name="Client.AssistantApproveAlways" xml:space="preserve"><value>このチャットでは常に許可</value></data>
+  <data name="Client.AssistantDecline" xml:space="preserve"><value>拒否</value></data>
+  <data name="Client.AssistantDeclineReason" xml:space="preserve"><value>理由（任意）</value></data>
+  <data name="Client.AssistantApprovalTitle" xml:space="preserve"><value>これらの変更を承認しますか？</value></data>
+  <data name="Client.AssistantAnswerPlaceholder" xml:space="preserve"><value>または自分で回答を入力</value></data>
+  <data name="Client.AssistantAnswer" xml:space="preserve"><value>回答</value></data>
+  <data name="Client.AssistantPlan" xml:space="preserve"><value>計画</value></data>
+  <data name="Client.AssistantUndo" xml:space="preserve"><value>変更を元に戻す</value></data>
+  <data name="Client.AssistantUndone" xml:space="preserve"><value>変更を元に戻しました</value></data>
+  <data name="Client.AssistantUndoKept" xml:space="preserve"><value>{0} 件を元に戻しました · 変更済みの {1} 件は保持しました</value></data>
+  <data name="Client.AssistantSaved" xml:space="preserve"><value>{0} 件を保存</value></data>
+  <data name="Client.AssistantUndoConfirm" xml:space="preserve"><value>この返信の変更をすべて元に戻しますか？</value></data>
+  <data name="Client.PictureFailed" xml:space="preserve">
+    <value>この画像からテキストを読み取れませんでした。</value>
+  </data>
+  <data name="Client.PictureNetwork" xml:space="preserve">
+    <value>画像の読み取り中にネットワークエラーが発生しました。</value>
+  </data>
+  <data name="Client.MessageFailed" xml:space="preserve">
+    <value>メッセージの送信に失敗しました。</value>
+  </data>
+  <data name="Client.PageOf" xml:space="preserve">
+    <value>{0}/{1}ページ</value>
+  </data>
+  <data name="Client.TtsNoText" xml:space="preserve">
+    <value>読み上げ可能なテキストがありません。</value>
+  </data>
+  <data name="Client.TtsUnavailable" xml:space="preserve">
+    <value>このブラウザーでは音声読み上げを利用できません。</value>
+  </data>
+  <data name="Client.TtsFailed" xml:space="preserve">
+    <value>音声読み上げの再生に失敗しました。</value>
+  </data>
+  <data name="Client.TranslationFailed" xml:space="preserve">
+    <value>ページを翻訳できませんでした。</value>
+  </data>
+  <data name="Client.PreferenceFailed" xml:space="preserve">
+    <value>言語の設定を保存できませんでした。</value>
+  </data>
+  <data name="Client.On" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="Client.Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="Client.Translating" xml:space="preserve">
+    <value>翻訳しています…</value>
+  </data>
+  <data name="Client.TranslationError" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="Client.Read" xml:space="preserve">
+    <value>読む</value>
+  </data>
+  <data name="Client.Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Client.MessageRateLimited" xml:space="preserve">
+    <value>メッセージの送信が速すぎます。少し待ってからお試しください。</value>
+  </data>
+  <data name="Client.SessionExpired" xml:space="preserve">
+    <value>セッションの有効期限が切れました。続けるにはクイズを再開してください。</value>
+  </data>
+  <data name="Client.NotQuite" xml:space="preserve">
+    <value>惜しいです</value>
+  </data>
+  <data name="Client.ShowResults" xml:space="preserve">
+    <value>結果を表示</value>
+  </data>
+  <data name="Quiz.LibraryTitle" xml:space="preserve">
+    <value>クイズを選択</value>
+  </data>
+  <data name="Quiz.SelectQuiz" xml:space="preserve">
+    <value>クイズを選択してください</value>
+  </data>
+  <data name="Quiz.ShowingLanguage" xml:space="preserve">
+    <value>{0} のクイズを表示しています。</value>
+  </data>
+  <data name="Quiz.LanguageCollection" xml:space="preserve">
+    <value>{0} のコレクションです。</value>
+  </data>
+  <data name="Quiz.Library" xml:space="preserve">
+    <value>クイズライブラリ</value>
+  </data>
+  <data name="Quiz.ChangeLanguage" xml:space="preserve">
+    <value>言語を変更</value>
+  </data>
+  <data name="Quiz.MakePrivate" xml:space="preserve">
+    <value>コレクションを非公開にする</value>
+  </data>
+  <data name="Quiz.MakePublic" xml:space="preserve">
+    <value>コレクションを公開にする</value>
+  </data>
+  <data name="Quiz.PublicSubtree" xml:space="preserve">
+    <value>公開サブツリー</value>
+  </data>
+  <data name="Quiz.Private" xml:space="preserve">
+    <value>非公開</value>
+  </data>
+  <data name="Quiz.LibrarySummary" xml:space="preserve">
+    <value>ライブラリの概要</value>
+  </data>
+  <data name="Quiz.CollectionOne" xml:space="preserve">
+    <value>コレクション</value>
+  </data>
+  <data name="Quiz.CollectionMany" xml:space="preserve">
+    <value>コレクション</value>
+  </data>
+  <data name="Quiz.QuizOne" xml:space="preserve">
+    <value>クイズ</value>
+  </data>
+  <data name="Quiz.QuizMany" xml:space="preserve">
+    <value>クイズ</value>
+  </data>
+  <data name="Quiz.NewCollection" xml:space="preserve">
+    <value>新しいコレクション</value>
+  </data>
+  <data name="Quiz.NewQuiz" xml:space="preserve">
+    <value>新しいクイズ</value>
+  </data>
+  <data name="Quiz.Collections" xml:space="preserve">
+    <value>コレクション</value>
+  </data>
+  <data name="Quiz.CollectionsHelp" xml:space="preserve">
+    <value>関連するクイズをまとめて、学習の流れを整えましょう。</value>
+  </data>
+  <data name="Quiz.DropInto" xml:space="preserve">
+    <value>{0} にクイズをドロップ</value>
+  </data>
+  <data name="Quiz.NestedCount" xml:space="preserve">
+    <value>ネストされた項目 {0} 件</value>
+  </data>
+  <data name="Quiz.YourQuizzes" xml:space="preserve">
+    <value>あなたのクイズ</value>
+  </data>
+  <data name="Quiz.DragHelp" xml:space="preserve">
+    <value>クイズを開いて学習するか、コレクションにドラッグして整理してください。</value>
+  </data>
+  <data name="Quiz.ChooseHelp" xml:space="preserve">
+    <value>クイズを選んで、学習の連続記録を続けましょう。</value>
+  </data>
+  <data name="Quiz.DeleteConfirm" xml:space="preserve">
+    <value>このクイズとその単語をすべて削除しますか？</value>
+  </data>
+  <data name="Quiz.DeleteNamed" xml:space="preserve">
+    <value>{0} を削除</value>
+  </data>
+  <data name="Quiz.Delete" xml:space="preserve">
+    <value>クイズを削除</value>
+  </data>
+  <data name="Quiz.EmptyTitle" xml:space="preserve">
+    <value>まだクイズもコレクションもありません</value>
+  </data>
+  <data name="Quiz.EmptyText" xml:space="preserve">
+    <value>コレクションを作成して語彙を整理するか、最初のクイズを作成してください。</value>
+  </data>
+  <data name="Quiz.CreateCollection" xml:space="preserve">
+    <value>コレクションを作成</value>
+  </data>
+  <data name="Quiz.CreateQuiz" xml:space="preserve">
+    <value>クイズを作成</value>
+  </data>
+  <data name="Quiz.CreateNewCollection" xml:space="preserve">
+    <value>新しいコレクションを作成</value>
+  </data>
+  <data name="Quiz.CollectionName" xml:space="preserve">
+    <value>コレクション名</value>
+  </data>
+  <data name="Quiz.CollectionExample" xml:space="preserve">
+    <value>例: Travel phrases</value>
+  </data>
+  <data name="Quiz.CreateNewQuiz" xml:space="preserve">
+    <value>新しいクイズを作成</value>
+  </data>
+  <data name="Quiz.Name" xml:space="preserve">
+    <value>クイズ名</value>
+  </data>
+  <data name="Quiz.NameExample" xml:space="preserve">
+    <value>例: French Basics</value>
+  </data>
+  <data name="Quiz.SourceLanguage" xml:space="preserve">
+    <value>元の言語</value>
+  </data>
+  <data name="Quiz.SelectLanguage" xml:space="preserve">
+    <value>言語を選択...</value>
+  </data>
+  <data name="Quiz.TargetLanguage" xml:space="preserve">
+    <value>学習言語</value>
+  </data>
+  <data name="Books.UploadRequired" xml:space="preserve">
+    <value>アップロードする PDF ファイルを選択してください。</value>
+  </data>
+  <data name="Books.Uploaded" xml:space="preserve">
+    <value>{0} をアップロードしました。</value>
+  </data>
+  <data name="Books.UploadInvalid" xml:space="preserve">
+    <value>25 MB 未満の、テキストベースの有効な PDF を選択してください。</value>
+  </data>
+  <data name="Books.ProcessFailed" xml:space="preserve">
+    <value>PDF を処理できませんでした。テキストベースの PDF をお試しください。</value>
+  </data>
+  <data name="Books.Deleted" xml:space="preserve">
+    <value>{0} を削除しました。</value>
+  </data>
+  <data name="Books.PaidUnavailable" xml:space="preserve">
+    <value>{0} の有料機能は {1} に再開されます。</value>
+  </data>
+  <data name="Books.PaidReason" xml:space="preserve">
+    <value>月間アプリ予算の上限に達しました。</value>
+  </data>
+  <data name="Transcripts.Renamed" xml:space="preserve">
+    <value>トランスクリプト名を変更しました。</value>
+  </data>
+  <data name="Transcripts.InvalidTitle" xml:space="preserve">
+    <value>トランスクリプトのタイトルは 1〜160 文字である必要があります。</value>
+  </data>
+  <data name="Transcripts.Deleted" xml:space="preserve">
+    <value>トランスクリプトを削除しました。</value>
+  </data>
+  <data name="Common.Accept" xml:space="preserve">
+    <value>承諾</value>
+  </data>
+  <data name="Common.Optional" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="Common.Open" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="Common.Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Quiz.DeletedWord" xml:space="preserve">
+    <value>{0} を削除しました。</value>
+  </data>
+  <data name="Quiz.DeletedNamed" xml:space="preserve">
+    <value>{0} を削除しました。</value>
+  </data>
+  <data name="Quiz.NowPublic" xml:space="preserve">
+    <value>クイズを公開しました。</value>
+  </data>
+  <data name="Quiz.NowPrivate" xml:space="preserve">
+    <value>クイズを非公開にしました。</value>
+  </data>
+  <data name="Quiz.VisibilityFailed" xml:space="preserve">
+    <value>クイズの公開設定を更新できませんでした。</value>
+  </data>
+  <data name="Quiz.CollectionNowPublic" xml:space="preserve">
+    <value>コレクションを公開しました。</value>
+  </data>
+  <data name="Quiz.CollectionNowPrivate" xml:space="preserve">
+    <value>コレクションを非公開にしました。</value>
+  </data>
+  <data name="Quiz.CollectionVisibilityFailed" xml:space="preserve">
+    <value>コレクションの公開設定を更新できませんでした。</value>
+  </data>
+  <data name="Quiz.CollectionCreated" xml:space="preserve">
+    <value>コレクション {0} を作成しました。</value>
+  </data>
+  <data name="Quiz.CollectionCreateFailed" xml:space="preserve">
+    <value>コレクションを作成できませんでした。名前と親コレクションを確認してください。</value>
+  </data>
+  <data name="Common.All" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Settings.Title" xml:space="preserve">
+    <value>クイズ設定</value>
+  </data>
+  <data name="Settings.FlashcardQuiz" xml:space="preserve">
+    <value>フラッシュカードクイズ</value>
+  </data>
+  <data name="Settings.Source" xml:space="preserve">
+    <value>元の言語</value>
+  </data>
+  <data name="Settings.Target" xml:space="preserve">
+    <value>学習言語</value>
+  </data>
+  <data name="Settings.Configuration" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Settings.Intro" xml:space="preserve">
+    <value>手軽に練習して、このクイズを復習しましょう。</value>
+  </data>
+  <data name="Settings.SessionLength" xml:space="preserve">
+    <value>セッションの長さ</value>
+  </data>
+  <data name="Settings.Words" xml:space="preserve">
+    <value>単語</value>
+  </data>
+  <data name="Settings.AvailableLower" xml:space="preserve">
+    <value>利用可能</value>
+  </data>
+  <data name="Settings.Quick" xml:space="preserve">
+    <value>短め</value>
+  </data>
+  <data name="Settings.Standard" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="Settings.WordRange" xml:space="preserve">
+    <value>単語範囲</value>
+  </data>
+  <data name="Settings.RangeHelp" xml:space="preserve">
+    <value>どちらかのハンドルをドラッグして、リストの一部に絞り込めます。たとえば最新の単語だけにできます。</value>
+  </data>
+  <data name="Settings.Newest20" xml:space="preserve">
+    <value>最新20%</value>
+  </data>
+  <data name="Settings.Newest50" xml:space="preserve">
+    <value>最新50%</value>
+  </data>
+  <data name="Settings.Oldest20" xml:space="preserve">
+    <value>最古20%</value>
+  </data>
+  <data name="Settings.AllWordsOrder" xml:space="preserve">
+    <value>すべての単語を、古いものから新しいものへ練習します。</value>
+  </data>
+  <data name="Settings.ChooseIndividually" xml:space="preserve">
+    <value>単語を個別に選ぶ…</value>
+  </data>
+  <data name="Settings.ClearSelection" xml:space="preserve">
+    <value>選択をクリア</value>
+  </data>
+  <data name="Settings.ChooseWords" xml:space="preserve">
+    <value>練習する単語を選択</value>
+  </data>
+  <data name="Settings.SelectAll" xml:space="preserve">
+    <value>すべて選択</value>
+  </data>
+  <data name="Settings.DeselectAll" xml:space="preserve">
+    <value>すべて選択解除</value>
+  </data>
+  <data name="Settings.FilterWords" xml:space="preserve">
+    <value>単語を絞り込む…</value>
+  </data>
+  <data name="Settings.ApplySelection" xml:space="preserve">
+    <value>選択を適用</value>
+  </data>
+  <data name="Settings.PracticeContent" xml:space="preserve">
+    <value>練習内容</value>
+  </data>
+  <data name="Settings.ContentHelp" xml:space="preserve">
+    <value>単語または全文を選択してください。</value>
+  </data>
+  <data name="Settings.Sentences" xml:space="preserve">
+    <value>例文</value>
+  </data>
+  <data name="Settings.QuizMode" xml:space="preserve">
+    <value>クイズモード</value>
+  </data>
+  <data name="Settings.ModeHelp" xml:space="preserve">
+    <value>記憶用のフラッシュカードか、綴りの練習用のタイピングかを選択してください。</value>
+  </data>
+  <data name="Settings.Flashcards" xml:space="preserve">
+    <value>フラッシュカード</value>
+  </data>
+  <data name="Settings.Typing" xml:space="preserve">
+    <value>タイピング</value>
+  </data>
+  <data name="Settings.Choices" xml:space="preserve">
+    <value>選択肢</value>
+  </data>
+  <data name="Settings.PracticeDirection" xml:space="preserve">
+    <value>練習の順序</value>
+  </data>
+  <data name="Settings.DirectionHelp" xml:space="preserve">
+    <value>どちらの言語を先に表示するかを選択してください。</value>
+  </data>
+  <data name="Settings.NeedWord" xml:space="preserve">
+    <value>練習を開始する前に、少なくとも1語追加してください。</value>
+  </data>
+  <data name="Settings.Quiz" xml:space="preserve">
+    <value>クイズ</value>
+  </data>
+  <data name="Settings.Content" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="Settings.Available" xml:space="preserve">
+    <value>利用可能</value>
+  </data>
+  <data name="Settings.Mode" xml:space="preserve">
+    <value>モード</value>
+  </data>
+  <data name="Settings.Range" xml:space="preserve">
+    <value>範囲</value>
+  </data>
+  <data name="Settings.Direction" xml:space="preserve">
+    <value>順序</value>
+  </data>
+  <data name="Settings.StartQuiz" xml:space="preserve">
+    <value>クイズを開始</value>
+  </data>
+  <data name="Settings.WordsLower" xml:space="preserve">
+    <value>単語</value>
+  </data>
+  <data name="Settings.SentencesLower" xml:space="preserve">
+    <value>例文</value>
+  </data>
+  <data name="Settings.WordLower" xml:space="preserve">
+    <value>単語</value>
+  </data>
+  <data name="Settings.SentenceLower" xml:space="preserve">
+    <value>例文</value>
+  </data>
+  <data name="Settings.NeedItem" xml:space="preserve">
+    <value>練習を開始する前に、少なくとも1つの{0}を追加してください。</value>
+  </data>
+  <data name="Settings.Newest" xml:space="preserve">
+    <value>最新 {0}%</value>
+  </data>
+  <data name="Settings.Oldest" xml:space="preserve">
+    <value>最古 {0}%</value>
+  </data>
+  <data name="Settings.RangeDynamic" xml:space="preserve">
+    <value>リストの {0} を練習します（古いものから新しいものへ）。</value>
+  </data>
+  <data name="Settings.SelectedCount" xml:space="preserve">
+    <value>{1}件中{0}件選択</value>
+  </data>
+  <data name="Settings.PickedWords" xml:space="preserve">
+    <value>{1}語中{0}語を個別に選択</value>
+  </data>
+  <data name="Settings.PickedCount" xml:space="preserve">
+    <value>{0}件選択済み</value>
+  </data>
+  <data name="Explore.Title" xml:space="preserve">
+    <value>探索</value>
+  </data>
+  <data name="Explore.Discover" xml:space="preserve">
+    <value>新しい発見をしましょう</value>
+  </data>
+  <data name="Explore.Intro" xml:space="preserve">
+    <value>他の学習者が共有した語彙を閲覧して、気に入ったものを自分のライブラリにコピーしましょう。</value>
+  </data>
+  <data name="Explore.Summary" xml:space="preserve">
+    <value>公開ライブラリの概要</value>
+  </data>
+  <data name="Explore.CommunityLibrary" xml:space="preserve">
+    <value>コミュニティライブラリ</value>
+  </data>
+  <data name="Explore.SharedCollections" xml:space="preserve">
+    <value>共有コレクション</value>
+  </data>
+  <data name="Explore.CollectionsHelp" xml:space="preserve">
+    <value>コミュニティが厳選した学習セットを見つけましょう。</value>
+  </data>
+  <data name="Explore.SharedCollection" xml:space="preserve">
+    <value>共有コレクション</value>
+  </data>
+  <data name="Explore.CopyNamed" xml:space="preserve">
+    <value>{0} をライブラリにコピー</value>
+  </data>
+  <data name="Explore.CommunityQuizzes" xml:space="preserve">
+    <value>コミュニティクイズ</value>
+  </data>
+  <data name="Explore.QuizzesHelp" xml:space="preserve">
+    <value>クイズをプレビューしてから、個人用のコピーをライブラリに追加できます。</value>
+  </data>
+  <data name="Explore.CommunityQuiz" xml:space="preserve">
+    <value>コミュニティクイズ</value>
+  </data>
+  <data name="Explore.NothingPublic" xml:space="preserve">
+    <value>{0} の公開コンテンツはまだありません</value>
+  </data>
+  <data name="Explore.EmptyHelp" xml:space="preserve">
+    <value>この言語で学習者がクイズやコレクションを共有すると、ここに表示されます。</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Common.Play" xml:space="preserve">
+    <value>再生</value>
+  </data>
+  <data name="Quiz.AssistantEmpty" xml:space="preserve">
+    <value>このクイズについて会話を始めましょう。</value>
+  </data>
+  <data name="Quiz.AssistantPlaceholder" xml:space="preserve">
+    <value>このクイズについて質問してください...</value>
+  </data>
+  <data name="Quiz.Public" xml:space="preserve">
+    <value>公開</value>
+  </data>
+  <data name="Quiz.Word" xml:space="preserve">
+    <value>単語</value>
+  </data>
+  <data name="Quiz.WordExample" xml:space="preserve">
+    <value>例: Bibliothèque</value>
+  </data>
+  <data name="Quiz.TranslationExample" xml:space="preserve">
+    <value>例: Library</value>
+  </data>
+  <data name="Quiz.AddWord" xml:space="preserve">
+    <value>単語を追加</value>
+  </data>
+  <data name="Quiz.ItemsIn" xml:space="preserve">
+    <value>{0} {1} in {2}</value>
+  </data>
+  <data name="Quiz.ContentAria" xml:space="preserve">
+    <value>クイズ内容</value>
+  </data>
+  <data name="Quiz.OpenWiktionary" xml:space="preserve">
+    <value>Wiktionaryで{0}を開く</value>
+  </data>
+  <data name="Quiz.DeleteWordConfirm" xml:space="preserve">
+    <value>この単語を削除しますか？</value>
+  </data>
+  <data name="Quiz.NoWords" xml:space="preserve">
+    <value>まだ単語がありません。上のバーで最初の単語を追加してください。</value>
+  </data>
+  <data name="Quiz.LinkedWords" xml:space="preserve">
+    <value>リンク済みの{0} {1}</value>
+  </data>
+  <data name="Quiz.NoSentences" xml:space="preserve">
+    <value>まだ文がありません。アシスタントに文の追加を依頼するか、テキストから抽出してください。</value>
+  </data>
+  <data name="Payments.PackageUnavailable" xml:space="preserve">
+    <value>そのクレジットパッケージは現在ご利用いただけません。</value>
+  </data>
+  <data name="Payments.CreditsReady" xml:space="preserve">
+    <value>支払いが確認されました。クレジットをご利用いただけます。</value>
+  </data>
+  <data name="Payments.AwaitingOrFailed" xml:space="preserve">
+    <value>支払いはまだ確認待ちか、確認できませんでした。</value>
+  </data>
+  <data name="Payments.GetCredits" xml:space="preserve">
+    <value>クレジットを取得</value>
+  </data>
+  <data name="Payments.GlosifyCredits" xml:space="preserve">
+    <value>GlobeGlotterクレジット</value>
+  </data>
+  <data name="Payments.Hero" xml:space="preserve">
+    <value>学習サイクルを継続しましょう。</value>
+  </data>
+  <data name="Payments.Intro" xml:space="preserve">
+    <value>クレジットは、GlobeGlotterのAI支援学習機能とライブ字幕を利用するために使われます。</value>
+  </data>
+  <data name="Payments.NotAvailable" xml:space="preserve">
+    <value>支払いはまだ利用できません</value>
+  </data>
+  <data name="Payments.NotConnected" xml:space="preserve">
+    <value>このGlobeGlotterデプロイはStripeに接続されていません。</value>
+  </data>
+  <data name="Payments.CreditPack" xml:space="preserve">
+    <value>クレジットパック</value>
+  </data>
+  <data name="Payments.CreditCount" xml:space="preserve">
+    <value>{0} クレジット</value>
+  </data>
+  <data name="Payments.ContinueCheckout" xml:space="preserve">
+    <value>安全なチェックアウトに進む</value>
+  </data>
+  <data name="Payments.StripeNotice" xml:space="preserve">
+    <value>チェックアウトはStripeで処理されます。GlobeGlotterがカード情報を受け取ったり保存したりすることはありません。</value>
+  </data>
+  <data name="Payments.Status" xml:space="preserve">
+    <value>支払い状況</value>
+  </data>
+  <data name="Payments.Confirmed" xml:space="preserve">
+    <value>支払いが確認されました</value>
+  </data>
+  <data name="Payments.Processing" xml:space="preserve">
+    <value>支払い処理中</value>
+  </data>
+  <data name="Payments.Back" xml:space="preserve">
+    <value>GlobeGlotterに戻る</value>
+  </data>
+  <data name="Payments.AiCredits" xml:space="preserve">
+    <value>AIクレジット</value>
+  </data>
+  <data name="Payments.AiCreditAdmin" xml:space="preserve">
+    <value>AIクレジット管理</value>
+  </data>
+  <data name="Error.StartupDelay" xml:space="preserve">
+    <value>一時的な起動遅延</value>
+  </data>
+  <data name="Error.RequestFailed" xml:space="preserve">
+    <value>リクエストに失敗しました</value>
+  </data>
+  <data name="Error.RequestId" xml:space="preserve">
+    <value>リクエストID:</value>
+  </data>
+  <data name="Error.WarmupTitle" xml:space="preserve">
+    <value>このサービスを起動しています</value>
+  </data>
+  <data name="Error.WarmupMessage" xml:space="preserve">
+    <value>しばらく待ってからもう一度お試しください。</value>
+  </data>
+  <data name="Error.GenericTitle" xml:space="preserve">
+    <value>問題が発生しました</value>
+  </data>
+  <data name="Error.GenericMessage" xml:space="preserve">
+    <value>リクエストを完了できませんでした。もう一度お試しください。</value>
+  </data>
+  <data name="Common.Undo" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="Common.Preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="Explore.PublicQuiz" xml:space="preserve">
+    <value>公開クイズ</value>
+  </data>
+  <data name="Explore.NoPublicWords" xml:space="preserve">
+    <value>この公開クイズにはまだ単語が追加されていません。</value>
+  </data>
+  <data name="Explore.NoPublicSentences" xml:space="preserve">
+    <value>この公開クイズにはまだ例文が追加されていません。</value>
+  </data>
+  <data name="Explore.PublicCollection" xml:space="preserve">
+    <value>公開コレクション</value>
+  </data>
+  <data name="Explore.CollectionIntro" xml:space="preserve">
+    <value>{2}のコレクションで{0}件の{1}を探して、完全なセットをライブラリにコピーしてください。</value>
+  </data>
+  <data name="Explore.CollectionSummary" xml:space="preserve">
+    <value>コレクションの概要</value>
+  </data>
+  <data name="Explore.CopyCollection" xml:space="preserve">
+    <value>コレクションをコピー</value>
+  </data>
+  <data name="Explore.InCollection" xml:space="preserve">
+    <value>このコレクション内</value>
+  </data>
+  <data name="Explore.FiledInside" xml:space="preserve">
+    <value>{0}の中に直接保存されたクイズです。</value>
+  </data>
+  <data name="Explore.NoDirectQuizzes" xml:space="preserve">
+    <value>このコレクション内に直接保存されたクイズはありません。</value>
+  </data>
+  <data name="Common.Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Common.NextMonth" xml:space="preserve">
+    <value>来月の初め</value>
+  </data>
+  <data name="Reader.ReadingSentence" xml:space="preserve">
+    <value>ページ {0} を読み上げ中 · {2} 文中 {1} 文目</value>
+  </data>
+  <data name="Reader.ReadingSelectionPart" xml:space="preserve">
+    <value>選択範囲を読み上げ中 · {1} 部分中 {0} 部分目</value>
+  </data>
+  <data name="Reader.ReadingSelection" xml:space="preserve">
+    <value>選択したテキストを読み上げ中…</value>
+  </data>
+  <data name="Reader.ReadingPage" xml:space="preserve">
+    <value>ページ {0} を読み上げ中…</value>
+  </data>
+  <data name="Reader.FinishedSelection" xml:space="preserve">
+    <value>選択範囲の読み上げが完了しました。</value>
+  </data>
+  <data name="Reader.FinishedPage" xml:space="preserve">
+    <value>ページ {0} の読み上げが完了しました。</value>
+  </data>
+  <data name="Reader.ReadingStopped" xml:space="preserve">
+    <value>読み上げを停止しました。</value>
+  </data>
+  <data name="Reader.Detected" xml:space="preserve">
+    <value>{0} を検出しました</value>
+  </data>
+  <data name="Reader.DetectedCached" xml:space="preserve">
+    <value>{0} を検出しました · キャッシュ済み</value>
+  </data>
+  <data name="Reader.CachedTranslation" xml:space="preserve">
+    <value>キャッシュ済みの翻訳</value>
+  </data>
+  <data name="Reader.NoSelectableTextPage" xml:space="preserve">
+    <value>このページには選択可能なテキストが見つかりません。</value>
+  </data>
+  <data name="Reader.RenderFailed" xml:space="preserve">
+    <value>このページを表示できませんでした。</value>
+  </data>
+  <data name="Reader.PdfLoadFailed" xml:space="preserve">
+    <value>PDF を読み込めませんでした。</value>
+  </data>
+  <data name="Explore.QuizNoLongerPublic" xml:space="preserve">
+    <value>そのクイズは公開されていません。</value>
+  </data>
+  <data name="Explore.CollectionNoLongerPublic" xml:space="preserve">
+    <value>そのコレクションは公開されていません。</value>
+  </data>
+  <data name="Explore.CopiedToLibrary" xml:space="preserve">
+    <value>{0}をライブラリにコピーしました。</value>
+  </data>
+  <data name="Common.Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="Account.LogOut" xml:space="preserve">
+    <value>ログアウト</value>
+  </data>
+  <data name="Account.LogIn" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
+  <data name="Common.Send" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="Anki.AddToAnki" xml:space="preserve"><value>Anki に追加</value></data>
+  <data name="Quiz.ItemActions" xml:space="preserve"><value>{0} の操作</value></data>
+  <data name="Quiz.DeleteSentenceConfirm" xml:space="preserve"><value>この文を削除しますか？</value></data>
+  <data name="Quiz.DeletedSentence" xml:space="preserve"><value>文を削除しました。</value></data>
+  <data name="Quiz.JsonImportTopLevel" xml:space="preserve"><value>クイズライブラリの最上位</value></data>
+  <data name="Quiz.JsonImport" xml:space="preserve"><value>JSONをインポート</value></data>
+  <data name="Quiz.JsonImportKicker" xml:space="preserve"><value>外部AIからインポート</value></data>
+  <data name="Quiz.JsonImportTitle" xml:space="preserve"><value>クレジットを使わずにクイズを作成</value></data>
+  <data name="Quiz.JsonImportDescription" xml:space="preserve"><value>任意のAIにGlobeGlotter JSONを作成してもらい、ここに貼り付け、正確な結果を確認して{0}にインポートします。</value></data>
+  <data name="Quiz.JsonImportClose" xml:space="preserve"><value>インポートダイアログを閉じる</value></data>
+  <data name="Quiz.JsonImportInstructionsSummary" xml:space="preserve"><value>1. AI向けの指示をコピー</value></data>
+  <data name="Quiz.JsonImportInstructionsHelp" xml:space="preserve"><value>学びたい内容を追加し、このプロンプトをChatGPT、Claude、Gemini、または別のAIに送信してください。</value></data>
+  <data name="Quiz.JsonImportCopyInstructions" xml:space="preserve"><value>AI向け指示をコピー</value></data>
+  <data name="Quiz.JsonImportPasteLabel" xml:space="preserve"><value>2. 生成されたJSONを貼り付け</value></data>
+  <data name="Quiz.JsonImportPastePlaceholder" xml:space="preserve"><value>JSONオブジェクトをここに貼り付け...</value></data>
+  <data name="Quiz.JsonImportFreeMeta" xml:space="preserve"><value>プレビューとインポートは無料 · AI呼び出しなし</value></data>
+  <data name="Quiz.JsonImportReviewKicker" xml:space="preserve"><value>3. 作成前に確認</value></data>
+  <data name="Quiz.JsonImportPreviewTitle" xml:space="preserve"><value>インポートのプレビュー</value></data>
+  <data name="Quiz.JsonImportCopyRepair" xml:space="preserve"><value>修復プロンプトをコピー</value></data>
+  <data name="Quiz.JsonImportRepairWithAi" xml:space="preserve"><value>AIで修復 · クレジットを使用</value></data>
+  <data name="Quiz.JsonImportPreviewButton" xml:space="preserve"><value>JSONをプレビュー</value></data>
+  <data name="Quiz.JsonImportApplyButton" xml:space="preserve"><value>すべてインポート</value></data>
+  <data name="Quiz.JsonImportPrivacy" xml:space="preserve"><value>プレビューとインポートは決定論的で、AIプロバイダーには接続しません。「AIで修復」は貼り付けたテキストをGlobeGlotterで設定されたAIに送信し、クレジットを消費します。</value></data>
+  <data name="Home.PracticeRecallText" xml:space="preserve"><value>Use flashcards and typing exercises to make words stick.</value></data>
+  <data name="Nav.Translations" xml:space="preserve"><value>翻訳</value></data>
+  <data name="Translations.Title" xml:space="preserve"><value>保存した翻訳</value></data><data name="Translations.Eyebrow" xml:space="preserve"><value>翻訳ツール</value></data><data name="Translations.Saved" xml:space="preserve"><value>保存した翻訳</value></data><data name="Translations.Intro" xml:space="preserve"><value>GlobeGlotter Translator 拡張機能から明示的に保存した翻訳です。</value></data>
+  <data name="Translations.CountOne" xml:space="preserve"><value>{0} 件の翻訳</value></data><data name="Translations.CountMany" xml:space="preserve"><value>{0} 件の翻訳</value></data><data name="Translations.None" xml:space="preserve"><value>保存した翻訳はまだありません</value></data><data name="Translations.NoneHelp" xml:space="preserve"><value>GlobeGlotter Translator で翻訳後に「保存」を選択してください。</value></data><data name="Translations.PagesAria" xml:space="preserve"><value>保存した翻訳のページ</value></data>
+  <data name="Translations.DetailTitle" xml:space="preserve"><value>保存した翻訳</value></data><data name="Translations.SavedAt" xml:space="preserve"><value>保存日時</value></data><data name="Translations.DeleteConfirm" xml:space="preserve"><value>この保存した翻訳を削除しますか？</value></data><data name="Translations.Preferences" xml:space="preserve"><value>翻訳の設定</value></data><data name="Translations.Source" xml:space="preserve"><value>原文</value></data><data name="Translations.Translation" xml:space="preserve"><value>翻訳</value></data><data name="Translations.Deleted" xml:space="preserve"><value>翻訳を削除しました。</value></data>
+  <data name="Translations.Copied" xml:space="preserve"><value>コピーしました。</value></data><data name="Translations.CopyFailed" xml:space="preserve"><value>コピーできませんでした。テキストを選択して手動でコピーしてください。</value></data>
+  <data name="Translations.DeleteSessionConfirm" xml:space="preserve"><value>この保存済み翻訳セッションと、その中のすべての翻訳を削除しますか？</value></data><data name="Translations.SessionDeleted" xml:space="preserve"><value>翻訳セッションを削除しました。</value></data>
+  <data name="Settings.Maximum" xml:space="preserve"><value>上限</value></data>
+  <data name="Speech.Title" xml:space="preserve"><value>読み上げ</value></data>
+  <data name="Speech.Provider" xml:space="preserve"><value>音声サービス</value></data>
+  <data name="Speech.Browser" xml:space="preserve"><value>ブラウザー音声 · GlobeGlotterクレジット不要</value></data>
+  <data name="Speech.ElevenLabs" xml:space="preserve"><value>ElevenLabs音声 · AIクレジットを使用</value></data>
+  <data name="Speech.Credits" xml:space="preserve"><value>ElevenLabsはキャッシュ済み音声も含め、文字数に応じて小数単位のクレジットを消費します。準備に失敗した場合は課金されません。ブラウザー音声は無料です。</value></data>
+  <data name="Speech.Language" xml:space="preserve"><value>テキストの言語</value></data>
+  <data name="Speech.ChooseLanguage" xml:space="preserve"><value>言語を選択</value></data>
+  <data name="Speech.Voice" xml:space="preserve"><value>音声</value></data>
+  <data name="Speech.Play" xml:space="preserve"><value>再生</value></data>
+  <data name="Speech.Loading" xml:space="preserve"><value>音声を読み込み中…</value></data>
+  <data name="Speech.ElevenLabsUnavailable" xml:space="preserve"><value>ElevenLabs音声を読み込めませんでした。再試行するか、ブラウザー音声を選択してください。</value></data>
+  <data name="Speech.NoElevenLabsVoices" xml:space="preserve"><value>設定されたサービスには、この言語のElevenLabs音声がありません。ブラウザー音声または別の言語を選択してください。</value></data>
+  <data name="Speech.NoBrowserVoices" xml:space="preserve"><value>この言語のブラウザー音声がありません。ElevenLabsを選択するか、端末に音声をインストールしてください。</value></data>
+  <data name="Speech.Price" xml:space="preserve"><value>合計：{0} AIクレジット（音声区間ごとに{1}）。</value></data>
+  <data name="Speech.Settings" xml:space="preserve"><value>読み上げ設定</value></data>
+  <data name="Speech.Rate" xml:space="preserve"><value>最大{1}文字の区間ごとに最大{0} AIクレジット。文字数に応じて課金されます。保存するとこの上限に同意します。</value></data>
+  <data name="Speech.Estimate" xml:space="preserve"><value>合計上限：{0} AIクレジット</value></data>
+  <data name="Speech.ReviewRate" xml:space="preserve"><value>読み上げる前に設定を確認して保存し、現在のElevenLabs料金に同意してください。</value></data>
+  <data name="Speech.VoiceUnavailable" xml:space="preserve"><value>保存した音声は利用できません。読み上げ設定で別の音声を選んでください。</value></data>
+  <data name="Speech.UsesCredits" xml:space="preserve"><value>AIクレジットを使用</value></data>
+  <data name="Auth.SocialSignupUnavailable" xml:space="preserve"><value>新規登録は一時的に利用できません。既存のユーザーはログインできます。</value></data>
+  <data name="Usage.Title" xml:space="preserve"><value>アカウントの使用状況</value></data>
+  <data name="Usage.Help" xml:space="preserve"><value>保存済みコンテンツを削除して空き容量を増やせます。上限に達しても既存のコンテンツは保持されます。</value></data>
+  <data name="Usage.LimitReached" xml:space="preserve"><value>ストレージの上限に達しました。アカウントの使用状況を開いて空き容量を増やしてください。</value></data>
+  <data name="Usage.SiteFull" xml:space="preserve"><value>GlobeGlotterのストレージ容量が上限に達しました。後でもう一度お試しください。</value></data>
+  <data name="Usage.Resource" xml:space="preserve"><value>リソース</value></data>
+  <data name="Usage.Used" xml:space="preserve"><value>使用済み</value></data>
+  <data name="Usage.Reserved" xml:space="preserve"><value>予約済み</value></data>
+  <data name="Usage.Maximum" xml:space="preserve"><value>上限</value></data>
+  <data name="Usage.DeleteHistory" xml:space="preserve"><value>練習履歴を削除</value></data>
+  <data name="Usage.HistoryHelp" xml:space="preserve"><value>クイズの解答履歴と復習履歴を削除して容量を空けます。カードと現在の学習スケジュールは保持されます。</value></data>
+  <data name="Auth.SignupsClosed" xml:space="preserve"><value>新規登録は一時的に停止しています。既存のユーザーは引き続きログインできます。</value></data>
+  <data name="Auth.SignupsLimited" xml:space="preserve"><value>新規アカウント数の上限に達しました。後でもう一度お試しください。</value></data>
+  <data name="Usage.Initializing" xml:space="preserve"><value>ストレージ使用量を計算しています。しばらくしてからもう一度お試しください。</value></data>
+  <data name="Usage.Resource.quizzes" xml:space="preserve"><value>クイズ</value></data>
+  <data name="Usage.Resource.quiz_items" xml:space="preserve"><value>クイズの問題</value></data>
+  <data name="Usage.Resource.largest_quiz_items" xml:space="preserve"><value>最大のクイズの問題数</value></data>
+  <data name="Usage.Resource.books" xml:space="preserve"><value>PDF</value></data>
+  <data name="Usage.Resource.collections" xml:space="preserve"><value>コレクション</value></data>
+  <data name="Usage.Resource.chats" xml:space="preserve"><value>保存済みチャット</value></data>
+  <data name="Usage.Resource.transcripts" xml:space="preserve"><value>保存済み文字起こし</value></data>
+  <data name="Usage.Resource.translations" xml:space="preserve"><value>保存済み翻訳</value></data>
+  <data name="Usage.Resource.translation_sessions" xml:space="preserve"><value>翻訳セッション</value></data>
+  <data name="Usage.Resource.pdf_bytes" xml:space="preserve"><value>PDFストレージ</value></data>
+  <data name="Usage.Resource.content_bytes" xml:space="preserve"><value>保存済みコンテンツ</value></data>
+  <data name="Payments.RoundedBalance" xml:space="preserve"><value>残高は整数に切り上げて表示されます。実際の消費量は使用量に応じて変わります。</value></data>
+  <data name="Payments.InsufficientExactBalance" xml:space="preserve"><value>正確な残高が不足しています。表示残高は切り上げられています。クレジットを追加するか、リクエストを減らしてください。</value></data>
+  <data name="Home.GlobeFocus" xml:space="preserve"><value>学習中の言語を中心にした地球儀：{0}</value></data>
+  <data name="Home.GlobeAria" xml:space="preserve"><value>世界の地球儀</value></data>
+  <data name="Home.GlobeCaption" xml:space="preserve"><value>言語を通じて世界を探ろう</value></data>
+  <data name="Home.FreestyleDescription" xml:space="preserve"><value>教材を取り込み、的を絞った問題にして、身につくまで繰り返しましょう。</value></data>
+  <data name="Home.Start" xml:space="preserve"><value>始める</value></data>
+  <data name="Home.CreateMaterial" xml:space="preserve"><value>自分に合った学習教材を作成</value></data>
+  <data name="Home.CreateMaterialText" xml:space="preserve"><value>自分でクイズを書く、AIアシスタントと作る、手持ちのコンテンツから始めるなど、自由に作成できます。</value></data>
+  <data name="Home.WriteIt" xml:space="preserve"><value>自分で書く</value></data>
+  <data name="Home.AskAi" xml:space="preserve"><value>AIに聞く</value></data>
+  <data name="Home.UsePicture" xml:space="preserve"><value>画像を使う</value></data>
+  <data name="Home.ComingSoon" xml:space="preserve"><value>近日公開</value></data>
+  <data name="Home.PracticeSet" xml:space="preserve"><value>教材を練習セットに変える</value></data>
+  <data name="Home.PracticeSetText" xml:space="preserve"><value>フラッシュカードまたは入力式の回答を選び、どちらの方向でも練習できます。</value></data>
+  <data name="Home.AnswerQuestion" xml:space="preserve"><value>どの答えが合いますか？</value></data>
+  <data name="Home.WordQuestion" xml:space="preserve"><value>この単語の意味は？</value></data>
+  <data name="Home.Revisit" xml:space="preserve"><value>自然にできるまで復習する</value></data>
+  <data name="Home.KeepWords" xml:space="preserve"><value>役立つ単語を手元に</value></data>
+  <data name="Home.RevisitText" xml:space="preserve"><value>苦手な内容を繰り返し、自分のペースで進みましょう。</value></data>
+  <data name="Home.KeepWordsText" xml:space="preserve"><value>的を絞ったクイズで復習し、残したい単語をAnkiに保存しましょう。</value></data>
+  <data name="Home.ExploreWays" xml:space="preserve"><value>もっと多くの学び方を探す</value></data>
+  <data name="AppSettings.Title" xml:space="preserve"><value>設定</value></data>
+  <data name="AppSettings.General" xml:space="preserve"><value>一般</value></data>
+  <data name="AppSettings.Account" xml:space="preserve"><value>アカウント</value></data>
+  <data name="AppSettings.Admin" xml:space="preserve"><value>管理</value></data>
+  <data name="AppSettings.Game" xml:space="preserve"><value>ゲーム</value></data>
+  <data name="AppSettings.GameUsage" xml:space="preserve"><value>ゲームの利用状況</value></data>
+  <data name="AppSettings.AvatarUsage" xml:space="preserve"><value>Speaking の利用状況</value></data>
+  <data name="Quiz.GotIt" xml:space="preserve"><value>覚えていた</value></data>
+  <data name="Quiz.Hard" xml:space="preserve"><value>難しい</value></data>
+  <data name="Quiz.TwoChoiceSwipeHint" xml:space="preserve"><value>← もう一度 · 覚えていた →</value></data>
+  <data name="Quiz.AnkiSwipeHint" xml:space="preserve"><value>← もう一度 · 簡単 →</value></data>
+  <data name="Layout.Menu" xml:space="preserve"><value>メニュー</value></data>
+  <data name="Transcripts.AvatarConversation" xml:space="preserve"><value>Speaking の会話</value></data>
+  <data name="Transcripts.AvatarConversationFor" xml:space="preserve"><value>Speaking の会話 · {0}</value></data>
+  <data name="Transcripts.SpokenTurnOne" xml:space="preserve"><value>発話数：{0}</value></data>
+  <data name="Transcripts.SpokenTurnMany" xml:space="preserve"><value>発話数：{0}</value></data>
+  <data name="Settings.RangeStart" xml:space="preserve"><value>範囲の開始（%）</value></data>
+  <data name="Settings.RangeEnd" xml:space="preserve"><value>範囲の終了（%）</value></data>
+  <!-- English guide copy pending translation. -->
+  <data name="Transcripts.Guide.Install" xml:space="preserve"><value>Get the Chrome extension</value></data>
+  <data name="Transcripts.Guide.GuideLink" xml:space="preserve"><value>How live subtitles work</value></data>
+  <data name="Transcripts.Guide.Title" xml:space="preserve"><value>Live subtitles &amp; saved transcripts</value></data>
+  <data name="Transcripts.Guide.Intro" xml:space="preserve"><value>Follow spoken audio in a Chrome tab with live captions, then return to saved original speech in your transcript library.</value></data>
+  <data name="Transcripts.Guide.SetupTitle" xml:space="preserve"><value>1. Install and connect</value></data>
+  <data name="Transcripts.Guide.Setup" xml:space="preserve"><value>Install GlobeGlotter Live Subtitles from the Chrome Web Store and pin it in Chrome. Open a regular web page with spoken audio, open the extension, and choose Connect GlobeGlotter. Sign in in the tab that opens. After it closes, reopen the extension on the tab you want to subtitle.</value></data>
+  <data name="Transcripts.Guide.ChooseTitle" xml:space="preserve"><value>2. Choose your captions</value></data>
+  <data name="Transcripts.Guide.Choose" xml:space="preserve"><value>Choose an available subtitle mode and subtitle language. Spoken-language detection is automatic; use the spoken language hint when available if detection needs help. Available modes, languages, and current credit prices are shown in the extension.</value></data>
+  <data name="Transcripts.Guide.Original" xml:space="preserve"><value>Original captions: captions in the spoken language, without translation.</value></data>
+  <data name="Transcripts.Guide.Scribe" xml:space="preserve"><value>Budget (Scribe + Cloudflare): speech recognition with translated captions. You can turn partial captions off before starting to show only finalized phrases.</value></data>
+  <data name="Transcripts.Guide.Enhanced" xml:space="preserve"><value>Best (Enhanced): streaming translated captions. Saving original speech adds a separate speech-recognition step.</value></data>
+  <data name="Transcripts.Guide.SaveTitle" xml:space="preserve"><value>3. Choose whether to save</value></data>
+  <data name="Transcripts.Guide.Save" xml:space="preserve"><value>Before starting, enable Save original speech transcript if you want to keep the session. This is optional and off by default. Choose the GlobeGlotter quiz language when prompted: this decides which learning-language library contains the transcript. The saved text is finalized original-language speech, not the translated subtitle overlay. Enable saving again for each new session.</value></data>
+  <data name="Transcripts.Guide.StartTitle" xml:space="preserve"><value>4. Start, watch, and stop</value></data>
+  <data name="Transcripts.Guide.Start" xml:space="preserve"><value>Review the displayed credit price and disclosures, then press Start subtitles. Audio from the selected tab keeps playing while captions appear over the page. You can close the extension popup while watching. Reopen it and press Stop subtitles when finished. A full-page navigation stops capture; start again on the new page.</value></data>
+  <data name="Transcripts.Guide.LibraryTitle" xml:space="preserve"><value>5. Revisit your transcripts</value></data>
+  <data name="Transcripts.Guide.Library" xml:space="preserve"><value>Choose View saved transcripts in the extension or open Transcripts on this site. Use the same account and learning language you selected when saving. Open a transcript to read it, rename it, or delete it. Stop an active session before deleting its transcript. This library can also contain saved Speaking conversations.</value></data>
+  <data name="Transcripts.Guide.CreditsTitle" xml:space="preserve"><value>Credits and availability</value></data>
+  <data name="Transcripts.Guide.Credits" xml:space="preserve"><value>Use the live price and balance shown in the extension before starting; prices can differ by mode and saving options. Provider-reported audio usage consumes credits even when captions are interrupted or inaccurate. If credits or service availability prevent starting, follow the message in the extension. A service budget limit may show a reset time.</value></data>
+  <data name="Transcripts.Guide.PrivacyTitle" xml:space="preserve"><value>What is processed and saved?</value></data>
+  <data name="Transcripts.Guide.Privacy" xml:space="preserve"><value>Starting subtitles sends the selected tab’s audio through GlobeGlotter to the providers needed for your mode: ElevenLabs for speech recognition, Cloudflare for Budget translation, and OpenAI for Best translation. GlobeGlotter does not store tab audio. Optional saved transcripts stay in your private account until you delete the transcript or account. Providers may retain service logs under their policies.</value></data>
+  <data name="Transcripts.Guide.TroubleTitle" xml:space="preserve"><value>Troubleshooting</value></data>
+  <data name="Transcripts.Guide.Trouble" xml:space="preserve"><value>No captions? Check that the selected tab is playing speech, that you are on a regular web page rather than a Chrome internal page, and that the extension shows an active session. Reopen it to check connection, credit, or service messages. If speech is detected incorrectly, try the spoken language hint. After navigation or a stopped connection, start a new session.</value></data>
+  <data name="Transcripts.Guide.Missing" xml:space="preserve"><value>Missing transcript? Check that saving was enabled before that session, that you are signed in to the same account, and that the site’s learning language matches the quiz language chosen in the extension. Sessions started with saving off do not appear retroactively.</value></data>
+  <data name="Transcripts.Guide.Accuracy" xml:space="preserve"><value>Captions and translations are AI-generated and can be wrong. Use the original audio to check important details.</value></data>
+  <data name="Transcripts.Guide.Back" xml:space="preserve"><value>Open transcript library</value></data>
+  <data name="Client.MoveQuizFailed" xml:space="preserve"><value>クイズを移動できませんでした。</value></data>
+  <data name="Guest.Sample" xml:space="preserve"><value>サンプル教材です。変更を保存せずに練習できます。</value></data>
+  <data name="Guest.Library" xml:space="preserve"><value>マイライブラリ</value></data>
+  <data name="Guest.Create" xml:space="preserve"><value>ログインして自分の教材を作成</value></data>
+  <data name="Layout.Skip" xml:space="preserve"><value>本文へ移動</value></data>
+  <data name="Layout.Speaking" xml:space="preserve"><value>会話練習</value></data>
+  <data name="AppSettings.Dark" xml:space="preserve"><value>ダークモード</value></data>
+  <data name="AppSettings.Light" xml:space="preserve"><value>ライトモード</value></data>
+  <data name="Home.FreestyleTitle" xml:space="preserve"><value>Freestyle で好きなテーマを学ぼう</value></data>
+  <data name="Speech.SignIn" xml:space="preserve"><value>ログインして ElevenLabs の音声を使用</value></data>
+  <data name="Common.PageLabel" xml:space="preserve"><value>ページ</value></data>
+  <data name="Common.NoMatches" xml:space="preserve"><value>一致する項目がありません</value></data>
+  <data name="Error.NotFound" xml:space="preserve"><value>ページが見つかりません</value></data>
+  <data name="Quiz.Prompt" xml:space="preserve"><value>問題</value></data>
+  <data name="Quiz.Prompts" xml:space="preserve"><value>問題</value></data>
+  <data name="Quiz.PromptLower" xml:space="preserve"><value>問題</value></data>
+  <data name="Quiz.PromptsLower" xml:space="preserve"><value>問題</value></data>
+  <data name="Quiz.NewPrompt" xml:space="preserve"><value>上に問題と答えを追加して始めましょう。</value></data>
+  <data name="Quiz.PromptExample" xml:space="preserve"><value>太陽に最も近い惑星は？</value></data>
+  <data name="Quiz.AnswerExample" xml:space="preserve"><value>水星</value></data>
+  <data name="Quiz.AddItem" xml:space="preserve"><value>項目を追加</value></data>
+  <data name="Quiz.Moved" xml:space="preserve"><value>クイズを移動しました</value></data>
+  <data name="Quiz.Move" xml:space="preserve"><value>移動</value></data>
+  <data name="Quiz.CollectionRemoval" xml:space="preserve"><value>このコレクションのクイズは最上位に移動します。</value></data>
+  <data name="Quiz.ImageInfo" xml:space="preserve"><value>8 MB までの画像からテキストを抽出します。画像は AI 処理用に送信され、クレジットを消費します。</value></data>
+  <data name="Quiz.Image" xml:space="preserve"><value>画像</value></data>
+  <data name="Quiz.ImageSize" xml:space="preserve"><value>小さい画像を選んでください。</value></data>
+  <data name="Quiz.ImageText" xml:space="preserve"><value>抽出したテキスト</value></data>
+  <data name="Quiz.Extract" xml:space="preserve"><value>テキストを抽出</value></data>
+  <data name="Anki.Added" xml:space="preserve"><value>Anki に追加しました</value></data>
+  <data name="Quiz.ContentChanged" xml:space="preserve"><value>学習内容が変更されました。クイズを開き直してください。</value></data>
+  <data name="Quiz.MoveNamed" xml:space="preserve"><value>{0} を移動</value></data>
+  <data name="Import.Bytes" xml:space="preserve"><value>{0} / {1} バイト</value></data>
+  <data name="Import.One" xml:space="preserve"><value>クイズを {0} 件インポートしました</value></data>
+  <data name="Import.Many" xml:space="preserve"><value>クイズを {0} 件インポートしました</value></data>
+  <data name="Import.ReviewRepair" xml:space="preserve"><value>インポートする前に AI の修正内容を確認してください。</value></data>
+  <data name="Import.Review" xml:space="preserve"><value>インポート前に更新内容を確認してください。</value></data>
+  <data name="Import.Repaired" xml:space="preserve"><value>形式を無料で修正しました。更新した JSON を確認してください。</value></data>
+  <data name="Import.Edits" xml:space="preserve"><value>編集は保持されました。更新した JSON をもう一度プレビューしてください。</value></data>
+  <data name="Import.EditsPaid" xml:space="preserve"><value>編集は保持されました。破棄した AI 修正にもクレジットが使用された可能性があります。</value></data>
+  <data name="Import.RepairTimeout" xml:space="preserve"><value>修正がタイムアウトしました。再試行の前にクレジット使用量を確認してください。</value></data>
+  <data name="Import.Timeout" xml:space="preserve"><value>プレビューがタイムアウトしました。再試行してください。</value></data>
+  <data name="Import.Unknown" xml:space="preserve"><value>インポート結果が不明です。再試行の前にライブラリを確認してください。</value></data>
+  <data name="Anki.Focus" xml:space="preserve"><value>集中モード</value></data>
+  <data name="Anki.Empty" xml:space="preserve"><value>Anki コレクションは空です</value></data>
+  <data name="Anki.EmptyHint" xml:space="preserve"><value>クイズまたは個別の項目を選んで間隔を空けた復習を始めましょう。</value></data>
+  <data name="Anki.Updated" xml:space="preserve"><value>Anki を更新しました</value></data>
+  <data name="Anki.Unlinked" xml:space="preserve"><value>クイズを Anki から削除しました。</value></data>
+  <data name="Anki.Linked" xml:space="preserve"><value>クイズを Anki に追加しました。</value></data>
+  <data name="Anki.Sentences" xml:space="preserve"><value>例文を含める</value></data>
+  <data name="Anki.LinkHelp" xml:space="preserve"><value>リンクしたクイズには今後の追加項目も含まれます。下で個別に選択することもできます。</value></data>
+  <data name="Anki.Limit" xml:space="preserve"><value>さらに選択する前に {0} 件の変更を保存してください。</value></data>
+  <data name="Anki.Save" xml:space="preserve"><value>変更を保存</value></data>
+  <data name="Anki.SaveOne" xml:space="preserve"><value>{0} 件の変更を保存</value></data>
+  <data name="Anki.SaveMany" xml:space="preserve"><value>{0} 件の変更を保存</value></data>
+  <data name="Anki.Quizzes" xml:space="preserve"><value>追加したクイズ</value></data>
+  <data name="Anki.Remove" xml:space="preserve"><value>Anki から {0} を削除</value></data>
+  <data name="Anki.AddedCount" xml:space="preserve"><value>Anki に追加 · {0} 件</value></data>
+  <data name="Anki.RemovedCount" xml:space="preserve"><value>Anki から削除 · {0} 件</value></data>
+  <data name="Anki.AddedOne" xml:space="preserve"><value>Anki に 1 件追加しました。</value></data>
+  <data name="Anki.RemovedOne" xml:space="preserve"><value>Anki から 1 件削除しました。</value></data>
+  <data name="Common.Refresh" xml:space="preserve"><value>更新</value></data>
+  <data name="Anki.Changed" xml:space="preserve"><value>学習内容が変更されました。</value></data>
+  <data name="Anki.Update" xml:space="preserve"><value>復習を更新</value></data>
+  <data name="Anki.Today" xml:space="preserve"><value>この方向の今日の学習</value></data>
+  <data name="Anki.Due" xml:space="preserve"><value>復習待ち {0} 枚</value></data>
+  <data name="Anki.New" xml:space="preserve"><value>新規 {0} 枚</value></data>
+  <data name="Anki.DoneToday" xml:space="preserve"><value>今日の復習 {0} 枚</value></data>
+  <data name="Anki.Retention" xml:space="preserve"><value>定着率 {0}%</value></data>
+  <data name="Anki.NoCards" xml:space="preserve"><value>この方向のカードはありません</value></data>
+  <data name="Anki.Done" xml:space="preserve"><value>今の復習は完了です</value></data>
+  <data name="Anki.NextDue" xml:space="preserve"><value>次のカードの復習は {0} です</value></data>
+  <data name="Anki.NoneDue" xml:space="preserve"><value>この方向で復習待ちのカードはありません。</value></data>
+  <data name="Anki.Stats" xml:space="preserve"><value>復習統計</value></data>
+  <data name="Anki.Total" xml:space="preserve"><value>カード {0} 枚</value></data>
+  <data name="Anki.Learning" xml:space="preserve"><value>学習中 {0} 枚</value></data>
+  <data name="Anki.Month" xml:space="preserve"><value>過去 30 日間の復習 {0} 回</value></data>
+  <data name="Anki.Activity" xml:space="preserve"><value>復習履歴</value></data>
+  <data name="Anki.Forecast" xml:space="preserve"><value>復習予定</value></data>
+  <data name="Anki.Retry" xml:space="preserve"><value>最初の評価を再送</value></data>
+  <data name="Anki.CardChanged" xml:space="preserve"><value>カードが変更されました。続けるにはセッションを再読み込みしてください。</value></data>
+  <data name="Quiz.ImageType" xml:space="preserve"><value>PNG または JPEG 画像を選んでください。</value></data>
+  <data name="Payments.InvalidLink" xml:space="preserve"><value>決済ページを開けませんでした。もう一度お試しください。</value></data>
+  <data name="Usage.HistoryDeleted" xml:space="preserve"><value>練習履歴を削除しました</value></data>
+  <data name="Assistant.HelpfulQuestion" xml:space="preserve"><value>役に立ちましたか？</value></data>
+  <data name="Assistant.Reason.helpful" xml:space="preserve"><value>役に立った</value></data>
+  <data name="Assistant.NotHelpful" xml:space="preserve"><value>役に立たなかった</value></data>
+  <data name="Assistant.Thanks" xml:space="preserve"><value>ご意見ありがとうございます。</value></data>
+  <data name="Assistant.OptionalDetails" xml:space="preserve"><value>詳細（任意）</value></data>
+  <data name="Assistant.Clear" xml:space="preserve"><value>クリア</value></data>
+  <data name="Assistant.OpenQuiz" xml:space="preserve"><value>クイズを開く</value></data>
+  <data name="Assistant.Applied" xml:space="preserve"><value>適用済み</value></data>
+  <data name="Assistant.Rejected" xml:space="preserve"><value>却下済み</value></data>
+  <data name="Assistant.Apply" xml:space="preserve"><value>適用</value></data>
+  <data name="Assistant.Reject" xml:space="preserve"><value>却下</value></data>
+  <data name="Assistant.Rename" xml:space="preserve"><value>チャット名を変更</value></data>
+  <data name="Assistant.ChatName" xml:space="preserve"><value>チャット名</value></data>
+  <data name="Assistant.DeleteConfirm" xml:space="preserve"><value>「{0}」とすべてのメッセージを削除しますか？</value></data>
+  <data name="Assistant.FromConversation" xml:space="preserve"><value>この会話練習をもとにクイズを作ってください。</value></data>
+  <data name="Assistant.SpeakingContext" xml:space="preserve"><value>現在の会話練習</value></data>
+  <data name="Assistant.QuizSelected" xml:space="preserve"><value>クイズを「{0}」に設定しました。</value></data>
+  <data name="Assistant.Reading" xml:space="preserve"><value>「{0}」を読んでいます。</value></data>
+  <data name="Assistant.Vocabulary" xml:space="preserve"><value>このテキストから役立つ単語を追加してください</value></data>
+  <data name="Assistant.Reason.correct" xml:space="preserve"><value>正しい</value></data>
+  <data name="Assistant.Reason.clear" xml:space="preserve"><value>わかりやすい</value></data>
+  <data name="Assistant.Reason.saved_time" xml:space="preserve"><value>時間を節約できた</value></data>
+  <data name="Assistant.Reason.tool_worked" xml:space="preserve"><value>操作が成功した</value></data>
+  <data name="Assistant.Reason.other" xml:space="preserve"><value>その他</value></data>
+  <data name="Assistant.Reason.incorrect" xml:space="preserve"><value>誤りがある</value></data>
+  <data name="Assistant.Reason.irrelevant" xml:space="preserve"><value>関連性がない</value></data>
+  <data name="Assistant.Reason.confusing" xml:space="preserve"><value>わかりにくい</value></data>
+  <data name="Assistant.Reason.too_slow" xml:space="preserve"><value>遅すぎる</value></data>
+  <data name="Assistant.Reason.tool_failed" xml:space="preserve"><value>操作に失敗した</value></data>
+  <data name="Assistant.Reason.unsafe_or_inappropriate" xml:space="preserve"><value>不適切</value></data>
+  <data name="Assistant.UsingConversation" xml:space="preserve"><value>現在の会話を使用しています。共有したテキストはこのチャットに残ります。</value></data>
+  <data name="Assistant.ConversationEnded" xml:space="preserve"><value>会話が終了しました。共有したテキストはこのチャットに残ります。</value></data>
+  <data name="Assistant.ContextFailed" xml:space="preserve"><value>チャットのコンテキストを保存できませんでした。</value></data>
+  <data name="Assistant.Unavailable" xml:space="preserve"><value>この会話は利用できなくなりました。文字起こしを選ぶか、添付せずに送信してください。</value></data>
+  <data name="Assistant.QuizCreated" xml:space="preserve"><value>クイズを作成しました。</value></data>
+  <data name="Legal.LocalPreview" xml:space="preserve"><value>ローカルプレビューです。連絡先情報は設定されていません。</value></data>
+  <data name="Legal.NoContact" xml:space="preserve"><value>連絡先未設定</value></data>
+  <data name="Admin.Captures" xml:space="preserve"><value>翻訳キャプチャ</value></data>
+  <data name="Admin.CapturesHelp" xml:space="preserve"><value>自分の最新のキャプチャをダウンロードするか、セッション ID を入力してください。</value></data>
+  <data name="Admin.SessionId" xml:space="preserve"><value>セッション ID</value></data>
+  <data name="Admin.LatestCapture" xml:space="preserve"><value>最新のキャプチャ</value></data>
+  <data name="Admin.DownloadJson" xml:space="preserve"><value>JSON をダウンロード</value></data>
+  <data name="Admin.Granted" xml:space="preserve"><value>クレジットの付与を記録しました</value></data>
+  <data name="Admin.CreditsIntro" xml:space="preserve"><value>アカウント残高、付与、予約、使用状況。</value></data>
+  <data name="Admin.DownloadLatest" xml:space="preserve"><value>最新の Scribe キャプチャをダウンロード</value></data>
+  <data name="Admin.SearchUsers" xml:space="preserve"><value>メールアドレスでユーザーを検索</value></data>
+  <data name="Admin.Users" xml:space="preserve"><value>ユーザー</value></data>
+  <data name="Admin.User" xml:space="preserve"><value>ユーザー</value></data>
+  <data name="Admin.Balance" xml:space="preserve"><value>残高</value></data>
+  <data name="Admin.Available" xml:space="preserve"><value>利用可能</value></data>
+  <data name="Admin.Trial" xml:space="preserve"><value>トライアル</value></data>
+  <data name="Admin.CreditSummary" xml:space="preserve"><value>利用可能 {0} · 予約済み {1}</value></data>
+  <data name="Admin.GrantCredits" xml:space="preserve"><value>付与するクレジット</value></data>
+  <data name="Admin.GrantReason" xml:space="preserve"><value>付与の理由</value></data>
+  <data name="Admin.Grant" xml:space="preserve"><value>付与</value></data>
+  <data name="Admin.Empty" xml:space="preserve"><value>該当する記録はありません。</value></data>
+  <data name="Admin.Transactions" xml:space="preserve"><value>最近の取引</value></data>
+  <data name="Admin.When" xml:space="preserve"><value>日時</value></data>
+  <data name="Admin.Type" xml:space="preserve"><value>種類</value></data>
+  <data name="Admin.Feature" xml:space="preserve"><value>機能</value></data>
+  <data name="Admin.Credits" xml:space="preserve"><value>クレジット</value></data>
+  <data name="Admin.Tokens" xml:space="preserve"><value>トークン</value></data>
+  <data name="Admin.Note" xml:space="preserve"><value>メモ</value></data>
+  <data name="Admin.Pricing" xml:space="preserve"><value>適用中の利用料金</value></data>
+  <data name="Admin.TokenFeatures" xml:space="preserve"><value>トークン単位の機能</value></data>
+  <data name="Admin.Multipliers" xml:space="preserve"><value>モデル別の倍率</value></data>
+  <data name="Admin.Subtitles" xml:space="preserve"><value>字幕</value></data>
+  <data name="Admin.Service" xml:space="preserve"><value>サービス</value></data>
+  <data name="Admin.Code" xml:space="preserve"><value>コード</value></data>
+  <data name="Admin.Rate" xml:space="preserve"><value>単価</value></data>
+  <data name="Admin.Source" xml:space="preserve"><value>出典</value></data>
+  <data name="Admin.Provider" xml:space="preserve"><value>プロバイダー</value></data>
+  <data name="Admin.Model" xml:space="preserve"><value>モデル</value></data>
+  <data name="Admin.Operation" xml:space="preserve"><value>操作</value></data>
+  <data name="Admin.GameHelp" xml:space="preserve"><value>プロバイダーの推定費用（米ドル）。ゲームで学習用クレジットは消費されません。</value></data>
+  <data name="Admin.SpeakingHelp" xml:space="preserve"><value>スウェーデンクローナでの見積もりは請求クレジットとは別です。リスニング時間には送信された無音部分も含まれます。</value></data>
+  <data name="Admin.OpenGame" xml:space="preserve"><value>ゲームを開く</value></data>
+  <data name="Admin.From" xml:space="preserve"><value>開始</value></data>
+  <data name="Admin.To" xml:space="preserve"><value>終了</value></data>
+  <data name="Admin.Filter" xml:space="preserve"><value>絞り込む</value></data>
+  <data name="Admin.Reset" xml:space="preserve"><value>リセット</value></data>
+  <data name="Admin.Calls" xml:space="preserve"><value>呼び出し</value></data>
+  <data name="Admin.Unpriced" xml:space="preserve"><value>価格未設定</value></data>
+  <data name="Admin.Pending" xml:space="preserve"><value>処理中</value></data>
+  <data name="Admin.EstimatedUsd" xml:space="preserve"><value>推定額（USD）</value></data>
+  <data name="Admin.EstimatedSek" xml:space="preserve"><value>推定額（SEK）</value></data>
+  <data name="Admin.SavedSek" xml:space="preserve"><value>節約額（SEK）</value></data>
+  <data name="Admin.TokenCalls" xml:space="preserve"><value>トークン利用回数</value></data>
+  <data name="Admin.Audio" xml:space="preserve"><value>音声（秒）</value></data>
+  <data name="Admin.Characters" xml:space="preserve"><value>文字数</value></data>
+  <data name="Admin.Input" xml:space="preserve"><value>入力</value></data>
+  <data name="Admin.Output" xml:space="preserve"><value>出力</value></data>
+  <data name="Admin.Other" xml:space="preserve"><value>その他</value></data>
+  <data name="Admin.TotalTokens" xml:space="preserve"><value>合計トークン</value></data>
+  <data name="Admin.Time" xml:space="preserve"><value>時刻（UTC）</value></data>
+  <data name="Admin.Session" xml:space="preserve"><value>セッション</value></data>
+  <data name="Admin.Endpoint" xml:space="preserve"><value>エンドポイント</value></data>
+  <data name="Admin.Tier" xml:space="preserve"><value>階層</value></data>
+  <data name="Admin.Outcome" xml:space="preserve"><value>結果</value></data>
+  <data name="Admin.Cached" xml:space="preserve"><value>キャッシュ済み</value></data>
+  <data name="Admin.CacheWrites" xml:space="preserve"><value>キャッシュ書き込み</value></data>
+  <data name="Admin.Measurement" xml:space="preserve"><value>測定</value></data>
+  <data name="Admin.Status" xml:space="preserve"><value>状態</value></data>
+  <data name="Admin.Breakdown" xml:space="preserve"><value>プロバイダー、モデル、操作別</value></data>
+  <data name="Admin.RecentCalls" xml:space="preserve"><value>最近の呼び出し</value></data>
+  <data name="Admin.TotalHelp" xml:space="preserve"><value>合計には条件に一致するすべてのイベントが含まれます。セッションを選ぶと呼び出しを確認できます。</value></data>
+  <data name="Admin.SessionCount" xml:space="preserve"><value>{0} セッション</value></data>
+  <data name="Admin.Active" xml:space="preserve"><value>利用時間（秒）</value></data>
+  <data name="Admin.Latest" xml:space="preserve"><value>最新（UTC）</value></data>
+  <data name="Avatar.Failed" xml:space="preserve"><value>会話画面を読み込めませんでした。再読み込みしてください。</value></data>
+  <data name="Avatar.CloseSettings" xml:space="preserve"><value>会話設定を閉じる</value></data>
+  <data name="Avatar.OpenSettings" xml:space="preserve"><value>会話設定を開く</value></data>
+  <data name="Avatar.Close" xml:space="preserve"><value>設定を閉じる</value></data>
+  <data name="Avatar.Open" xml:space="preserve"><value>設定を開く</value></data>
+  <data name="Avatar.Canvas" xml:space="preserve"><value>アニメーションの会話相手</value></data>
+  <data name="Avatar.PartnerName" xml:space="preserve"><value>会話相手のアニメーション、{0}</value></data>
+  <data name="Avatar.PartnerAi" xml:space="preserve"><value>AI 会話パートナー</value></data>
+  <data name="Avatar.Preparing" xml:space="preserve"><value>準備中</value></data>
+  <data name="Avatar.PreparePartner" xml:space="preserve"><value>会話相手を準備中…</value></data>
+  <data name="Avatar.PreparingName" xml:space="preserve"><value>{0} を準備中…</value></data>
+  <data name="Avatar.Chat" xml:space="preserve"><value>会話チャット</value></data>
+  <data name="Avatar.ExpandChat" xml:space="preserve"><value>チャットを展開</value></data>
+  <data name="Avatar.MinimizeChat" xml:space="preserve"><value>チャットを最小化</value></data>
+  <data name="Avatar.Conversation" xml:space="preserve"><value>会話</value></data>
+  <data name="Avatar.NewMessages" xml:space="preserve"><value>新着メッセージ</value></data>
+  <data name="Avatar.Clear" xml:space="preserve"><value>表示を消去</value></data>
+  <data name="Avatar.ClearHelp" xml:space="preserve"><value>会話の流れを残して表示だけ消去</value></data>
+  <data name="Avatar.Messages" xml:space="preserve"><value>会話メッセージ</value></data>
+  <data name="Avatar.Empty" xml:space="preserve"><value>ここに会話が表示されます。</value></data>
+  <data name="Avatar.CouldSay" xml:space="preserve"><value>こんな言い方もできます</value></data>
+  <data name="Avatar.Resize" xml:space="preserve"><value>チャットのサイズを変更</value></data>
+  <data name="Avatar.ResizeHelp" xml:space="preserve"><value>ドラッグまたは矢印キーでサイズ変更</value></data>
+  <data name="Avatar.MoveChat" xml:space="preserve"><value>チャットを移動</value></data>
+  <data name="Avatar.MoveHelp" xml:space="preserve"><value>ドラッグまたは矢印キーで移動</value></data>
+  <data name="Avatar.Hold" xml:space="preserve"><value>長押しで録音</value></data>
+  <data name="Avatar.HandsFree" xml:space="preserve"><value>ハンズフリー会話</value></data>
+  <data name="Avatar.StartHandsFree" xml:space="preserve"><value>ハンズフリーを開始</value></data>
+  <data name="Avatar.PauseHandsFree" xml:space="preserve"><value>ハンズフリーを一時停止</value></data>
+  <data name="Avatar.RestartHandsFree" xml:space="preserve"><value>ハンズフリーを再開</value></data>
+  <data name="Avatar.Release" xml:space="preserve"><value>離して送信</value></data>
+  <data name="Avatar.StartOver" xml:space="preserve"><value>最初から</value></data>
+  <data name="Avatar.Settings" xml:space="preserve"><value>会話設定</value></data>
+  <data name="Avatar.Quality" xml:space="preserve"><value>画質</value></data>
+  <data name="Avatar.Auto" xml:space="preserve"><value>自動</value></data>
+  <data name="Avatar.High" xml:space="preserve"><value>高</value></data>
+  <data name="Avatar.Low" xml:space="preserve"><value>低</value></data>
+  <data name="Avatar.QualityHelp" xml:space="preserve"><value>自動では会話相手が鮮明に見えるように、まず背景の効果を簡略化します。</value></data>
+  <data name="Avatar.Partner" xml:space="preserve"><value>会話相手</value></data>
+  <data name="Avatar.Male" xml:space="preserve"><value>男性の声</value></data>
+  <data name="Avatar.Female" xml:space="preserve"><value>女性の声</value></data>
+  <data name="Avatar.ChoosePartner" xml:space="preserve"><value>相手を選び、マイクボタンを長押しして話してください。</value></data>
+  <data name="Avatar.Level" xml:space="preserve"><value>言語レベル</value></data>
+  <data name="Avatar.LevelA" xml:space="preserve"><value>A · 簡単な単語と短い文</value></data>
+  <data name="Avatar.LevelB" xml:space="preserve"><value>B · 少し詳しい日常会話</value></data>
+  <data name="Avatar.LevelC" xml:space="preserve"><value>C · 自然な会話</value></data>
+  <data name="Avatar.LevelHelp" xml:space="preserve"><value>A と B では返答を簡単にし、C では通常の会話スタイルを保ちます。次の発話から有効です。</value></data>
+  <data name="Avatar.Purpose" xml:space="preserve"><value>今日は何をしますか？</value></data>
+  <data name="Avatar.JustTalk" xml:space="preserve"><value>自由に会話する</value></data>
+  <data name="Avatar.QuizHelp" xml:space="preserve"><value>クイズの単語や文を自然な会話で練習しましょう。採点はありません。</value></data>
+  <data name="Avatar.Practice" xml:space="preserve"><value>何を練習しますか？</value></data>
+  <data name="Avatar.PracticeSample" xml:space="preserve"><value>コーヒーの注文、就職面接の準備、過去形で週末の出来事を話す練習など。</value></data>
+  <data name="Avatar.PracticeHelp" xml:space="preserve"><value>任意で練習する話題や場面、スキルを入力してください。変更すると新しい会話が始まります。</value></data>
+  <data name="Avatar.Language" xml:space="preserve"><value>相手は学習中の言語を使います。</value></data>
+  <data name="Avatar.Voice" xml:space="preserve"><value>学習言語に合った音声です。</value></data>
+  <data name="Avatar.TalkMode" xml:space="preserve"><value>どのように話しますか？</value></data>
+  <data name="Avatar.Push" xml:space="preserve"><value>押して話す</value></data>
+  <data name="Avatar.PushHelp" xml:space="preserve"><value>話す間はボタンを長押し</value></data>
+  <data name="Avatar.Free" xml:space="preserve"><value>ハンズフリー</value></data>
+  <data name="Avatar.FreeHelp" xml:space="preserve"><value>自然に話し、いつでも割り込み可能</value></data>
+  <data name="Avatar.Help" xml:space="preserve"><value>会話のサポート</value></data>
+  <data name="Avatar.English" xml:space="preserve"><value>英訳</value></data>
+  <data name="Avatar.Understand" xml:space="preserve"><value>相手の返答を理解する</value></data>
+  <data name="Avatar.Suggestions" xml:space="preserve"><value>回答例</value></data>
+  <data name="Avatar.SuggestionHelp" xml:space="preserve"><value>次に話す内容のヒント</value></data>
+  <data name="Avatar.NextReply" xml:space="preserve"><value>次の返答から有効です。</value></data>
+  <data name="Avatar.AutoSave" xml:space="preserve"><value>会話を自動保存</value></data>
+  <data name="Avatar.AutoSaveHelp" xml:space="preserve"><value>発話を文字起こしライブラリに保存します。未保存の会話は操作がないまま8時間経過するか、サーバーが再起動すると失われます。</value></data>
+  <data name="Avatar.Ask" xml:space="preserve"><value>アシスタントに聞く</value></data>
+  <data name="Avatar.MakeQuiz" xml:space="preserve"><value>クイズを作成</value></data>
+  <data name="Avatar.Save" xml:space="preserve"><value>文字起こしを保存</value></data>
+  <data name="Avatar.Update" xml:space="preserve"><value>文字起こしを更新</value></data>
+  <data name="Avatar.Saved" xml:space="preserve"><value>文字起こしを保存しました</value></data>
+  <data name="Avatar.OpenTranscript" xml:space="preserve"><value>文字起こしを開く</value></data>
+  <data name="Avatar.New" xml:space="preserve"><value>新しい会話</value></data>
+  <data name="Avatar.SavePrompt" xml:space="preserve"><value>会話を保存しますか？</value></data>
+  <data name="Avatar.SavePromptHelp" xml:space="preserve"><value>未保存の発話があります。続行する前に文字起こしとして保存してください。</value></data>
+  <data name="Avatar.Discard" xml:space="preserve"><value>未保存の発話を破棄</value></data>
+  <data name="Avatar.Suppressed" xml:space="preserve"><value>削除後に自動保存が一時停止しました。保存すると再開します。</value></data>
+  <data name="Avatar.Unsaved" xml:space="preserve"><value>未保存の発話 {0} 件</value></data>
+  <data name="Avatar.UsageEmpty" xml:space="preserve"><value>現在のセッション · 0 クレジット</value></data>
+  <data name="Avatar.Attribution" xml:space="preserve"><value>キャラクターのクレジット</value></data>
+  <data name="Avatar.Ready" xml:space="preserve"><value>準備完了</value></data>
+  <data name="Avatar.Connecting" xml:space="preserve"><value>接続中</value></data>
+  <data name="Avatar.Reconnecting" xml:space="preserve"><value>再接続中</value></data>
+  <data name="Avatar.Listening" xml:space="preserve"><value>聞き取り中</value></data>
+  <data name="Avatar.Thinking" xml:space="preserve"><value>考え中</value></data>
+  <data name="Avatar.Speaking" xml:space="preserve"><value>発話中</value></data>
+  <data name="Avatar.Muted" xml:space="preserve"><value>マイクはミュート中</value></data>
+  <data name="Avatar.YourTurn" xml:space="preserve"><value>あなたの番です</value></data>
+  <data name="Avatar.You" xml:space="preserve"><value>あなた</value></data>
+  <data name="Avatar.LoadFailed" xml:space="preserve"><value>読み込み失敗</value></data>
+  <data name="Avatar.LoadFailedName" xml:space="preserve"><value>{0} を読み込めませんでした。別の相手を選ぶか、再読み込みしてください。</value></data>
+  <data name="Avatar.Practicing" xml:space="preserve"><value>{0} を練習中</value></data>
+  <data name="Avatar.SelectLanguage" xml:space="preserve"><value>サイドバーで学習言語を選んでください。</value></data>
+  <data name="Avatar.SelectToStart" xml:space="preserve"><value>会話を始めるにはサイドバーで学習言語を選んでください。</value></data>
+  <data name="Avatar.Unavailable" xml:space="preserve"><value>会話を始めるには音声サービスの設定が必要です。</value></data>
+  <data name="Avatar.Native" xml:space="preserve"><value>{0} · ネイティブ音声</value></data>
+  <data name="Avatar.Multilingual" xml:space="preserve"><value>{0} · 多言語音声</value></data>
+  <data name="Avatar.Usage" xml:space="preserve"><value>現在のセッション · {0} クレジット · 聞き取り {1} / 返答 {2} / 音声 {3}</value></data>
+  <data name="Avatar.RequestFailed" xml:space="preserve"><value>音声リクエストに失敗しました。再試行してください。</value></data>
+  <data name="Avatar.Timeout" xml:space="preserve"><value>音声接続がタイムアウトしました。再試行してください。</value></data>
+  <data name="Avatar.NewReady" xml:space="preserve"><value>新しい会話の準備ができました。保存済みの文字起こしは残ります。</value></data>
+  <data name="Avatar.Lost" xml:space="preserve"><value>接続が切れました。再接続しています。最初からやり直すには会話ボタンを使います。中断した音声は再生されません。</value></data>
+  <data name="Avatar.Slow" xml:space="preserve"><value>音声の接続に時間がかかっています。もう一度マイクを試してください。</value></data>
+  <data name="Avatar.Restored" xml:space="preserve"><value>接続が復旧しました。会話ボタンを押して中断した発話を繰り返してください。</value></data>
+  <data name="Avatar.Inactive" xml:space="preserve"><value>操作がなかったため会話が終了しました。いつでも再開できます。</value></data>
+  <data name="Avatar.AllowMicrophone" xml:space="preserve"><value>会話を始めるにはマイクへのアクセスを許可してください。</value></data>
+  <data name="Avatar.MicrophoneFailed" xml:space="preserve"><value>マイクが応答しません。再試行してください。</value></data>
+  <data name="Avatar.MaleVoice" xml:space="preserve"><value>学習言語に合った男性の声です。</value></data>
+  <data name="Avatar.FemaleVoice" xml:space="preserve"><value>学習言語に合った女性の声です。</value></data>
+  <data name="Avatar.InvalidMessage" xml:space="preserve"><value>音声接続の応答が無効でした。もう一度開始してください。</value></data>
+  <data name="Avatar.Busy" xml:space="preserve"><value>混雑のため、一時停止した会話の枠を他の学習者に譲りました。続けるには再開してください。</value></data>
+  <data name="Avatar.Ended" xml:space="preserve"><value>会話が終了しました。いつでも再開できます。</value></data>
+  <data name="Avatar.PlaybackFailed" xml:space="preserve"><value>音声の再生に失敗しました。再開してください。</value></data>
+  <data name="Avatar.ReconnectFailed" xml:space="preserve"><value>再接続できません。マイクはオフです。接続が戻ったら新しい会話を始めてください。</value></data>
+  <data name="Quiz.Backspace" xml:space="preserve"><value>バックスペース</value></data>
+  <data name="Anki.Saving" xml:space="preserve"><value>変更を保存しています…</value></data>
+  <data name="Anki.DiscardChanges" xml:space="preserve"><value>Ankiを終了し、保存していない変更を破棄しますか？</value></data>
+</root>

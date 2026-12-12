@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.Playwright;
 using Xunit;
 using static Microsoft.Playwright.Assertions;
@@ -12,33 +13,55 @@ public sealed partial class PortfolioJourneys
     {
         await SetupChatRaceAsync(route => FulfillHistoryAsync(route, "History"));
         await Page.EvaluateAsync("window.learningNavigationSentinel = 'same-document'");
-        var version = 0;
-        await Page.RouteAsync("**/Quizzes", async route =>
+        var version = 1;
+        var id = Guid.NewGuid();
+        await Page.RouteAsync("**/api/web/quizzes", async route =>
         {
-            if (!route.Request.Headers.ContainsKey("x-learning-refresh")) { await route.ContinueAsync(); return; }
-            await route.FulfillAsync(new RouteFulfillOptions
+            if (version == 3)
             {
-                ContentType = "text/html",
-                Body = $"<div data-learning-screen data-learning-controller='quiz'><section data-quiz-library><article data-quiz-card>Quiz version {version}</article><form><input name='draft' aria-label='Draft name'></form></section></div>"
+                await route.FulfillAsync(new() { Status = 503, ContentType = "application/problem+json",
+                    Body = """{"detail":"The library could not refresh."}""" });
+                return;
+            }
+            await route.FulfillAsync(new()
+            {
+                ContentType = "application/json",
+                Body = JsonSerializer.Serialize(new
+                {
+                    quizzes = new[] { new { id, name = $"Quiz version {version}", sourceLanguage = "English",
+                        targetLanguage = "Polish", createdAt = DateTime.UtcNow, collectionId = (Guid?)null } },
+                    wordCounts = new Dictionary<Guid, int> { [id] = 0 },
+                    collections = Array.Empty<object>(),
+                    importPrompt = "Instructions",
+                }),
             });
         });
-        // The runtime contract is covered by AssistantLearningManagementTests; drive its committed event here.
-        version = 1;
+
+        await OpenRaceAssistantAsync();
         await LearningChangeAsync("created");
-        await Expect(Page.Locator("[data-quiz-card]")).ToHaveTextAsync("Quiz version 1");
-        Assert.Equal("same-document", await Page.EvaluateAsync<string>("window.learningNavigationSentinel"));
-        Assert.True(await Page.Locator("[data-assistant-panel]").CountAsync() > 0);
-        await Page.GetByLabel("Draft name").FillAsync("Do not discard");
+        var card = Page.Locator("article[draggable] h3");
+        await Expect(card).ToHaveTextAsync("Quiz version 1");
+        await Expect(Page.Locator("[data-assistant-panel]")).ToBeVisibleAsync();
+        await Page.Keyboard.PressAsync("Escape");
+        await Page.GetByRole(AriaRole.Button, new() { Name = "New Quiz", Exact = true }).ClickAsync();
+        var draft = Page.GetByLabel("Quiz Name", new() { Exact = true });
+        await draft.FillAsync("Do not discard");
         version = 2;
         await LearningChangeAsync("renamed");
-        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Update view" })).ToBeVisibleAsync();
-        await Expect(Page.GetByLabel("Draft name")).ToHaveValueAsync("Do not discard");
-        await Expect(Page.Locator("[data-quiz-card]")).ToHaveTextAsync("Quiz version 1");
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Update view" }).ClickAsync();
-        await Expect(Page.Locator("[data-quiz-card]")).ToHaveTextAsync("Quiz version 2");
+        // React can refresh the list independently of the active editor.
+        await Expect(card).ToHaveTextAsync("Quiz version 2");
+        await Expect(draft).ToHaveValueAsync("Do not discard");
         version = 3;
+        ExpectHttpFailure("GET", "/api/web/quizzes", 503);
+        await LearningChangeAsync("error");
+        await Expect(Page.Locator("main [role=alert]")).ToContainTextAsync("The library could not refresh.");
+        await Expect(draft).ToHaveValueAsync("Do not discard");
+        await Expect(card).ToHaveTextAsync("Quiz version 2");
+        version = 4;
         await LearningChangeAsync("undone");
-        await Expect(Page.Locator("[data-quiz-card]")).ToHaveTextAsync("Quiz version 3");
+        await Expect(card).ToHaveTextAsync("Quiz version 4");
+        await Expect(draft).ToHaveValueAsync("Do not discard");
+        await Expect(Page.Locator("main [role=alert]")).ToHaveCountAsync(0);
         Assert.Equal("same-document", await Page.EvaluateAsync<string>("window.learningNavigationSentinel"));
     }
 

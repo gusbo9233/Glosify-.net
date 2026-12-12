@@ -1,3 +1,4 @@
+using Glosify.Contracts;
 using System.Data.Common;
 using System.Security.Claims;
 using Glosify.Controllers;
@@ -163,7 +164,9 @@ public sealed class FlashcardCardLookupTests
         var result = await controller.Rate(session.SessionId, rating, expectedIndex: expectedIndex);
         if (expectedStatus == 200)
         {
-            Assert.IsType<ViewResult>(result);
+            var step = Assert.IsType<PracticeStep>(Assert.IsType<OkObjectResult>(result).Value);
+            Assert.Equal(1, step.Index);
+            Assert.Null(step.Answer);
             Assert.Equal(1, session.CurrentIndex);
             Assert.False(session.IsAnswerRevealed);
             Assert.Equal(rating == "skip" ? 1 : 0, session.SkippedCount);

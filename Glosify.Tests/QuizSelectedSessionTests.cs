@@ -1,3 +1,8 @@
+using Glosify.Contracts;
+using Glosify.Data;
+using Glosify.Services.Language;
+using Glosify.Services.Words;
+using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Glosify.Controllers;
 using Glosify.Services.Flashcards;
@@ -50,16 +55,17 @@ public sealed class QuizSelectedSessionTests
     [Theory]
     [InlineData("typing")]
     [InlineData("flashcards")]
-    public void RestartingSelectedWordsDoesNotResetTheGenericSession(string mode)
+    public async Task RestartingSelectedWordsDoesNotResetTheGenericSession(string mode)
     {
         using var fixture = new Fixture(mode);
         var generic = fixture.Start(null);
         fixture.Save(generic);
-        var result = fixture.Restart("one,two");
+        var result = await fixture.Restart("one,two");
         Assert.Same(generic, fixture.Resume());
-        Assert.Equal("one,two", result.RouteValues!["selectedWordIds"]);
-        fixture.Restart(null);
-        Assert.Null(fixture.Resume());
+        Assert.Equal("one,two", result.Settings.SelectedWordIds);
+        var replacement = await fixture.Restart(null);
+        Assert.NotEqual(generic.SessionId, replacement.SessionId);
+        Assert.NotNull(fixture.Find(result.SessionId));
         Assert.Null(fixture.Find(generic.SessionId));
     }
 
@@ -117,27 +123,39 @@ public sealed class QuizSelectedSessionTests
             if (_mode == "typing") _typing.ResetSession("user", _quiz, null, null, 2, _start, _end);
             else _cards.ResetSession("user", _quiz, null, null, 2, _start, _end);
         }
-        public RedirectToActionResult Restart(string? ids) => Assert.IsType<RedirectToActionResult>(_mode == "typing"
-            ? Authenticate(new TypingQuizController(null!, null!, _typing, null!)).Restart(_quiz, 2, selectedWordIds: ids)
-            : Authenticate(new FlashcardQuizController(null!, null!, _cards, null!)).Restart(_quiz, 2, selectedWordIds: ids));
+        public async Task<PracticeStep> Restart(string? ids)
+        {
+            await using var db = new GlosifyContext(new DbContextOptionsBuilder<GlosifyContext>()
+                .UseInMemoryDatabase(Guid.NewGuid().ToString("N")).Options);
+            db.Quizzes.Add(new Quiz { Id = _quiz, UserId = "user", Name = "Quiz", SourceLanguage = "English", TargetLanguage = "Polish", Language = "Polish" });
+            foreach (var id in new[] { "one", "two" })
+                db.Words.Add(new Word { Id = id, QuizId = _quiz, Lemma = id, Translation = id });
+            await db.SaveChangesAsync();
+            var quizzes = new QuizService(db, new CookieLanguageContext(new HttpContextAccessor()), null!);
+            var input = new PracticeStart(_quiz, 2, SelectedWordIds: ids, Restart: true);
+            var result = _mode == "typing"
+                ? await Authenticate(new TypingQuizController(quizzes, new TypingQuizService(db), _typing, null!)).Start(input)
+                : await Authenticate(new FlashcardQuizController(quizzes, new WordService(db, null!), _cards, null!)).Start(input);
+            return Assert.IsType<PracticeStep>(result.Value);
+        }
+
         public IQuizSessionData Retry(IQuizSessionData session)
         {
             if (session is FlashcardSessionData cards)
             {
                 cards.AgainCards.AddRange(cards.Cards);
                 var cardsController = Authenticate(new FlashcardQuizController(null!, null!, _cards, null!));
-                var view = Assert.IsType<ViewResult>(cardsController.RestartAgain(cards.SessionId));
-                var model = Assert.IsType<FlashcardQuizViewModel>(view.Model);
+                var model = Assert.IsType<PracticeStep>(cardsController.RestartAgain(cards.SessionId).Value);
                 return _cards.FindSession(model.SessionId, "user")!;
             }
             var typed = (TypingSessionData)session;
             typed.IncorrectWords.AddRange(typed.Words);
             var controller = Authenticate(new TypingQuizController(null!, null!, _typing, null!));
-            var redirect = Assert.IsType<RedirectToActionResult>(controller.RestartIncorrect(typed.SessionId));
-            return _typing.FindSession(Assert.IsType<string>(redirect.RouteValues!["sessionId"]), "user")!;
+            var step = Assert.IsType<PracticeStep>(controller.RestartIncorrect(typed.SessionId).Value);
+            return _typing.FindSession(step.SessionId, "user")!;
         }
         public void Dispose() => _cache.Dispose();
-        private static T Authenticate<T>(T controller) where T : Controller
+        private static T Authenticate<T>(T controller) where T : ControllerBase
         {
             controller.ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext
             { User = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "user")], "test")) } };

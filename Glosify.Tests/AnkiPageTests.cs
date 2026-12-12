@@ -1,9 +1,8 @@
 using System.Net;
 using System.Net.Http.Json;
-using System.Text.Json;
 using System.Security.Claims;
-using AngleSharp.Dom;
-using AngleSharp.Html.Parser;
+using Glosify.Contracts;
+using AnkiReview = Glosify.Contracts.AnkiReview;
 using Glosify.Controllers;
 using Glosify.Data;
 using Glosify.Models;
@@ -72,15 +71,11 @@ public sealed class AnkiPageTests : IDisposable
         var quizId = await SeedAsync();
         _formCapture.CaptureOnly = true;
         var keys = Enumerable.Range(0, addCount + removeCount).Select(i => $"words:{quizId}:word-{i}").ToList();
-        var page = await ReadPageAsync();
-        var fields = new List<KeyValuePair<string, string>>
+        await _client.SetWebAntiforgeryAsync();
+        var response = await _client.PutAsJsonAsync("/api/web/anki/items", new
         {
-            new("__RequestVerificationToken", Token(page)),
-            new("TimeZoneId", "Europe/Stockholm"),
-        };
-        fields.AddRange(keys.Select((key, i) => new KeyValuePair<string, string>(i < addCount ? "Add" : "Remove", key)));
-
-        var response = await _client.PostAsync("/Anki/Items", new FormUrlEncodedContent(fields));
+            Add = keys.Take(addCount), Remove = keys.Skip(addCount), TimeZoneId = "Europe/Stockholm",
+        });
 
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
         var bound = Assert.IsType<SaveAnkiItemsForm>(_formCapture.Form);
@@ -90,81 +85,91 @@ public sealed class AnkiPageTests : IDisposable
         Assert.True(_formCapture.ModelStateValid);
     }
 
+    private async Task<AnkiLibrary> LibraryAsync(string query = "") =>
+        Assert.IsType<AnkiLibrary>(await _client.GetFromJsonAsync<AnkiLibrary>("/api/web/anki" + query));
+
+    private async Task<AnkiReview> StudyAsync(string query = "") =>
+        Assert.IsType<AnkiReview>(await _client.GetFromJsonAsync<AnkiReview>("/api/web/anki/study" + query));
+
     [Fact]
-    public async Task Ajax_add_quiz_returns_updated_workspace_without_a_redirect_or_layout()
+    public async Task Retrying_a_rating_acknowledges_only_the_original_review()
     {
         var quizId = await SeedAsync();
-        var page = await ReadPageAsync();
-        _client.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
+        await _client.SetWebAntiforgeryAsync();
+        var link = await _client.PostAsJsonAsync("/api/web/anki/quizzes", new { QuizId = quizId });
+        Assert.Equal(HttpStatusCode.NoContent, link.StatusCode);
+        var current = await StudyAsync();
+        var card = Assert.IsType<AnkiStudyCard>(current.State.Card);
+        var revealed = await StudyAsync($"?cardId={card.CardId}");
+        var request = new { card.CollectionId, card.CardId, card.RowVersion, revealed.ClientToken,
+            Rating = "good", DurationMilliseconds = 750 };
 
-        var response = await _client.PostAsync("/Anki/AddQuiz", new FormUrlEncodedContent(new Dictionary<string, string>
-        {
-            ["__RequestVerificationToken"] = Token(page),
-            ["TimeZoneId"] = "Europe/Stockholm",
-            ["QuizId"] = quizId.ToString(),
-        }));
+        const string endpoint = "/api/web/anki/rate";
+        Assert.Equal(HttpStatusCode.NoContent, (await _client.PostAsJsonAsync(endpoint, request)).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await _client.PostAsJsonAsync(endpoint, request)).StatusCode);
+        var conflict = await _client.PostAsJsonAsync(endpoint, request with { Rating = "again" });
+        await conflict.AssertProblemAsync(HttpStatusCode.Conflict);
 
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Null(response.Headers.Location);
-        var html = await response.Content.ReadAsStringAsync();
-        Assert.DoesNotContain("<html", html, StringComparison.OrdinalIgnoreCase);
-        var updated = await new HtmlParser().ParseDocumentAsync(html);
-        Assert.NotNull(updated.QuerySelector("[data-anki-workspace]"));
-        Assert.NotNull(updated.QuerySelector("[data-flashcard-session]"));
-        Assert.Single(updated.QuerySelectorAll("[data-anki-item-key][checked]"));
-        Assert.Equal("Quiz added to Anki.", updated.QuerySelector("[data-anki-request-status]")?.TextContent);
-        Assert.Equal(quizId.ToString(), updated.QuerySelector("#anki-quiz option[selected]")?.GetAttribute("value"));
-        Assert.NotEmpty(Token(updated));
         await using var scope = _factory.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<GlosifyContext>();
-        Assert.Equal(2, await db.AnkiCards.CountAsync(card => card.IsActive));
+        Assert.Equal("good", (await db.AnkiReviews.SingleAsync()).Rating);
+        Assert.Equal(1, (await db.AnkiCards.SingleAsync(c => c.Id == card.CardId)).ReviewCount);
     }
 
     [Fact]
-    public async Task Ajax_picker_and_item_saves_return_partial_workspaces_and_keep_search()
+    public async Task Adding_a_quiz_links_the_selected_items_and_makes_both_directions_available()
     {
         var quizId = await SeedAsync();
-        _client.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
-        var response = await _client.GetAsync($"/Anki?quizId={quizId}&search=dom");
-        response.EnsureSuccessStatusCode();
-        var html = await response.Content.ReadAsStringAsync();
-        Assert.DoesNotContain("<html", html, StringComparison.OrdinalIgnoreCase);
-        var page = await new HtmlParser().ParseDocumentAsync(html);
-        Assert.Single(page.QuerySelectorAll("[data-anki-item-key]"));
-        Assert.Empty(page.QuerySelectorAll("[data-anki-item-key][checked]"));
+        await _client.SetWebAntiforgeryAsync();
+        var response = await _client.PostAsJsonAsync("/api/web/anki/quizzes", new { QuizId = quizId, TimeZoneId = "Europe/Stockholm" });
 
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        Assert.Null(response.Headers.Location);
+        var library = await LibraryAsync($"?quizId={quizId}");
+        Assert.True(library.HasCards);
+        Assert.Equal(quizId, library.SelectedQuizId);
+        Assert.True(Assert.Single(library.Quizzes).Linked);
+        Assert.True(Assert.Single(library.Items).InAnki);
+        Assert.NotNull((await StudyAsync()).State.Card);
+        await using var scope = _factory.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<GlosifyContext>();
+        Assert.Equal(2, await db.AnkiCards.CountAsync(card => card.IsActive));
+        var removed = await _client.DeleteAsync($"/api/web/anki/quizzes/{quizId}");
+        Assert.Equal(HttpStatusCode.NoContent, removed.StatusCode);
+        Assert.False(Assert.Single((await LibraryAsync()).Quizzes).Linked);
+        Assert.False((await LibraryAsync()).HasCards);
+    }
+
+    [Fact]
+    public async Task Picker_returns_searched_membership_after_add_and_remove()
+    {
+        var quizId = await SeedAsync();
+        await _client.SetWebAntiforgeryAsync();
+        var query = $"?quizId={quizId}&search=dom";
+        Assert.False(Assert.Single((await LibraryAsync(query)).Items).InAnki);
         foreach (var change in new[] { "Add", "Remove" })
         {
-            response = await _client.PostAsync($"/Anki/Items?quizId={quizId}&search=dom", new FormUrlEncodedContent(new Dictionary<string, string>
+            var response = await _client.PutAsJsonAsync("/api/web/anki/items", new Dictionary<string, string[]>
             {
-                ["__RequestVerificationToken"] = Token(page),
-                [change] = $"words:{quizId}:word-0",
-            }));
-            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.Null(response.Headers.Location);
-            page = await new HtmlParser().ParseDocumentAsync(await response.Content.ReadAsStringAsync());
-            Assert.Equal(change == "Add" ? 1 : 0, page.QuerySelectorAll("[data-anki-item-key][checked]").Length);
-            Assert.Equal("dom", page.QuerySelector("input[name='search']")?.GetAttribute("value"));
+                [change] = [$"words:{quizId}:word-0"],
+            });
+            Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+            var library = await LibraryAsync(query);
+            Assert.Equal(quizId, library.SelectedQuizId);
+            Assert.Equal(change == "Add", Assert.Single(library.Items).InAnki);
         }
     }
 
     [Fact]
-    public async Task Ajax_add_still_requires_antiforgery_and_reports_validation_as_problem_details()
+    public async Task Adding_link_requires_antiforgery_and_reports_validation_as_problem_details()
     {
         var quizId = await SeedAsync();
-        var page = await ReadPageAsync();
-        _client.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
-        var fields = new Dictionary<string, string> { ["QuizId"] = quizId.ToString() };
-        var response = await _client.PostAsync("/Anki/AddQuiz", new FormUrlEncodedContent(fields));
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-
-        fields["__RequestVerificationToken"] = Token(page);
-        fields["TimeZoneId"] = new string('x', 129);
-        response = await _client.PostAsync("/Anki/AddQuiz", new FormUrlEncodedContent(fields));
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
-        using var problem = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-        Assert.Contains("Check the quiz settings", problem.RootElement.GetProperty("detail").GetString());
+        var response = await _client.PostAsJsonAsync("/api/web/anki/quizzes", new { quizId });
+        await response.AssertProblemAsync(HttpStatusCode.BadRequest);
+        await _client.SetWebAntiforgeryAsync();
+        response = await _client.PostAsJsonAsync("/api/web/anki/quizzes", new { quizId, TimeZoneId = new string('x', 129) });
+        var problem = await response.AssertProblemAsync(HttpStatusCode.BadRequest);
+        Assert.True(problem.GetProperty("errors").TryGetProperty("TimeZoneId", out _));
         await using var scope = _factory.Services.CreateAsyncScope();
         Assert.Empty(await scope.ServiceProvider.GetRequiredService<GlosifyContext>().AnkiCards.ToListAsync());
     }
@@ -173,16 +178,12 @@ public sealed class AnkiPageTests : IDisposable
     public async Task Items_persists_the_bound_changes()
     {
         var quizId = await SeedAsync();
-        var page = await ReadPageAsync();
-
-        var response = await _client.PostAsync("/Anki/Items", new FormUrlEncodedContent(new Dictionary<string, string>
+        await _client.SetWebAntiforgeryAsync();
+        var response = await _client.PutAsJsonAsync("/api/web/anki/items", new
         {
-            ["__RequestVerificationToken"] = Token(page),
-            ["TimeZoneId"] = "Europe/Stockholm",
-            ["Add"] = $"words:{quizId}:word-0",
-        }));
-
-        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+            TimeZoneId = "Europe/Stockholm", Add = new[] { $"words:{quizId}:word-0" },
+        });
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
         await using var scope = _factory.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<GlosifyContext>();
         Assert.Equal(2, await db.AnkiCards.CountAsync(card => card.IsActive && card.Note.WordId == "word-0"));
@@ -192,34 +193,24 @@ public sealed class AnkiPageTests : IDisposable
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task Items_rejects_missing_antiforgery_and_oversized_forms(bool oversized)
+    public async Task Items_rejects_missing_antiforgery_and_oversized_batches(bool oversized)
     {
         var quizId = await SeedAsync();
-        _formCapture.CaptureOnly = true;
-        var page = await ReadPageAsync();
-        var fields = new List<KeyValuePair<string, string>> { new("TimeZoneId", "UTC") };
-        if (oversized) fields.Add(new("__RequestVerificationToken", Token(page)));
-        fields.AddRange(Enumerable.Range(0, oversized ? 2001 : 1)
-            .Select(i => new KeyValuePair<string, string>("Add", $"words:{quizId}:word-{i}")));
-
-        var response = await _client.PostAsync("/Anki/Items", new FormUrlEncodedContent(fields));
-
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        Assert.Null(_formCapture.Form);
+        if (oversized) await _client.SetWebAntiforgeryAsync();
+        var response = await _client.PutAsJsonAsync("/api/web/anki/items", new
+        {
+            TimeZoneId = "UTC", Add = Enumerable.Range(0, oversized ? 2001 : 1).Select(i => $"words:{quizId}:word-{i}"),
+        });
+        await response.AssertProblemAsync(HttpStatusCode.BadRequest);
         await using var scope = _factory.Services.CreateAsyncScope();
         Assert.Empty(await scope.ServiceProvider.GetRequiredService<GlosifyContext>().AnkiCards.ToListAsync());
     }
 
     [Fact]
-    public async Task Items_form_tells_the_browser_the_server_change_limit()
+    public async Task Library_tells_the_browser_the_server_change_limit()
     {
         await SeedAsync();
-
-        var page = await ReadPageAsync();
-
-        var form = page.QuerySelector("form[data-anki-items-form]")!;
-        Assert.Equal(AnkiCollectionService.MaximumMembershipChanges.ToString(), form.GetAttribute("data-anki-max-changes"));
-        Assert.NotNull(form.QuerySelector("[data-anki-items-limit][hidden]"));
+        Assert.Equal(AnkiCollectionService.MaximumMembershipChanges, (await LibraryAsync()).MaximumChanges);
     }
 
     [Theory]
@@ -239,22 +230,17 @@ public sealed class AnkiPageTests : IDisposable
                 otherDirection == PracticeDirection.SourceToTarget, otherDirection == PracticeDirection.TargetToSource), UserId);
         }
 
-        var page = await ReadPageAsync();
-
-        Assert.Equal("No cards in this direction", page.QuerySelector(".anki-empty h2")?.TextContent);
-        Assert.NotNull(page.QuerySelector("[data-anki-item-key][checked]"));
-        var switchButton = Assert.Single(page.QuerySelectorAll(".anki-empty button[name='direction']"));
-        Assert.Equal(otherDirection, switchButton.GetAttribute("value"));
-        var form = switchButton.Closest("form")!;
-        var response = await _client.PostAsync(form.GetAttribute("action"), new FormUrlEncodedContent(new Dictionary<string, string>
-        {
-            ["direction"] = otherDirection,
-            ["__RequestVerificationToken"] = Token(form),
-        }));
-        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
-        var switched = await ReadPageAsync();
-        Assert.NotNull(switched.QuerySelector("[data-card-reveal-form]"));
-        Assert.Null(switched.QuerySelector(".anki-empty"));
+        var library = await LibraryAsync();
+        Assert.True(library.HasCards);
+        Assert.True(Assert.Single(library.Items).InAnki);
+        Assert.Equal(selectedDirection, library.Direction);
+        Assert.Null((await StudyAsync()).State.Card);
+        await _client.SetWebAntiforgeryAsync();
+        var response = await _client.PutAsync($"/api/web/anki/direction?direction={otherDirection}", null);
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        var switched = await StudyAsync();
+        Assert.NotNull(switched.State.Card);
+        Assert.Equal(otherDirection, switched.State.Direction);
     }
 
     [Theory]
@@ -272,14 +258,11 @@ public sealed class AnkiPageTests : IDisposable
             await collections.SetMembershipAsync(collection.Id, [], [new(quizId, "words", "word-0")], UserId);
         }
 
-        var page = await ReadPageAsync();
-
-        Assert.Equal("Your Anki collection is empty", page.QuerySelector(".anki-empty h2")?.TextContent);
-        Assert.NotNull(page.QuerySelector("[data-anki-open-settings]"));
-        Assert.Null(page.QuerySelector(".anki-empty button[name='direction']"));
-        Assert.All(page.QuerySelectorAll(".anki-direction button"), button =>
-            Assert.Equal(!previouslyHadCards, button.HasAttribute("disabled")));
-        Assert.Null(page.QuerySelector("form[action='/Anki/Settings']"));
+        var library = await LibraryAsync();
+        Assert.False(library.HasCards);
+        Assert.Equal(previouslyHadCards, library.CollectionId.HasValue);
+        Assert.Single(library.Quizzes);
+        Assert.False(Assert.Single(library.Items).InAnki);
     }
 
     [Fact]
@@ -293,36 +276,20 @@ public sealed class AnkiPageTests : IDisposable
                 db.Words.Add(new Word { Id = $"paged-{i:D3}", QuizId = quizId, Lemma = $"target-{i:D3}", Translation = $"source-{i:D3}", CreatedAt = DateTimeOffset.UtcNow });
             await db.SaveChangesAsync();
         }
-        var first = await ReadPageAsync();
-        Assert.Equal(106, first.QuerySelectorAll("[data-anki-item-key]").Length);
-        Assert.Empty(first.QuerySelectorAll(".anki-item-pages"));
-        Assert.Empty(first.QuerySelectorAll("[data-anki-item-key][checked]"));
-        Assert.Contains("paged-105", first.QuerySelectorAll("[data-anki-item-key]").Last().GetAttribute("data-anki-item-key"));
-        var savedPage = await SaveLastItemAsync(first);
-        Assert.Equal(HttpStatusCode.Redirect, savedPage.StatusCode);
-        Assert.Contains($"quizId={quizId}", savedPage.Headers.Location!.OriginalString);
-        var response = await _client.GetAsync($"/Anki?quizId={quizId}&search=target-105");
-        response.EnsureSuccessStatusCode();
-        var searched = await new HtmlParser().ParseDocumentAsync(await response.Content.ReadAsStringAsync());
-        Assert.EndsWith(":paged-105", Assert.Single(searched.QuerySelectorAll("[data-anki-item-key]")).GetAttribute("data-anki-item-key"));
-        Assert.Equal("target-105", searched.QuerySelector("input[name='search']")?.GetAttribute("value"));
-        var savedSearch = await SaveLastItemAsync(searched);
-        Assert.Equal(HttpStatusCode.Redirect, savedSearch.StatusCode);
-        Assert.Contains("search=target-105", savedSearch.Headers.Location!.OriginalString);
-        var returned = await _client.GetAsync(savedSearch.Headers.Location);
-        returned.EnsureSuccessStatusCode();
-        var returnedPage = await new HtmlParser().ParseDocumentAsync(await returned.Content.ReadAsStringAsync());
-        Assert.Single(returnedPage.QuerySelectorAll("[data-anki-item-key][checked]"));
-
-        Task<HttpResponseMessage> SaveLastItemAsync(IDocument page)
+        var first = await LibraryAsync();
+        Assert.Equal(106, first.Items.Count);
+        Assert.All(first.Items, item => Assert.False(item.InAnki));
+        Assert.Equal("paged-105", first.Items.Last().ItemId);
+        await _client.SetWebAntiforgeryAsync();
+        var key = $"words:{quizId}:paged-105";
+        for (int i = 0; i < 2; i++)
         {
-            var form = page.QuerySelector("[data-anki-items-form]")!;
-            return _client.PostAsync(form.GetAttribute("action"), new FormUrlEncodedContent(new Dictionary<string, string>
-            {
-                ["Add"] = form.QuerySelectorAll("[data-anki-item-key]").Last().GetAttribute("data-anki-item-key")!,
-                ["TimeZoneId"] = "UTC",
-                ["__RequestVerificationToken"] = Token(form),
-            }));
+            var saved = await _client.PutAsJsonAsync("/api/web/anki/items", new { TimeZoneId = "UTC", Add = new[] { key } });
+            Assert.Equal(HttpStatusCode.NoContent, saved.StatusCode);
+            var searched = await LibraryAsync($"?quizId={quizId}&search=target-105");
+            Assert.Equal(quizId, searched.SelectedQuizId);
+            Assert.Equal("paged-105", Assert.Single(searched.Items).ItemId);
+            Assert.True(searched.Items.Single().InAnki);
         }
     }
 
@@ -341,17 +308,13 @@ public sealed class AnkiPageTests : IDisposable
             await scope.ServiceProvider.GetRequiredService<IAnkiCollectionService>()
                 .AddItemForLanguageAsync("Polish", "UTC", new(originalQuizId, "words", "word-0"), UserId);
         }
-        var response = await _client.GetAsync($"/Anki?quizId={selectedQuizId}");
-        response.EnsureSuccessStatusCode();
-        var page = await new HtmlParser().ParseDocumentAsync(await response.Content.ReadAsStringAsync());
-        var boxes = page.QuerySelectorAll("[data-anki-item-key]");
-        Assert.Equal(2, boxes.Length);
-        Assert.EndsWith(":selected-word", boxes[0].GetAttribute("data-anki-item-key"));
-        Assert.False(boxes[0].HasAttribute("checked"));
-        Assert.EndsWith(":word-0", boxes[1].GetAttribute("data-anki-item-key"));
-        Assert.True(boxes[1].HasAttribute("checked"));
-        Assert.Equal(selectedQuizId.ToString(), page.QuerySelector("#anki-quiz option[selected]")?.GetAttribute("value"));
-        Assert.Contains($"quizId={selectedQuizId}", page.QuerySelector("[data-anki-items-form]")!.GetAttribute("action"));
+        var library = await LibraryAsync($"?quizId={selectedQuizId}");
+        Assert.Equal(2, library.Items.Count);
+        Assert.Equal("selected-word", library.Items[0].ItemId);
+        Assert.False(library.Items[0].InAnki);
+        Assert.Equal("word-0", library.Items[1].ItemId);
+        Assert.True(library.Items[1].InAnki);
+        Assert.Equal(selectedQuizId, library.SelectedQuizId);
     }
 
     [Theory]
@@ -360,49 +323,25 @@ public sealed class AnkiPageTests : IDisposable
     public async Task Adding_a_word_to_a_full_linked_collection_returns_actionable_validation(bool api)
     {
         var quizId = await SeedAsync();
-        // Obtain the real antiforgery cookie and token before filling the collection.
-        var page = await ReadPageAsync();
+        await _client.SetWebAntiforgeryAsync();
         await FillCollectionAsync(quizId);
-        using var request = new HttpRequestMessage(HttpMethod.Post, api ? $"/api/quizzes/{quizId}/words" : "/Quiz/AddWord");
-        if (api)
-        {
-            request.Content = JsonContent.Create(new { Word = "overflow", Translation = "overflow meaning" });
-            request.Headers.Add("RequestVerificationToken", Token(page));
-        }
-        else
-        {
-            request.Content = new FormUrlEncodedContent(new Dictionary<string, string>
-            {
-                ["QuizId"] = quizId.ToString(), ["Word"] = "overflow", ["Translation"] = "overflow meaning",
-                ["__RequestVerificationToken"] = Token(page),
-            });
-        }
-        var response = await _client.SendAsync(request);
-        if (api)
-        {
-            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-            Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
-            using var problem = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-            Assert.Equal("validation_failed", problem.RootElement.GetProperty("code").GetString());
-            var detail = problem.RootElement.GetProperty("detail").GetString();
-            Assert.Contains("10,000", detail);
-            Assert.Contains("Remove some cards", detail);
-            Assert.Equal(detail, problem.RootElement.GetProperty("error").GetString());
-        }
-        else
-        {
-            Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
-            Assert.Equal($"/Quizzes/Details/{quizId}", response.Headers.Location!.OriginalString);
-            var returned = await _client.GetAsync(response.Headers.Location);
-            returned.EnsureSuccessStatusCode();
-            var returnedPage = await new HtmlParser().ParseDocumentAsync(await returned.Content.ReadAsStringAsync());
-            Assert.Contains("10,000", returnedPage.Body!.TextContent);
-            Assert.Contains("Remove some cards", returnedPage.Body.TextContent);
-        }
+        var response = await _client.PostAsJsonAsync(api ? $"/api/quizzes/{quizId}/words" : "/api/web/quizzes/words",
+            new { quizId, Word = "overflow", Translation = "overflow meaning" });
+        await AssertCapacityAsync(response);
+    }
+
+    private static async Task AssertCapacityAsync(HttpResponseMessage response)
+    {
+        var problem = await response.AssertProblemAsync(HttpStatusCode.BadRequest);
+        Assert.Equal("validation_failed", problem.GetProperty("code").GetString());
+        var detail = problem.GetProperty("detail").GetString();
+        Assert.Contains("10,000", detail);
+        Assert.Contains("Remove some cards", detail);
+        Assert.Equal(detail, problem.GetProperty("error").GetString());
     }
 
     [Fact]
-    public async Task Add_to_anki_capacity_failure_is_visible_on_the_quiz_return_page()
+    public async Task Add_to_anki_capacity_failure_returns_actionable_validation_without_saving()
     {
         var quizId = await SeedAsync();
         await FillCollectionAsync(quizId);
@@ -415,26 +354,10 @@ public sealed class AnkiPageTests : IDisposable
                 new Word { Id = "overflow", QuizId = unlinkedQuizId, Lemma = "overflow", Translation = "additional" });
             await db.SaveChangesAsync();
         }
-        var quizUrl = $"/Quizzes/Details/{unlinkedQuizId}";
-        var response = await _client.GetAsync(quizUrl);
-        response.EnsureSuccessStatusCode();
-        var page = await new HtmlParser().ParseDocumentAsync(await response.Content.ReadAsStringAsync());
-        var form = page.QuerySelector("[data-anki-item-dialog] form")!;
-        response = await _client.PostAsync(form.GetAttribute("action"), new FormUrlEncodedContent(new Dictionary<string, string>
-        {
-            ["QuizId"] = unlinkedQuizId.ToString(), ["ItemType"] = "words", ["ItemId"] = "overflow",
-            ["returnUrl"] = form.QuerySelector("input[name='returnUrl']")!.GetAttribute("value")!,
-            ["__RequestVerificationToken"] = Token(form),
-        }));
-
-        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
-        Assert.Equal(quizUrl, response.Headers.Location!.OriginalString);
-        var returned = await _client.GetAsync(response.Headers.Location);
-        returned.EnsureSuccessStatusCode();
-        var returnedPage = await new HtmlParser().ParseDocumentAsync(await returned.Content.ReadAsStringAsync());
-        var error = returnedPage.QuerySelector(".quiz-workspace .panel-message[role='alert']")?.TextContent;
-        Assert.Contains("10,000", error);
-        Assert.Contains("Remove some cards", error);
+        await _client.SetWebAntiforgeryAsync();
+        var response = await _client.PostAsJsonAsync("/api/web/anki/items",
+            new { QuizId = unlinkedQuizId, ItemType = "words", ItemId = "overflow" });
+        await AssertCapacityAsync(response);
         await using var verification = _factory.Services.CreateAsyncScope();
         var stored = verification.ServiceProvider.GetRequiredService<GlosifyContext>();
         Assert.Equal(10000, await stored.AnkiCards.CountAsync(card => card.IsActive));
@@ -496,7 +419,7 @@ public sealed class AnkiPageTests : IDisposable
     [InlineData(true, PracticeDirection.TargetToSource)]
     [InlineData(false, PracticeDirection.SourceToTarget)]
     [InlineData(false, PracticeDirection.TargetToSource)]
-    public async Task Study_cards_only_pronounce_target_text_before_and_after_reveal(bool anki, string direction)
+    public async Task Study_cards_keep_their_language_and_only_return_the_answer_after_reveal(bool anki, string direction)
     {
         var quizId = await SeedAsync();
         if (anki)
@@ -507,35 +430,46 @@ public sealed class AnkiPageTests : IDisposable
             await collections.AddItemAsync(new(collection.Id, quizId, "words", "word-0", true, true), UserId);
             await collections.SetPracticeDirectionAsync(collection.Id, direction, UserId);
         }
-        var url = anki ? "/Anki" : $"/FlashcardQuiz?id={quizId}&practiceDirection={direction}";
-        var response = await _client.GetAsync(url);
-        response.EnsureSuccessStatusCode();
-        var page = await new HtmlParser().ParseDocumentAsync(await response.Content.ReadAsStringAsync());
-        var promptIsTarget = direction == PracticeDirection.TargetToSource;
-        var card = page.QuerySelector(".flashcard")!;
-        Assert.Equal(promptIsTarget ? "dom" : "house", card.QuerySelector(".card-text")?.TextContent);
-        Assert.Null(card.QuerySelector(".card-answer"));
-        AssertTargetPronunciation(card, promptIsTarget);
+        var target = direction == PracticeDirection.TargetToSource;
+        if (anki)
+        {
+            var initial = await StudyAsync();
+            Assert.False(initial.AnswerRevealed);
+            var hidden = Assert.IsType<AnkiStudyCard>(initial.State.Card);
+            Assert.Empty(hidden.Answer);
+            Assert.Empty(hidden.Intervals);
+            Assert.Equal(target ? "dom" : "house", hidden.Prompt);
+            Assert.Equal(target ? "Polish" : "English", hidden.PromptLanguage);
+            var revealed = await StudyAsync($"?cardId={hidden.CardId}");
+            Assert.True(revealed.AnswerRevealed);
+            var shown = Assert.IsType<AnkiStudyCard>(revealed.State.Card);
+            Assert.Equal(target ? "house" : "dom", shown.Answer);
+            Assert.Equal(target ? "English" : "Polish", shown.AnswerLanguage);
+            Assert.Equal(new[] { "again", "easy", "good", "hard" }, shown.Intervals.Keys.Order());
+            Assert.NotEqual(Guid.Empty, revealed.ClientToken);
+            return;
+        }
+        var card = await RevealFlashcardAsync(quizId, direction);
+        Assert.Equal(target ? "dom" : "house", card.Prompt);
+        Assert.Equal(target ? "house" : "dom", card.Answer);
+        Assert.Equal(target ? "Polish" : "English", card.PromptLanguage);
+        Assert.Equal(target ? "English" : "Polish", card.AnswerLanguage);
+    }
 
-        var form = page.QuerySelector("[data-card-reveal-form]")!;
-        Assert.NotNull(form.QuerySelector("button[type='submit'][aria-label]"));
-        Assert.Empty(form.QuerySelectorAll("button button"));
-        var fields = form.QuerySelectorAll("input[name]").Select(input =>
-            new KeyValuePair<string, string>(input.GetAttribute("name")!, input.GetAttribute("value") ?? ""));
-        _client.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
-        response = await _client.PostAsync(form.GetAttribute("action"), new FormUrlEncodedContent(fields));
-        if (response.StatusCode == HttpStatusCode.Redirect)
-            response = await _client.GetAsync(response.Headers.Location);
+    private async Task<PracticeStep> RevealFlashcardAsync(Guid quizId, string direction)
+    {
+        await _client.SetWebAntiforgeryAsync();
+        var response = await _client.PostAsJsonAsync("/api/web/practice/flashcards", new PracticeStart(quizId, Direction: direction));
         response.EnsureSuccessStatusCode();
-        var revealed = await new HtmlParser().ParseDocumentAsync(await response.Content.ReadAsStringAsync());
-        card = revealed.QuerySelector(".flashcard.is-revealed")!;
-        Assert.NotNull(card);
-        Assert.Equal(promptIsTarget ? "house" : "dom", card.QuerySelector(".translation .card-text")?.TextContent);
-        AssertTargetPronunciation(card, true);
-        Assert.Equal(anki ? 4 : 2, revealed.QuerySelectorAll("button[name='rating']").Length);
-        Assert.Equal(anki ? new[] { "again", "hard", "good", "easy" } : ["again", "good"],
-            revealed.QuerySelectorAll("button[name='rating']").Select(button => button.GetAttribute("value")));
-        Assert.NotEmpty(Token(revealed));
+        var step = Assert.IsType<PracticeStep>(await response.Content.ReadFromJsonAsync<PracticeStep>());
+        Assert.Null(step.Answer);
+        var reveal = await _client.PostAsync($"/api/web/practice/flashcards/{step.SessionId}/0/reveal", null);
+        reveal.EnsureSuccessStatusCode();
+        var shown = Assert.IsType<PracticeStep>(await reveal.Content.ReadFromJsonAsync<PracticeStep>());
+        Assert.Equal(step.Prompt, shown.Prompt);
+        Assert.Equal(step.PromptLanguage, shown.PromptLanguage);
+        Assert.Equal(step.AnswerLanguage, shown.AnswerLanguage);
+        return shown;
     }
 
     [Fact]
@@ -552,48 +486,10 @@ public sealed class AnkiPageTests : IDisposable
             await db.SaveChangesAsync();
         }
         ((FixedLanguageContext)_factory.Services.GetRequiredService<ILanguageContext>()).CurrentLanguage = "Freestyle";
-        var response = await _client.GetAsync($"/FlashcardQuiz?id={quizId}");
-        response.EnsureSuccessStatusCode();
-        var page = await new HtmlParser().ParseDocumentAsync(await response.Content.ReadAsStringAsync());
-        Assert.Empty(page.QuerySelectorAll(".flashcard [data-tts]"));
-        var form = page.QuerySelector("[data-card-reveal-form]")!;
-        _client.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
-        response = await _client.PostAsync(form.GetAttribute("action"), new FormUrlEncodedContent(
-            form.QuerySelectorAll("input[name]").Select(input => new KeyValuePair<string, string>(
-                input.GetAttribute("name")!, input.GetAttribute("value") ?? ""))));
-        response.EnsureSuccessStatusCode();
-        var revealed = await new HtmlParser().ParseDocumentAsync(await response.Content.ReadAsStringAsync());
-        Assert.NotNull(revealed.QuerySelector(".flashcard.is-revealed"));
-        Assert.Empty(revealed.QuerySelectorAll(".flashcard [data-tts]"));
+        var card = await RevealFlashcardAsync(quizId, PracticeDirection.SourceToTarget);
+        Assert.Equal("Freestyle", card.PromptLanguage);
+        Assert.Equal("Freestyle", card.AnswerLanguage);
     }
-
-    private static void AssertTargetPronunciation(IElement card, bool visible)
-    {
-        var buttons = card.QuerySelectorAll("[data-tts]");
-        if (!visible)
-        {
-            Assert.Empty(buttons);
-            return;
-        }
-        var button = Assert.Single(buttons);
-        Assert.Equal("dom", button.GetAttribute("data-tts"));
-        Assert.Equal("Polish", button.GetAttribute("data-tts-lang"));
-        Assert.Equal("button", button.GetAttribute("type"));
-        Assert.Equal("false", button.GetAttribute("aria-pressed"));
-        Assert.Equal("dom", button.PreviousElementSibling?.TextContent);
-        Assert.True(button.ParentElement!.ClassList.Contains("card-text-row"));
-        Assert.Equal(button, button.ParentElement.LastElementChild);
-    }
-
-    private async Task<IDocument> ReadPageAsync()
-    {
-        var response = await _client.GetAsync("/Anki");
-        response.EnsureSuccessStatusCode();
-        return await new HtmlParser().ParseDocumentAsync(await response.Content.ReadAsStringAsync());
-    }
-
-    private static string Token(IParentNode node) =>
-        node.QuerySelector("input[name='__RequestVerificationToken']")!.GetAttribute("value")!;
 
     public void Dispose()
     {

@@ -1,4 +1,7 @@
+using System.Security.Claims;
 using Glosify.Data;
+using Glosify.Models.Api;
+using Microsoft.AspNetCore.Http;
 using Glosify.Models.Entities;
 using Glosify.Services.Ai;
 using Glosify.Services.Ai.Generation;
@@ -152,6 +155,19 @@ public sealed class TextTranslationServiceTests
     }
 
     [Fact]
+    public async Task Browser_delete_rejects_missing_antiforgery_token_before_removing_content()
+    {
+        using var app = new AvatarFixture();
+        using var client = await app.Client("learner");
+        var url = $"/api/web/translations/{Guid.NewGuid()}";
+        using var response = await client.DeleteAsync(url);
+        await response.AssertProblemAsync(System.Net.HttpStatusCode.BadRequest);
+        await app.Antiforgery(client);
+        using var withToken = await client.DeleteAsync(url);
+        await withToken.AssertProblemAsync(System.Net.HttpStatusCode.NotFound);
+    }
+
+    [Fact]
     public void Persistence_and_http_contracts_enforce_ownership_and_explicit_deletion()
     {
         using var context = CreateContext();
@@ -191,7 +207,8 @@ public sealed class TextTranslationServiceTests
 
         Assert.NotEmpty(typeof(TranslationsController).GetCustomAttributes(typeof(AuthorizeAttribute), true));
         var delete = typeof(TranslationsController).GetMethod(nameof(TranslationsController.Delete))!;
-        Assert.NotEmpty(delete.GetCustomAttributes(typeof(ValidateAntiForgeryTokenAttribute), true));
+        Assert.NotEmpty(delete.GetCustomAttributes(typeof(HttpDeleteAttribute), true));
+        Assert.Empty(delete.GetCustomAttributes(typeof(IgnoreAntiforgeryTokenAttribute), true));
         Assert.True(typeof(ApiControllerBase).IsAssignableFrom(typeof(TranslatorApiController)));
 
         var validation = Assert.IsType<ApiError>(
@@ -206,6 +223,34 @@ public sealed class TextTranslationServiceTests
         var missing = Assert.IsType<ApiError>(
             ApiExceptionMapper.Map(new SavedTranslationNotFoundException()));
         Assert.Equal(404, missing.StatusCode);
+    }
+
+    [Fact]
+    public async Task Extension_save_returns_a_history_link_to_the_browser_page()
+    {
+        await using var db = CreateContext();
+        var operation = Guid.NewGuid();
+        await AddCompletedTranslationAsync(db, "owner", operation);
+        var controller = new TranslatorApiController(CreateService(db))
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "owner")], "test")),
+                },
+            },
+        };
+        var response = await controller.Save(new SaveTranslationRequest
+        {
+            SessionId = Guid.NewGuid(), RequestId = Guid.NewGuid(), TranslationOperationId = operation,
+            SourceText = "Hello", TranslatedText = "Hej", SourceLanguage = "auto",
+            DetectedSourceLanguage = "en", TargetLanguage = "sv",
+        }, CancellationToken.None);
+        var result = Assert.IsType<CreatedResult>(response.Result);
+        var dto = Assert.IsType<SavedTranslationCreatedDto>(result.Value);
+        Assert.Equal($"/Translations/{dto.SessionId:D}", dto.HistoryUrl);
+        Assert.Equal(dto.HistoryUrl, result.Location);
     }
 
     [Fact]

@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Glosify.Filters;
 using Glosify.Infrastructure.Api;
 using Glosify.Services.Ai;
@@ -119,6 +120,28 @@ public sealed class ApiProblemDetailsContractTests
         Assert.Equal("application/json", response.Content.Headers.ContentType?.MediaType);
         using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         Assert.True(json.RootElement.GetProperty("paths").TryGetProperty("/api/quizzes", out _));
+        Assert.False(json.RootElement.GetProperty("paths").TryGetProperty("/api/web/quizzes", out _));
+    }
+
+    [Fact]
+    public async Task BrowserOpenApiDescribesOnlyBrowserEndpointsAndSupportsLargeUtf8Imports()
+    {
+        using var factory = CreateFactory();
+        using var document = JsonDocument.Parse(await factory.CreateClient().GetStringAsync("/openapi/web.json"));
+        var paths = document.RootElement.GetProperty("paths");
+        Assert.All(paths.EnumerateObject(), path => Assert.StartsWith("/api/web/", path.Name));
+        Assert.True(paths.TryGetProperty("/api/web/quizzes", out _));
+        var import = paths.GetProperty("/api/web/quizzes/import/PreviewJsonImport").GetProperty("post");
+        Assert.True(import.GetProperty("requestBody").GetProperty("content").TryGetProperty("multipart/form-data", out _));
+
+        var apiRoot = factory.Services.GetRequiredService<IWebHostEnvironment>().ContentRootPath;
+        var snapshot = Path.Combine(apiRoot, "..", "Glosify.Web", "openapi.json");
+        var expected = JsonNode.Parse(await File.ReadAllTextAsync(snapshot))!.AsObject();
+        var actual = JsonNode.Parse(document.RootElement.GetRawText())!.AsObject();
+        expected.Remove("servers");
+        actual.Remove("servers");
+        Assert.True(JsonNode.DeepEquals(expected, actual),
+            "Browser endpoints changed. Refresh Glosify.Web/openapi.json and regenerate the TypeScript client.");
     }
 
     private static WebApplicationFactory<Program> CreateFactory(IPaidServiceGate? paidServiceGate = null) =>

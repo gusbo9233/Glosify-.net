@@ -1,3 +1,4 @@
+using Glosify.Contracts;
 using Glosify.Controllers;
 using Glosify.Data;
 using Glosify.Models.Entities;
@@ -14,16 +15,16 @@ public sealed class GameUsageSqlTests
     {
         var from = DateTimeOffset.UtcNow.AddHours(-1); var to=from.AddMinutes(30);
         var controller = new GameUsageAdminController(db);
-        Assert.IsType<ViewResult>(await controller.Index(from,to,null,null,null,null,null,default));
-        Assert.Equal(0m,controller.ViewData["EstimatedUsd"]); Assert.Equal(0,controller.ViewData["Sessions"]);
+        var empty = Assert.IsType<GameUsageReport>(Assert.IsType<OkObjectResult>(await controller.Index(from,to,null,null,null,null,null,default)).Value);
+        Assert.Equal(0m,empty.EstimatedUsd); Assert.Equal(0,empty.Sessions);
         var session=Guid.NewGuid().ToString("N");
         db.AddRange(new GameUsageEvent {Id=Guid.NewGuid(),UserId="admin",SessionId=session,Provider="game",Operation="session.active",StartedAt=from.AddMinutes(-1),AudioSeconds=60},
             new GameUsageEvent {Id=Guid.NewGuid(),UserId="admin",SessionId=session,Provider="game",Operation="session.active",StartedAt=from.AddMinutes(1),AudioSeconds=150},
             new GameUsageEvent {Id=Guid.NewGuid(),UserId="admin",SessionId=session,Provider="openai",Model="gpt-6-luna",Operation="starting-location",StartedAt=from.AddMinutes(2),EstimatedUsd=.001m});
         await db.SaveChangesAsync();
-        Assert.IsType<ViewResult>(await controller.Index(from,to,"admin","openai",null,null,session,default));
-        Assert.Equal(.001m,controller.ViewData["EstimatedUsd"]); Assert.Equal(90m,controller.ViewData["ActiveSeconds"]);
-        var row=Assert.Single(Assert.IsType<List<GameUsageBreakdown>>(controller.ViewData["Breakdown"]));
+        var report = Assert.IsType<GameUsageReport>(Assert.IsType<OkObjectResult>(await controller.Index(from,to,"admin","openai",null,null,session,default)).Value);
+        Assert.Equal(.001m,report.EstimatedUsd); Assert.Equal(90m,report.ActiveSeconds);
+        var row=Assert.Single(report.Breakdown);
         Assert.Equal("starting-location",row.Operation); Assert.Equal(1,row.Calls);
     });
 
