@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 using Glosify.Models;
 using Glosify.Services.Flashcards;
 using Glosify.Services.Language;
@@ -63,5 +64,6 @@ public sealed record PracticeStep(
     }
 }
 
-public sealed record TypingSubmission(string SessionId, int ExpectedIndex, [param: StringLength(8192)] string UserAnswer);
+public sealed record TypingSubmission(
+    string SessionId, [property: JsonRequired] int ExpectedIndex, [param: StringLength(8192)] string UserAnswer);
 public sealed record TypingFeedback(PracticeStep Step, bool IsCorrect, string CorrectAnswer, string Example, string ExampleTranslation);

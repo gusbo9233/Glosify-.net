@@ -414,6 +414,27 @@ public sealed class AnkiPageTests : IDisposable
         return quizId;
     }
 
+    [Fact]
+    public async Task Typing_requires_an_explicit_index_even_for_the_first_prompt()
+    {
+        var quizId = await SeedAsync();
+        await _client.SetWebAntiforgeryAsync();
+        using var start = await _client.PostAsJsonAsync("/api/web/practice/typing", new PracticeStart(quizId));
+        start.EnsureSuccessStatusCode();
+        var step = Assert.IsType<PracticeStep>(await start.Content.ReadFromJsonAsync<PracticeStep>());
+        Assert.Equal(0, step.Index);
+
+        const string url = "/api/web/practice/typing/answer";
+        using var missing = await _client.PostAsJsonAsync(url, new { step.SessionId, UserAnswer = "dom" });
+        await missing.AssertProblemAsync(HttpStatusCode.BadRequest);
+
+        using var valid = await _client.PostAsJsonAsync(url, new TypingSubmission(step.SessionId, 0, "dom"));
+        valid.EnsureSuccessStatusCode();
+        var result = Assert.IsType<TypingFeedback>(await valid.Content.ReadFromJsonAsync<TypingFeedback>());
+        Assert.True(result.IsCorrect);
+        Assert.Equal(1, result.Step.Index);
+    }
+
     [Theory]
     [InlineData(true, PracticeDirection.SourceToTarget)]
     [InlineData(true, PracticeDirection.TargetToSource)]
