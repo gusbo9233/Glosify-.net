@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Glosify.Extensions;
+using Glosify.Services.Payments;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.DependencyInjection;
@@ -103,6 +104,35 @@ public sealed class BookUploadRateLimitTests
 
         using var anotherUser = await limiter.AcquireAsync(CreateContext(path, "user-2"), 1);
         Assert.True(anotherUser.IsAcquired);
+    }
+
+    [Fact]
+    public async Task Checkout_counts_requests_per_signed_in_user_and_requires_antiforgery()
+    {
+        using var app = new AvatarFixture
+        {
+            Overrides = services => services.PostConfigure<StripeOptions>(options => options.Enabled = false)
+        };
+        const string url = "/api/web/payments/checkout?packageKey=test";
+        using var client = await app.Client("buyer");
+        using var missing = await client.PostAsync(url, null);
+        await missing.AssertProblemAsync(System.Net.HttpStatusCode.BadRequest);
+
+        // A verified request reaches the disabled checkout action. No Stripe call is made.
+        await app.Antiforgery(client);
+        for (var attempt = 2; attempt <= 10; attempt++)
+        {
+            using var accepted = await client.PostAsync(url, null);
+            await accepted.AssertProblemAsync(System.Net.HttpStatusCode.NotFound);
+        }
+        using var rejected = await client.PostAsync(url, null);
+        Assert.Equal(System.Net.HttpStatusCode.TooManyRequests, rejected.StatusCode);
+        Assert.NotNull(rejected.Headers.RetryAfter);
+
+        using var other = await app.Client("other-buyer");
+        await app.Antiforgery(other);
+        using var available = await other.PostAsync(url, null);
+        await available.AssertProblemAsync(System.Net.HttpStatusCode.NotFound);
     }
 
     [Theory]
