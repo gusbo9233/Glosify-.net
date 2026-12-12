@@ -69,11 +69,18 @@ export async function renderPreviews(previews: HTMLCanvasElement[], signal?: Abo
     };
 
     const queuePreview = (canvas: HTMLCanvasElement) => {
-        if (canvas.classList.contains?.('is-rendered') || canvas.dataset.previewQueued === 'true') return;
+        if (signal?.aborted || canvas.classList.contains?.('is-rendered') || canvas.dataset.previewQueued === 'true') return;
         canvas.dataset.previewQueued = 'true';
         pending.push(canvas);
         runNext();
     };
+
+    signal?.addEventListener('abort', () => {
+        // A shelf refresh can reuse the same canvases. Active renders clear
+        // their own flags in finally, but queued renders will never start.
+        for (const canvas of pending) delete canvas.dataset.previewQueued;
+        pending.length = 0;
+    }, { once: true });
 
     if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
