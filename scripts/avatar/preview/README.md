@@ -9,9 +9,12 @@ Prepare the pinned source assets with `scripts/avatar/prepare-human.py` as
 described in the parent README. The additional round-head target is pinned in
 `human-source.json`; existing source caches need that file as well.
 
-From the repository root:
+From the repository root with Node.js 24, build the shared web decoder
+before the viewer. The preview serves it from `Glosify.Web/public/js/avatar/`.
 
 ```sh
+npm ci --prefix Glosify.Web/engines
+npm run build --prefix scripts/avatar
 npm ci --prefix scripts/avatar
 mkdir -p output/likeness-avatar/models output/likeness-avatar/renders
 blender --background --factory-startup --python-exit-code 1 \

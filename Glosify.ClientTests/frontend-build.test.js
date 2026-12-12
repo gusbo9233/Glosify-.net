@@ -5,9 +5,10 @@ import { createHash } from 'node:crypto';
 import { once } from 'node:events';
 import { cp, mkdtemp, readFile, readdir, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { basename, join } from 'node:path';
+import { basename, join, relative } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { routes as previewAssets } from '../scripts/avatar/preview/assets.mjs';
 
 for (const scenario of ['watch mode', 'a failed Debug build']) {
     test(`production assets are rebuilt after ${scenario} with unchanged sources`, { timeout: 90_000 }, async t => {
@@ -24,6 +25,13 @@ for (const scenario of ['watch mode', 'a failed Debug build']) {
         const build = () => execFileSync(process.execPath, ['build.mjs', '--production'], { cwd, timeout: 30_000 });
 
         build();
+        // Resolve the authoring preview's worker URLs against this clean web build.
+        const web = fileURLToPath(new URL('../Glosify.Web/', import.meta.url));
+        for (const suffix of ['', '.LEGAL.txt']) {
+            const [file] = previewAssets.get('/js/avatar/meshopt.worker.js' + suffix);
+            const built = join(temporary, relative(web, fileURLToPath(file)));
+            assert.ok((await stat(built)).size > 0, 'Missing preview asset: ' + built);
+        }
         const productionScene = hash(await readFile(scene));
         const productionStyles = hash(await readFile(stylesheet));
         if (scenario === 'a failed Debug build') {

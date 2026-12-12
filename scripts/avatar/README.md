@@ -203,19 +203,22 @@ reduces background effects. The selected mode is saved locally.
 See [the performance check](performance-review.md) for measurements and remaining
 model-loading costs.
 
-## Rebuild the viewer
+## Rebuild the browser renderer
+
+From the repository root with Node.js 24, build the shared browser assets.
 
 ```sh
-cd scripts/avatar
-npm ci --ignore-scripts
-npm run build
+npm ci --prefix Glosify.Web/engines
+npm run build --prefix scripts/avatar
 ```
 
-Commit `scene.min.js`, `meshopt.worker.js`, and their `.LEGAL.txt` notices with source changes. Dependencies are pinned
-in the lockfile; the generated bundle is loaded only on the avatar page. Babylon.js
-is Apache-2.0 licensed; linked license comments accompany the bundle.
+The build writes `scene.min.js`, `meshopt.worker.js` and their `.LEGAL.txt`
+notices to the ignored `Glosify.Web/public/js/avatar/` directory. The web
+build runs the same step. Keep source and lockfile changes in version control.
+The avatar page loads the generated renderer with its Babylon.js Apache-2.0
+license notice.
 The meshoptimizer 0.24.0 decoder is MIT-licensed and bundled into a 27 KB local
-worker. `meshopt.js` registers the glTF loader adapter, so no CDN scripts, blob
+worker. `meshopt.ts` registers the glTF loader adapter, so no CDN scripts, blob
 workers or network decoder downloads are used. Each model load owns one worker
 and terminates it when loading finishes or fails. Only the exact worker script
 response permits WebAssembly in its CSP; pages keep `script-src 'self'`, and the
