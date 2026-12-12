@@ -88,7 +88,9 @@ export class Conversation {
   private listeners = new Set<() => void>()
   private selection?: Selection
   private initializing?: Promise<void>
-  private historyVersion = 0
+  // The map identifies the current history request and records feedback saved
+  // while that request is in flight, including explicit clears.
+  private loadingHistory?: Map<string, api.AssistantFeedbackView | null>
   private catalogVersion = 0
   private drafts = new Map<string, string>()
   private sending = new Set<string>()
@@ -170,7 +172,7 @@ export class Conversation {
       this.snapshot.messages.some((m) => m.role === 'model' && m.runId === run.id)
     )
       return
-    ++this.historyVersion
+    this.loadingHistory = undefined
     this.patch({ run })
     if (!this.failures.has(run.threadId)) {
       if (run.status === 'failed') this.status(run.reason || this.t('Client.AssistantRunFailed'), true)
@@ -292,7 +294,7 @@ export class Conversation {
     if (!this.selection && this.snapshot.draft) this.drafts.set(thread, this.snapshot.draft)
     const selection: Selection = { thread }
     this.selection = selection
-    ++this.historyVersion
+    this.loadingHistory = undefined
     this.patch({
       thread,
       contextReady: false,
@@ -344,13 +346,17 @@ export class Conversation {
   async refreshHistory(initial = false) {
     const current = this.selection
     if (!current) return false
-    const version = ++this.historyVersion
+    const feedback = new Map<string, api.AssistantFeedbackView | null>()
+    this.loadingHistory = feedback
     try {
       const history = await api.getApiWebAssistantChatsThreadIdHistory(current.thread)
-      if (current !== this.selection || version !== this.historyVersion) return false
+      if (current !== this.selection || feedback !== this.loadingHistory) return false
       if (!Array.isArray(history.messages)) throw new Error()
       this.patch({
-        messages: history.messages,
+        messages: history.messages.map((message) => {
+          const saved = message.role === 'model' && message.turnId ? feedback.get(message.turnId) : undefined
+          return saved === undefined ? message : { ...message, feedback: saved }
+        }),
         run:
           initial || (this.snapshot.run && isTerminal(this.snapshot.run.status))
             ? undefined
@@ -358,10 +364,20 @@ export class Conversation {
       })
       return true
     } catch {
-      if (current === this.selection && version === this.historyVersion)
+      if (current === this.selection && feedback === this.loadingHistory)
         this.status(this.t('Client.GenericError'), true)
       return false
+    } finally {
+      if (feedback === this.loadingHistory) this.loadingHistory = undefined
     }
+  }
+  setFeedback(turn: string, feedback: api.AssistantFeedbackView | null) {
+    this.loadingHistory?.set(turn, feedback)
+    this.patch({
+      messages: this.snapshot.messages.map((message) =>
+        message.role === 'model' && message.turnId === turn ? { ...message, feedback } : message,
+      ),
+    })
   }
   async setContext(context: Attachment, confirmation: string) {
     const current = this.selection
@@ -412,7 +428,7 @@ export class Conversation {
       kind === 'transcript' && id === page.transcriptId && page.page
         ? { page: page.page, stream: page.stream ?? null }
         : null
-    ++this.historyVersion
+    this.loadingHistory = undefined
     this.sending.add(thread)
     this.failures.delete(thread)
     this.edit('')

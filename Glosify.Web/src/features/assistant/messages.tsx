@@ -14,9 +14,12 @@ import type { Conversation, Message } from './conversation'
 
 type ChatProps = { chat: Conversation }
 
-function Rating({ turn, feedback }: { turn: string; feedback?: api.AssistantFeedbackView | null }) {
+function Rating({
+  chat,
+  turn,
+  feedback: saved,
+}: ChatProps & { turn: string; feedback?: api.AssistantFeedbackView | null }) {
   const { t } = useApp()
-  const [saved, setSaved] = useState(feedback)
   const [thanks, setThanks] = useState(false)
   const save = useMutation({
     mutationFn: async ({ input }: { input?: api.AssistantFeedbackInput; details?: boolean }) => {
@@ -25,7 +28,7 @@ function Rating({ turn, feedback }: { turn: string; feedback?: api.AssistantFeed
       return null
     },
     onSuccess: (value, { details }) => {
-      setSaved(value)
+      chat.setFeedback(turn, value)
       setThanks(!!details)
     },
   })
@@ -224,7 +227,7 @@ function HistoryMessage({ message, chat }: ChatProps & { message: Message }) {
       )}
       <Problem error={action.error} />
       {message.role === 'model' && message.turnId && message.canRate && (
-        <Rating turn={message.turnId} feedback={message.feedback} />
+        <Rating chat={chat} turn={message.turnId} feedback={message.feedback} />
       )}
     </article>
   )
