@@ -32,6 +32,9 @@ Ctrl+C stops the web processes and leaves the SQL container running.
 | [localhost:7032](https://localhost:7032/readyz) | ASP.NET Core API. `/healthz` checks the process and `/readyz` checks dependencies. The voice socket goes directly from the HTTPS listener to this host. |
 | `localhost:1433` | Local SQL Server. The launcher builds the API and runs EF migrations against `GlosifyNextLocal`. |
 
+The launcher reads the local connection from the API's HTTPS launch profile
+so the EF migration and the API use the same database. It stops before
+migrating if that profile targets a different server or database.
 On a clean machine the launcher creates a fresh database. It never resets
 another database or imports users. This workspace was initialized from a
 copy of the earlier development database. The source database was left
@@ -97,7 +100,7 @@ host handshake, starts and stops both processes, and checks production
 assets. Run `npm run build --prefix Glosify.Web` again with the desired
 origins before serving a different production bundle.
 
-### Verification on 12 December 2026
+### Verification on 12–13 December 2026
 
 The Release solution build completed without warnings or errors. The Next.js
 production build, TypeScript checks, lint, formatting and OpenAPI comparison
@@ -113,8 +116,8 @@ extension counts include the Linux tab-capture journey run in GitHub Actions.
 | Chromium journeys against the published API and Next.js build | 67 |
 | Extension unit tests | 151 |
 | Extension browser journeys including real tab capture on Linux | 19 |
-| Python and Node.js release and test scripts | 21 |
-| **Total** | **2,793** |
+| Python and Node.js release and test scripts | 22 |
+| **Total** | **2,794** |
 
 Seven opt-in AI, translation and voice tests were skipped. The HTTPS development
 check also verified cookie login, return navigation, logout, cancelled requests,

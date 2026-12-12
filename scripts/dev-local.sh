@@ -36,7 +36,15 @@ if [[ "$(docker inspect --format '{{.State.Health.Status}}' glosify-sql)" != hea
   echo "Local SQL Server did not become ready." >&2
   exit 1
 fi
-export ConnectionStrings__DefaultConnection='Server=localhost,1433;Database=GlosifyNextLocal;User Id=sa;Password=Local_Dev_Only_1;Encrypt=True;TrustServerCertificate=True;'
+# EF and dotnet run must use the same local database. Reject extra connection
+# options that could override the server or database before applying migrations.
+ConnectionStrings__DefaultConnection="$(node -p 'require("./Glosify.Api/Properties/launchSettings.json").profiles.https.environmentVariables.ConnectionStrings__DefaultConnection')"
+local_sql='^Server=localhost,1433;Database=GlosifyNextLocal;User Id=sa;Password=[^;[:cntrl:]]+;Encrypt=True;TrustServerCertificate=True;$'
+if [[ ! "$ConnectionStrings__DefaultConnection" =~ $local_sql ]]; then
+  echo 'The HTTPS launch profile must select the local GlosifyNextLocal SQL database.' >&2
+  exit 2
+fi
+export ConnectionStrings__DefaultConnection
 dotnet tool restore
 dotnet build Glosify.Api
 dotnet ef database update --project Glosify.Api --no-build
