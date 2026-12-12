@@ -19,7 +19,13 @@ const execFileAsync = promisify(execFile);
 test("sign-in opens a tab in the same window and completes the PKCE callback", async () => {
   const harness = await launchHarness();
   try {
-    await harness.control.evaluate(() => chrome.runtime.sendMessage({ type: "popup:sign-out" }));
+    // The test stores its token after launching the worker. Reload that state
+    // and finish the initial account refresh before signing out via the popup.
+    await restoreTestState(harness.control);
+    await harness.control.reload();
+    await expect(harness.control.locator("#email")).toHaveText("extension@example.test");
+    await harness.control.getByRole("button", { name: "Sign out" }).click();
+    await expect(harness.control.getByRole("button", { name: "Connect GlobeGlotter" })).toBeVisible();
     const originalWindow = await harness.control.evaluate(async () => (await chrome.tabs.getCurrent()).windowId);
     const newPage = harness.context.waitForEvent("page");
     await harness.control.getByRole("button", { name: "Connect GlobeGlotter" }).click();
@@ -132,6 +138,20 @@ test("same-document navigation continues and full navigation stops capture", asy
     await expect.poll(() => extensionState(harness.worker)).toMatchObject({ active: false });
     await expect.poll(() => harness.mock.deletedSessions).toBe(1);
     await expect.poll(() => harness.mock.drainRequests).toBe(1);
+  } finally {
+    await harness.close();
+  }
+});
+
+test("transcripts open in the study app on a separate origin from the relay", async () => {
+  const harness = await launchHarness();
+  try {
+    const [library] = await Promise.all([
+      harness.control.context().waitForEvent("page"),
+      harness.control.evaluate(() => chrome.runtime.sendMessage({ type: "popup:open-transcripts" })),
+    ]);
+    await expect(library).toHaveURL(harness.mock.alternateBaseUrl + "/transcripts");
+    await expect(library.getByRole("heading")).toHaveText("Transcript library");
   } finally {
     await harness.close();
   }
@@ -286,6 +306,7 @@ async function launchHarness({
       await cp(path.join(artifactsRoot, builtProfile), extensionRoot, { recursive: true });
       await writeFile(path.join(extensionRoot, "config.js"), `export const CONFIG = Object.freeze(${JSON.stringify({
         glosifyBaseUrl: mock.baseUrl,
+        glosifyWebUrl: mock.alternateBaseUrl,
         testHooksEnabled: true,
         captureMode,
         allowInsecureRelay: true,
@@ -442,6 +463,11 @@ async function startMockGlosify({ createDelayMs = 0, finalCaption, refreshStatus
   };
   const requestHandler = async (request, response) => {
     const url = new URL(request.url, "http://127.0.0.1");
+    if (url.pathname === "/transcripts" && request.socket.localPort === alternateServer.address().port) {
+      response.writeHead(200, { "Content-Type": "text/html" });
+      response.end("<!doctype html><h1>Transcript library</h1>");
+      return;
+    }
     if (url.pathname === "/extension/connect") {
       if (url.searchParams.get("redirect_uri") !== `https://${extensionId}.chromiumapp.org/glosify`) {
         response.writeHead(400);

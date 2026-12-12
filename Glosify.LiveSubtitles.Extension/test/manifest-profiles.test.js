@@ -49,6 +49,7 @@ test("Store-local profile retains the published extension ID for local authentic
 test("test hooks and audio capture mode are independent profile settings", async () => {
   assert.deepEqual(await readConfig("development"), {
     glosifyBaseUrl: "https://localhost:7032",
+    glosifyWebUrl: "https://localhost:3000",
     testHooksEnabled: false,
     captureMode: "tab",
     allowInsecureRelay: false,
@@ -61,6 +62,7 @@ test("test hooks and audio capture mode are independent profile settings", async
   });
   assert.deepEqual(await readConfig("store-local"), {
     glosifyBaseUrl: "https://localhost:7032",
+    glosifyWebUrl: "https://localhost:3000",
     testHooksEnabled: false,
     captureMode: "tab",
     allowInsecureRelay: false,

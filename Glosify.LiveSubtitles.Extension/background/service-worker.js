@@ -200,7 +200,7 @@ async function handleMessage(message) {
       await setSaveTranscript(Boolean(message.enabled), message.quizLanguageCode);
       return publicState();
     case "popup:open-transcripts":
-      await chrome.tabs.create({ url: new URL("/Transcripts", CONFIG.glosifyBaseUrl).toString() });
+      await chrome.tabs.create({ url: new URL("/transcripts", CONFIG.glosifyWebUrl ?? CONFIG.glosifyBaseUrl).toString() });
       return publicState();
     case "popup:start":
       await startSession();
