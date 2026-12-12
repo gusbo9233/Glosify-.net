@@ -25,6 +25,44 @@ const sample: StarterSample = {
 }
 
 describe('in-memory practice', () => {
+  it.each([
+    ['fr', 's’il vous plaît', " S'IL VOUS PLAÎT ".normalize('NFD')],
+    ['tr', 'İyiyim', 'iyiyim'],
+    ['free', 'Mercury', 'MERCURY'],
+  ])(
+    'grades %s answers with the answer locale and normalized punctuation',
+    async (contentCode, target, value) => {
+      const { first, send } = previewSession(
+        { ...sample, contentCode, cards: [{ source: 'prompt', target }] },
+        new URLSearchParams(),
+      )
+      expect((await send(first, { kind: 'answer', value })).feedback?.isCorrect).toBe(true)
+    },
+  )
+
+  it('accepts each translation of the same reverse prompt even in a selection or retry', async () => {
+    const { first, send } = previewSession(
+      {
+        ...sample,
+        contentCode: 'fr',
+        cards: [
+          { source: 'hello', target: 'bonjour' },
+          { source: 'thank you', target: 'merci' },
+          { source: 'good morning', target: 'bonjour' },
+        ],
+      },
+      new URLSearchParams('practiceDirection=target-to-source&selectedWordIds=0'),
+    )
+    expect(first).toMatchObject({ prompt: 'bonjour', total: 1 })
+    const wrong = await send(first, { kind: 'answer', value: 'thank you' })
+    expect(wrong.feedback?.isCorrect).toBe(false)
+    const retry = await send(wrong.step, { kind: 'retry' })
+    const right = await send(retry.step, { kind: 'answer', value: 'good morning' })
+    expect(right.step).toMatchObject({ correct: 1, incorrect: 0 })
+    const restart = await send(right.step, { kind: 'restart' })
+    expect((await send(restart.step, { kind: 'answer', value: 'hello' })).feedback?.isCorrect).toBe(true)
+  })
+
   it('grades typing, retries mistakes and restarts the full session without an API call', async () => {
     const fetcher = vi.fn()
     vi.stubGlobal('fetch', fetcher)

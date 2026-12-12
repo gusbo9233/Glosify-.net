@@ -1,4 +1,5 @@
 import * as api from '@/api/generated/client'
+import { isReversePractice, matchesSampleAnswer } from '@engines/guest/practice'
 
 export type Mode = 'flashcards' | 'typing'
 export function isMode(value: string): value is Mode {
@@ -78,7 +79,8 @@ export function personalSession(mode: Mode): Send {
 // A preview keeps only the current tab's in-memory progress. Sample IDs never
 // cross into the authenticated practice endpoints.
 export function previewSession(sample: api.StarterSample, query: URLSearchParams) {
-  const reverse = (query.get('practiceDirection') ?? query.get('PracticeDirection')) === 'target-to-source'
+  const reverse = isReversePractice(query)
+  const answerLocale = reverse || sample.contentCode === 'free' ? sample.sourceCode : sample.contentCode
   const all = sample.cards.map((c) =>
     reverse ? { prompt: c.target, answer: c.source } : { prompt: c.source, answer: c.target },
   )
@@ -128,7 +130,7 @@ export function previewSession(sample: api.StarterSample, query: URLSearchParams
     if (command.kind === 'reveal') return { step: { ...step, answer: card.answer } }
     const correct =
       command.kind === 'answer'
-        ? command.value.toLowerCase().trim() === card.answer.toLowerCase().trim()
+        ? matchesSampleAnswer(all, card.prompt, command.value, answerLocale)
         : command.kind === 'good'
     if (!correct) missed.push(card)
     const next = {
