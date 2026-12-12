@@ -56,6 +56,15 @@ describe('same-origin browser API', () => {
     expect(new Headers(options?.headers).get('Content-Type')).toBeNull()
   })
 
+  it.each([204, 200])('finishes reading an empty %i response before returning', async (status) => {
+    const response = new Response(null, { status, headers: status === 200 ? { 'Content-Length': '0' } : {} })
+    const read = vi.spyOn(response, 'text')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response))
+    const { request } = await import('./request')
+    await expect(request('/api/web/quizzes')).resolves.toBeUndefined()
+    expect(read).toHaveBeenCalledOnce()
+  })
+
   it.each([401, 400, 409, 429, 500])(
     'surfaces Problem Details and never replays a %i response',
     async (status) => {

@@ -67,7 +67,11 @@ export async function request<T>(url: string, init: RequestInit = {}): Promise<T
     if (response.status === 401) window.dispatchEvent(new Event('session-expired'))
     throw new ApiError(response.status, problem)
   }
-  if (response.status === 204 || response.headers.get('content-length') === '0') return undefined as T
+  if (response.status === 204 || response.headers.get('content-length') === '0') {
+    // Chromium can expose an empty stream and cancel the request if it goes unread.
+    await response.text()
+    return undefined as T
+  }
   if (response.headers.get('content-type')?.includes('json')) return response.json()
   throw new Error('Expected a JSON response. Reload and try again.')
 }

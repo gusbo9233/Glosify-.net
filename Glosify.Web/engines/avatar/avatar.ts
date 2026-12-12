@@ -228,7 +228,11 @@ async function requestJson<T = unknown>(path: string, options: RequestInit = {},
             const problem = await response.json().catch(() => ({}));
             throw Object.assign(new Error(problemMessage(problem) || localize('Avatar.RequestFailed', 'The voice request failed. Please retry.')), { status: response.status });
         }
-        return (response.status === 204 ? null : await response.json()) as T;
+        if (response.status === 204) {
+            await response.text();
+            return null as T;
+        }
+        return await response.json() as T;
     } catch (error) {
         if (controller.signal.aborted) throw new Error(localize('Avatar.Timeout', 'Voice connection timed out. Please try again.'), { cause: error });
         throw error;

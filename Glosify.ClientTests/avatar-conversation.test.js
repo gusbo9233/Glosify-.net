@@ -64,6 +64,13 @@ function setup(mode = 'push-to-talk', storage, translations = {}) {
     };
 }
 
+test('an empty voice response finishes reading before the session request resolves', async () => {
+    const h = setup();
+    h.run("fetch = async () => ({ ok: true, status: 204, text: async () => { wire('read'); return ''; } });");
+    assert.equal(await h.run("api('/api/avatar/preferences', { autoSaveConversations: false })"), null);
+    assert.deepEqual(h.sent, ['read']);
+});
+
 test('push-to-talk preserves initial audio through a two-second provider setup', async () => {
     const h = setup(); h.run('press()');
     for (let i = 0; i < 10; i++) h.frame(i);
