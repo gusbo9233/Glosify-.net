@@ -1,0 +1,18 @@
+{
+  "avatar/avatar.js": {
+    "source": "avatar/avatar.ts",
+    "format": "esm"
+  },
+  "avatar/scene.min.js": {
+    "source": "avatar/scene.source.ts",
+    "format": "esm"
+  },
+  "avatar/meshopt.worker.js": {
+    "source": "avatar/meshopt.worker.source.ts",
+    "format": "iife"
+  },
+  "avatar/capture.worklet.js": {
+    "source": "avatar/capture.worklet.ts",
+    "format": "iife"
+  }
+}

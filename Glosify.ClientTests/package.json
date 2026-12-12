@@ -6,6 +6,6 @@
     "node": "24.x"
   },
   "scripts": {
-    "test": "node ../Glosify/Frontend/test.mjs"
+    "test": "node ../Glosify.Web/engines/test.mjs"
   }
 }

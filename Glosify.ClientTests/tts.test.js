@@ -45,6 +45,17 @@ test('browser provider never calls ElevenLabs and honors the selected browser vo
     assert.equal(h.spoken[0].voice.voiceURI, 'sv-local');
 });
 
+test('paid playback retries token acquisition on the next play after a failure', async () => {
+    const h = setup();
+    const items = [{ text: 'Hej', lang: 'sv', provider: 'elevenlabs', maxCredits: 2 }];
+    h.error.value = '';
+    assert.equal((await h.api.playQueue(items)).state, 'error');
+    assert.equal(h.requests.length, 0);
+    h.error.value = 'new-token';
+    assert.equal((await h.api.playQueue(items)).state, 'completed');
+    assert.equal(h.requestOptions[0].headers.RequestVerificationToken, 'new-token');
+});
+
 test('the frozen speech facade sends the antiforgery token and explicit spending limit', async () => {
     const h = setup();
     assert.equal(Object.isFrozen(h.api), true);
@@ -54,6 +65,12 @@ test('the frozen speech facade sends the antiforgery token and explicit spending
     assert.equal(h.requestOptions[0].headers.RequestVerificationToken, 'speech-test-token');
     assert.equal(h.requestOptions[0].credentials, 'same-origin');
     assert.equal(JSON.parse(h.requestOptions[0].body).maxCredits, 2);
+});
+
+test('paid speech reports the problem title ahead of a legacy error when detail is missing', async () => {
+    const h = setup(async () => ({ ok: false, status: 429, json: async () => ({ title: 'Slow down', error: 'Legacy' }) }));
+    const result = await h.api.playQueue([{ text: 'Hej', lang: 'sv', provider: 'elevenlabs' }]);
+    assert.equal(result.error.message, 'Slow down');
 });
 
 for (const status of [401, 402, 429, 501, 502, 503]) {

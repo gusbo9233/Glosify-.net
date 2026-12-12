@@ -21,6 +21,7 @@ async function setup() {
     });
     const { createReaderSpeech } = await loadBrowserModule(new URL('./build/books/speech.js', import.meta.url), context);
     const speech = createReaderSpeech({
+        root: context.document, signal: new AbortController().signal,
         page: () => ({ documentId: 'book-1', pageNumber: 1, segments: [{ index: 0, sourceText: 'The complete page.' }],
             readingLanguage: 'Polish', detectedLanguage: 'English' }),
         captureReaderSelection: () => live,

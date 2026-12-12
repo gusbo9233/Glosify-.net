@@ -6,6 +6,9 @@
     "node": "24.x"
   },
   "scripts": {
+    "engines": "npm run build --prefix engines -- --production",
+    "predev": "npm run engines",
+    "prebuild": "npm run engines",
     "dev": "bash scripts/dev-https.sh",
     "build": "next build",
     "start": "next start --hostname localhost",

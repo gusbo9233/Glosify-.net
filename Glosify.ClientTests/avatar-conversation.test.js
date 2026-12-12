@@ -2,7 +2,8 @@ import { loadBrowserModule } from './browser-module.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { errorMessage, errorStatus } from './build/shared/errors.js';
+import { createTextFormatter } from './build/shared/localization.js';
+import { errorMessage, errorStatus, problemMessage } from './build/shared/errors.js';
 import { normalizeQuality } from './build/avatar/render-quality.js';
 import { preserveConversation } from './build/avatar/retention.js';
 import { transcriptPresentation } from './build/avatar/transcript.js';
@@ -10,7 +11,7 @@ import { createConversationMemory } from './build/avatar/memory.js';
 import { readFileSync } from 'node:fs';
 
 const source = readFileSync(new URL('./build/avatar/avatar.cjs', import.meta.url), 'utf8');
-function setup(mode = 'push-to-talk', storage) {
+function setup(mode = 'push-to-talk', storage, translations = {}) {
     const elements = new Map(), sent = [], listeners = {}, listenerOptions = {}, windowListeners = {}, timers = new Map();
     const modeInput = { value: mode, listeners: {}, addEventListener(name, action) { this.listeners[name] = action; } };
     const element = id => {
@@ -33,7 +34,8 @@ function setup(mode = 'push-to-talk', storage) {
         wire: value => sent.push(value),
     });
     const dependencies = {
-        '../shared/errors.js': { errorMessage, errorStatus },
+        '../shared/errors.js': { errorMessage, errorStatus, problemMessage },
+        '../shared/localization.js': { text: createTextFormatter(JSON.stringify(translations)) },
         './render-quality.js': { normalizeQuality },
         './transcript.js': { transcriptPresentation },
         './retention.js': { preserveConversation },
@@ -133,6 +135,20 @@ test('current learning language is a label and starting submits the chosen quiz 
     assert.deepEqual(JSON.parse(JSON.stringify(request.body)), { quizId: 'polish-quiz', characterId: 'kwame', memoryId: null, practiceContext: 'Practice ordering coffee' });
     assert.equal(h.sent.at(-1).socketUrl, 'wss://localhost/api/avatar/sessions/session/voice');
     assert.equal(h.elements.get('avatar-quiz').disabled, true);
+});
+
+test('spoken conversation updates use the display language without changing state or playback', () => {
+    const h = setup('push-to-talk', undefined, {
+        'Avatar.Listening': 'Lyssnar',
+        'Avatar.Usage': 'Lyssning {1} / Svar {2} / Tal {3} · {0} krediter',
+        'Avatar.OpenSettings': 'Öppna samtalsinställningarna',
+    });
+    h.run("setState('listening'); toggleSettings(false); showUsage({ total: 6, recognition: 3, replies: 2, speech: 1 });");
+    assert.equal(h.run('state'), 'listening');
+    assert.equal(h.elements.get('avatar-status').textContent, 'Lyssnar');
+    assert.equal(h.elements.get('avatar-spending').textContent, 'Lyssning 3 / Svar 2 / Tal 1 · 6 krediter');
+    assert.equal(h.elements.get('avatar-settings-toggle').attributes['aria-label'], 'Öppna samtalsinställningarna');
+    assert.equal(h.sent.length, 0);
 });
 
 test('no current learning language keeps talking disabled and explains how to choose one', async () => {
@@ -1138,18 +1154,20 @@ test('Space release does not finish an independently started pointer hold', asyn
     assert.equal(h.run('holding'), true);
     assert.deepEqual(h.commands(), ['listen']);
 });
-test('settings toggle stays at the top left of the open drawer and viewport edge when closed', () => {
+test('settings toggle exposes its state and controls the drawer at desktop and mobile widths', () => {
     const h = setup();
-    h.run('toggleSettings(true)');
-    assert.equal(h.elements.get('avatar-settings-toggle').style.left, '908px');
-    assert.equal(h.elements.get('avatar-settings-toggle').style.top, '32px');
-    h.run('toggleSettings(false)');
-    assert.equal(h.elements.get('avatar-settings-toggle').style.right, '0px');
-    h.run("window.innerWidth = 390; el('settings').getBoundingClientRect = () => ({ left: 48, right: 375, top: 80 }); toggleSettings(true)");
-    assert.equal(h.elements.get('avatar-settings-toggle').style.left, '56px');
-    assert.equal(h.elements.get('avatar-settings-toggle').style.top, '88px');
-    h.run("document.documentElement = { clientWidth: 375 }; positionSettingsToggle();");
-    assert.equal(h.elements.get('avatar-settings-toggle').style.left, '56px');
+    for (const width of [1200, 390]) {
+        h.run('window.innerWidth = ' + width);
+        const toggle = h.elements.get('avatar-settings-toggle');
+        for (const open of [false, true]) {
+            h.run('toggleSettings(' + open + ')');
+            assert.equal(toggle.attributes['aria-expanded'], String(open));
+            assert.equal(toggle.attributes['aria-label'], (open ? 'Close' : 'Open') + ' conversation settings');
+            assert.equal(h.elements.get('avatar-settings').hidden, !open);
+            assert.equal(toggle.style.left, undefined);
+            assert.equal(toggle.style.top, undefined);
+        }
+    }
 });
 
 test('Space starts hands-free from off and key release leaves it listening', async () => {
@@ -1165,24 +1183,24 @@ test('Space starts hands-free from off and key release leaves it listening', asy
     assert.equal(h.run('muted'), false);
 });
 
-test('RTL settings toggle uses the edge opposite the sidebar and follows the left drawer', () => {
+test('RTL settings can close by keyboard and return focus to the header', () => {
     const h = setup();
-    h.run("document.documentElement = { dir: 'rtl', clientWidth: 390 }; el('settings').getBoundingClientRect = () => ({ left: 0, right: 340 }); toggleSettings(false)");
-    assert.equal(h.elements.get('avatar-settings-toggle').style.left, '0px');
-    assert.equal(h.elements.get('avatar-settings-toggle').style.right, 'auto');
-    h.run('toggleSettings(true)');
-    assert.equal(h.elements.get('avatar-settings-toggle').style.left, '8px');
-    h.run("document.documentElement.dir = 'ltr'; toggleSettings(false)");
-    assert.equal(h.elements.get('avatar-settings-toggle').style.right, '0px');
-    assert.equal(h.elements.get('avatar-settings-toggle').style.left, 'auto');
+    h.run("document.documentElement = { dir: 'rtl', clientWidth: 390 }; toggleSettings(true)");
+    const toggle = h.elements.get('avatar-settings-toggle');
+    let focused = false;
+    toggle.focus = () => { focused = true; };
+    h.elements.get('avatar-settings').listeners.keydown({ key: 'Escape', preventDefault() {} });
+    assert.equal(focused, true);
+    assert.equal(toggle.attributes['aria-expanded'], 'false');
+    assert.equal(h.elements.get('avatar-settings').hidden, true);
+    assert.equal(toggle.style.right, undefined);
 });
-
 
 test('reopening settings reveals its panel after the page has scrolled', () => {
     const h = setup();
     let revealed = 0;
     const settings = h.elements.get('avatar-settings');
-    settings.scrollIntoView = options => { assert.equal(options.block, 'start'); revealed++; };
+    settings.scrollIntoView = options => { assert.equal(options.block, 'nearest'); revealed++; };
     h.run('toggleSettings(false)');
     h.elements.get('avatar-settings-toggle').listeners.click();
     assert.equal(settings.hidden, false);

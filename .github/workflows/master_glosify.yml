@@ -54,6 +54,8 @@ jobs:
           cache: npm
           cache-dependency-path: |
             Glosify/Frontend/package-lock.json
+            Glosify.Web/package-lock.json
+            Glosify.Web/engines/package-lock.json
             Glosify.ClientTests/package-lock.json
             Glosify.LiveSubtitles.Extension/package-lock.json
             Glosify.Translator.Extension/package-lock.json
@@ -74,6 +76,16 @@ jobs:
           npm ci --prefix Glosify/Frontend
           npm run lint --prefix Glosify/Frontend
           npm run typecheck --prefix Glosify/Frontend
+          npm ci --prefix Glosify.Web
+          npm ci --prefix Glosify.Web/engines
+          npm run generate --prefix Glosify.Web
+          git diff --exit-code -- Glosify.Web/src/api/generated
+          npm run format:check --prefix Glosify.Web
+          npm run typecheck --prefix Glosify.Web
+          npm run lint --prefix Glosify.Web
+          npm test --prefix Glosify.Web
+          npm run lint --prefix Glosify.Web/engines
+          npm run typecheck --prefix Glosify.Web/engines
 
       - name: Build
         run: dotnet build Glosify.slnx --configuration Release --no-restore

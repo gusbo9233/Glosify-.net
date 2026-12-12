@@ -45,10 +45,11 @@ for (const renderFails of [false, true]) {
             },
         };
 
-        await loadBrowserModule(new URL('./build/books/books-library.js', import.meta.url), vm.createContext({
+        const { renderPreviews } = await loadBrowserModule(new URL('./build/books/books-library.js', import.meta.url), vm.createContext({
             document: { querySelector: () => null, querySelectorAll: () => canvases },
             window: { devicePixelRatio: 1 },
         }), { './pdf-library.js': { loadPdfLibrary: async () => pdfjsFixture } });
+        await renderPreviews(canvases);
         await setImmediate();
         assert.equal(loaded.length, 3, 'The fourth thumbnail must wait for a queue slot');
 
