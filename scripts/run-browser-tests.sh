@@ -60,7 +60,8 @@ app_log="${GLOSIFY_BROWSER_APP_LOG:-$temporary_root/glosify-browser-$$.log}"
 web_log="${GLOSIFY_BROWSER_WEB_LOG:-$temporary_root/glosify-browser-web-$$.log}"
 mkdir -p "$(dirname "$app_log")" "$(dirname "$web_log")"
 # Generate an operator ID solely for fixtures in this browser test process.
-export GLOSIFY_BROWSER_ADMIN_USER_ID="$(node -p 'crypto.randomUUID()')"
+GLOSIFY_BROWSER_ADMIN_USER_ID="$(node -p 'crypto.randomUUID()')"
+export GLOSIFY_BROWSER_ADMIN_USER_ID
 
 app_pid=""
 web_pid=""
