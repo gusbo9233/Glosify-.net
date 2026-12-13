@@ -1,0 +1,43 @@
+# Trial only. Allocate a private Flycast IP first. Always use --no-public-ips
+# and --ha=false. Any public IP on this app would expose SQL Server.
+primary_region = "fra"
+kill_signal = "SIGTERM"
+kill_timeout = "60s"
+
+[build]
+  # Microsoft's SQL Server 2022 Linux image, pinned for this disposable trial.
+  image = "mcr.microsoft.com/mssql/server:2022-CU28-GDR1-ubuntu-22.04"
+
+[deploy]
+  strategy = "immediate"
+
+[env]
+  ACCEPT_EULA = "Y"
+  MSSQL_PID = "Developer"
+  MSSQL_MEMORY_LIMIT_MB = "2048"
+
+[[mounts]]
+  source = "trial_sql"
+  destination = "/var/opt/mssql"
+  initial_size = "3gb"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 1433
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[services.ports]]
+    port = 1433
+    handlers = []
+
+  [[services.tcp_checks]]
+    grace_period = "45s"
+    interval = "15s"
+    timeout = "5s"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 2
+  memory = "3gb"

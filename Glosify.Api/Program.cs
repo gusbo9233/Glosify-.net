@@ -237,9 +237,8 @@ var app = builder.Build();
     await demoScope.ServiceProvider.GetRequiredService<DemoAccountSeeder>().EnsureAsync();
 }
 
-// Azure App Service front ends terminate TLS and forward the client address in
-// X-Forwarded-* headers; without this, RemoteIpAddress is the front end's address
-// and every user shares the same rate-limit partition.
+// Resolve the TLS scheme and client IP at the host's proxy boundary before
+// redirects, authentication and per-client rate limiting.
 app.UseForwardedHeaders(Glosify.Infrastructure.TrustedForwarding.Create(builder.Configuration));
 
 app.UseGlobeGlotterDomains();
