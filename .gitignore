@@ -407,6 +407,7 @@ Glosify.ClientTests/build/
 
 # Next.js output, local credentials, and generated development metadata
 Glosify.Web/.next/
+Glosify.Web/.vercel/
 Glosify.Web/out/
 Glosify.Web/next-env.d.ts
 Glosify.Web/*.tsbuildinfo
