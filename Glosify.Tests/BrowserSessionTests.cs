@@ -111,6 +111,23 @@ public sealed class BrowserSessionTests
     }
 
     [Fact]
+    public async Task Https_session_issues_a_secure_antiforgery_cookie()
+    {
+        using var factory = CreateFactory();
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("https://localhost"),
+        });
+
+        using var response = await client.GetAsync("/api/web/session/antiforgery");
+        response.EnsureSuccessStatusCode();
+        var cookies = Microsoft.Net.Http.Headers.SetCookieHeaderValue.ParseList(response.Headers.GetValues("Set-Cookie").ToList());
+        var proof = Assert.Single(cookies, cookie => cookie.Name.StartsWith(".AspNetCore.Antiforgery.", StringComparison.Ordinal));
+        Assert.True(proof.Secure);
+        Assert.True(proof.HttpOnly);
+    }
+
+    [Fact]
     public async Task Freestyle_turns_off_language_bound_features()
     {
         using var factory = CreateFactory(currentLanguage: QuizLanguageCatalog.FreestyleName);

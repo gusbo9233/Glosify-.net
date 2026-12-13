@@ -54,6 +54,9 @@ public static class AuthenticationExtensions
         IWebHostEnvironment environment)
     {
         services.AddGlobeGlotterSharedAuth(configuration, environment);
+        // The proxy restores HTTPS before the session endpoint issues its CSRF cookie.
+        // Local HTTP browser tests still need to send that cookie on the next request.
+        services.AddAntiforgery(options => options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest);
 
         // Add Identity
         services.AddDefaultIdentity<ApplicationUser>(options =>
