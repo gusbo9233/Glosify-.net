@@ -8,11 +8,35 @@ The [React frontend](https://glosify-web-trial.vercel.app/) runs on Vercel.
 See the [web trial instructions](../vercel/README.md) or run React locally
 as described below. Use synthetic data and a fresh browser profile.
 
-The API uses the existing `Testing` environment so it can publish its schema
-and run without production secrets. Use the guest flow. There are no provider
-keys, social login, payment processing, shared sign-in or Azure book storage.
-The anonymous session and public samples work independently of those services.
-Use [the normal local stack](../../docs/local-migration.md) for accounts and PDFs.
+The API uses the existing `Testing` environment and publishes its schema.
+Guests can use the samples. [Google sign-in](https://glosify-web-trial.vercel.app/login)
+creates a separate account in the private trial database. Azure accounts and
+study data remain separate. Payments, paid providers, Microsoft sign-in,
+shared cookies and Azure book storage are disabled.
+
+## Google sign-in
+
+Start sign-in on the stable Vercel domain. A preview, localhost or direct
+Fly URL cannot share the browser's correlation cookie with that domain.
+The Google client must list the following exact authorized redirect URI.
+
+```text
+https://glosify-web-trial.vercel.app/signin-google
+```
+
+The API pins the [public origin](api.toml) for both the authorization
+request and the code exchange. Fly keeps its own Host header. Leave
+`Authentication__Google__PublicOrigin` unset for same-host deployments.
+The API's Fly secrets contain `Authentication__Google__ClientId` and
+`Authentication__Google__ClientSecret`. Keep the downloaded OAuth JSON
+out of the project and never put the secret on Vercel.
+
+This trial currently shares the Azure app's Google OAuth client ID with
+a different client secret. [Google's OAuth policy](https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance)
+requires separate projects for testing and production. Move the trial to
+a dedicated client in a testing project to resolve that conflict. When
+switching clients or retiring the trial, remove only the trial redirect
+from the shared client and preserve the production redirects.
 
 ## Try it
 
@@ -81,8 +105,8 @@ and a separate migration login. Verify the target before running EF and
 remove that login afterwards. Never import Azure data or use production
 connection strings.
 
-The SQL administrator password is a secret on the SQL app only. The API has
-`ConnectionStrings__DefaultConnection`, `Abuse__SignupHashKey` and
+The SQL administrator password is a secret on the SQL app only. Alongside
+its Google settings the API has `ConnectionStrings__DefaultConnection`, `Abuse__SignupHashKey` and
 `TRIAL_SQL_CERT`. The latter contains the base64-encoded public certificate
 mounted at `/app/fly-sql.pem`. SqlClient uses mandatory TLS, exact certificate
 matching and `TrustServerCertificate=False`. Rotate the certificate on both
@@ -92,16 +116,25 @@ on the encrypted SQL volume.
 ## Update just the API
 
 Use a tested commit on the trial branch, with a compatible SQL schema.
-Run the following from the repository root with Git, the .NET 10 SDK,
+Run the following from the repository root with Git, Node 24, the .NET 10 SDK,
 the Docker CLI and an authenticated Fly CLI. This publishes only the
 Linux API artifact. The Next.js app and Azure release workflow are separate.
+Build in the workspace with a physical path. On macOS, publishing from
+the system temporary path produced an API without compiled account pages.
+[Check the assembly](verify-publish.mjs) before pushing an image, since
+the database readiness check cannot detect missing Razor views.
+
+For a rollback to commit `0b0310e`, use the verified image
+`registry.fly.io/glosify-api-trial:0b0310e83ad9af62d6bc3220f2ff88b95519e6bc-views`.
+The original tag without `-views` lacks the account pages and dictionaries.
 
 ```bash
 (
   set -euo pipefail
   rev=$(git rev-parse HEAD)
   git diff --exit-code "$rev" -- deploy/fly Glosify.Web/openapi.json
-  scratch=$(mktemp -d)
+  mkdir -p tmp/fly-trial
+  scratch=$(mktemp -d "$(pwd -P)/tmp/fly-trial/publish.XXXXXXXX")
   trap 'rm -rf "$scratch"' EXIT
   export DOCKER_CONFIG="$scratch/docker"
   mkdir -m 700 "$DOCKER_CONFIG" "$scratch/src"
@@ -109,18 +142,22 @@ Linux API artifact. The Next.js app and Azure release workflow are separate.
     Directory.Packages.props global.json .editorconfig | tar -x -C "$scratch/src"
   project="$scratch/src/Glosify.Api/Glosify.Api.csproj"
   dotnet publish "$project" -c Release -r linux-x64 --self-contained false \
+    --artifacts-path "$scratch/build" \
     -p:UseAppHost=false -p:DebugType=None -p:DebugSymbols=false \
     -p:WarningsNotAsErrors= -o "$scratch/publish"
+  node deploy/fly/verify-publish.mjs "$scratch/src/Glosify.Api" "$scratch/publish"
   printf '%s\n' "$rev" > "$scratch/publish/deployment-commit.txt"
   chmod -R a+rX "$scratch/publish"
   fly auth docker
   dotnet msbuild "$project" -t:PublishContainer -p:Configuration=Release \
     -p:RuntimeIdentifier=linux-x64 -p:SelfContained=false -p:UseAppHost=false \
-    -p:PublishDir="$scratch/publish/" -p:ContainerRegistry=registry.fly.io \
+    -p:ArtifactsPath="$scratch/build" -p:PublishDir="$scratch/publish/" \
+    -p:ContainerRegistry=registry.fly.io \
     -p:ContainerRepository=glosify-api-trial -p:ContainerImageTag="$rev" -p:ContainerUser=1654
   fly deploy -a glosify-api-trial -c deploy/fly/api.toml --ha=false \
     --image "registry.fly.io/glosify-api-trial:$rev" --wait-timeout 6m
   node deploy/fly/smoke.mjs "$rev"
+  node deploy/vercel/smoke.mjs "$rev"
 )
 ```
 

@@ -374,6 +374,7 @@ FodyWeavers.xsd
 # Local secrets
 .env
 **/.env
+client_secret*.apps.googleusercontent.com*.json
 
 # Public repo hygiene
 .DS_Store

@@ -34,6 +34,18 @@ const contract = await (await request('/openapi/web.json')).json()
 assert.deepEqual(contract, { ...expected, servers: [{ url: origin + '/' }] })
 console.log(`Verified ${revision} and ${Object.keys(contract.paths).length} OpenAPI paths`)
 
+for (const path of ['/login', '/Account/Register']) {
+  const page = await request(path)
+  assert.equal(page.status, 200, path)
+  assert.ok((await page.text()).includes('name="__RequestVerificationToken"'), path)
+}
+for (const culture of ['en-GB', 'sv-SE']) {
+  const text = await request('/api/web/text/' + culture)
+  assert.equal(text.status, 200, culture)
+  assert.ok((await text.json())['Auth.LoginTitle'], culture)
+}
+console.log('Verified rendered Identity forms and localized UI text')
+
 const balance = await request('/api/web/account/balance')
 assert.equal(balance.status, 401)
 assert.equal((await balance.json()).code, 'unauthorized')
@@ -48,15 +60,18 @@ await denied.text()
 
 const csrf = await request(session + '/antiforgery')
 assert.equal(csrf.status, 200)
-const cookie = csrf.headers.getSetCookie().find(value => value.startsWith('.AspNetCore.Antiforgery.'))
-assert.ok(cookie && /; secure/i.test(cookie) && /; httponly/i.test(cookie), 'Expected a secure antiforgery cookie')
+const cookie = csrf.headers.getSetCookie().find((value) => value.startsWith('.AspNetCore.Antiforgery.'))
+assert.ok(
+  cookie && /; secure/i.test(cookie) && /; httponly/i.test(cookie),
+  'Expected a secure antiforgery cookie',
+)
 headers.Cookie = cookie.split(';')[0]
 headers.RequestVerificationToken = (await csrf.json()).token
 assert.ok(headers.RequestVerificationToken)
 const saved = await request(languages, update)
 assert.equal(saved.status, 200)
 assert.equal((await saved.json()).code, 'es')
-const guest = saved.headers.getSetCookie().find(value => value.startsWith('glosify.guest-language='))
+const guest = saved.headers.getSetCookie().find((value) => value.startsWith('glosify.guest-language='))
 assert.ok(guest && /; secure/i.test(guest) && /; httponly/i.test(guest), 'Expected a secure guest cookie')
 headers.Cookie += '; ' + guest.split(';')[0]
 const current = await (await request(session, { headers: { Cookie: headers.Cookie } })).json()

@@ -19,6 +19,38 @@ assert.equal((await session.json()).userId, null)
 assert.equal((await (await get('/api/web/account/balance', 401)).json()).code, 'unauthorized')
 console.log(`Vercel reached the healthy Fly API at ${revision}`)
 
+// Inspect the OAuth challenge without following it to Google or signing in.
+for (const path of ['/login', '/Account/Register']) {
+  const page = await get(path)
+  const html = await page.text()
+  assert.ok(html.includes('name="provider" value="Google"'), `Missing Google button on ${path}`)
+  const token = html.match(/<input[^>]*name="__RequestVerificationToken"[^>]*value="([^"]+)"/)?.[1]
+  const cookie = page.headers.getSetCookie().find((value) => value.startsWith('.AspNetCore.Antiforgery.'))
+  assert.ok(token && cookie, `Missing form verification on ${path}`)
+  const challenge = await fetch(origin + '/Account/ExternalLogin', {
+    method: 'POST',
+    headers: { Cookie: cookie.split(';')[0] },
+    body: new URLSearchParams({
+      provider: 'Google',
+      returnUrl: '/settings',
+      __RequestVerificationToken: token,
+    }),
+    redirect: 'manual',
+    signal: AbortSignal.timeout(45_000),
+  })
+  assert.equal(challenge.status, 302)
+  const destination = new URL(challenge.headers.get('location'))
+  assert.equal(destination.origin, 'https://accounts.google.com')
+  assert.equal(destination.searchParams.get('redirect_uri'), origin + '/signin-google')
+  assert.ok(destination.searchParams.get('state'))
+  const correlation = challenge.headers
+    .getSetCookie()
+    .find((value) => value.startsWith('.AspNetCore.Correlation.'))
+  assert.ok(correlation && /; secure/i.test(correlation) && /; httponly/i.test(correlation))
+  assert.doesNotMatch(correlation, /;\s*domain=/i, 'The correlation cookie must stay on the web host')
+}
+console.log('Verified Google sign-in and registration redirects on the Vercel origin')
+
 const home = await get('/')
 assert.match(home.headers.get('x-robots-tag') ?? '', /noindex/i)
 assert.match(home.headers.get('content-security-policy') ?? '', /nonce-/)

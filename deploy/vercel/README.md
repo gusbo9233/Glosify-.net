@@ -4,8 +4,9 @@ Open [GlobeGlotter](https://glosify-web-trial.vercel.app/) and
 [pick a language](https://glosify-web-trial.vercel.app/languages).
 Try [sample practice](https://glosify-web-trial.vercel.app/preview/quiz/sample/settings)
 or [the sample reader](https://glosify-web-trial.vercel.app/preview/books/sample).
-No local server or account is required. Use synthetic data. This public guest
-trial has no social login, payment keys, paid speech or personal book storage.
+Guests can use the samples without an account. [Continue with Google](https://glosify-web-trial.vercel.app/login)
+creates or opens a separate trial account. Use synthetic study data.
+Payments, paid speech and personal book storage are disabled.
 
 The [Vercel project](https://vercel.com/gusbo923-2444/glosify-web-trial)
 serves the React application. [Next.js rewrites](../../Glosify.Web/next.config.ts)
@@ -36,6 +37,11 @@ runtime for server requests. Keep SQL and provider secrets on the API.
 [vercel.json](../../Glosify.Web/vercel.json) installs the two locked dependency
 trees before the production build generates the browser engines.
 
+Use the stable trial domain for [Google sign-in](../fly/README.md#google-sign-in).
+Keep `/Account/ExternalLogin`, `/signin-google` and
+`/Account/ExternalLoginCallback` routed to the same API. Google returns to
+the domain where the sign-in flow began and the browser holds its cookie.
+
 ## Verify the live trial
 
 Run these checks at the repository root with Node 24.
@@ -45,8 +51,9 @@ node deploy/fly/smoke.mjs
 node deploy/vercel/smoke.mjs
 ```
 
-The [web check](smoke.mjs) verifies the API through Vercel, the language
-form, session cache policy, sitemap, legacy usage redirect and decoder.
+The [web check](smoke.mjs) verifies the API through Vercel, both Google
+redirects, the language form, session cache policy, sitemap, legacy usage
+redirect and decoder. It stops before the Google account chooser.
 An optional argument to either command checks the full **API** commit SHA.
 The [version endpoint](https://glosify-web-trial.vercel.app/deployment-version)
 comes from Fly. Vercel records the frontend commit as `trialRevision`.

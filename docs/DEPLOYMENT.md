@@ -1,7 +1,9 @@
 # Deployment runbook
 
-**The migration has a separate [Vercel and Fly guest trial](../deploy/vercel/README.md).**
-The trial uses a dedicated database and has no Git deployment integration.
+**The migration has a [Vercel and Fly trial](../deploy/vercel/README.md).**
+The trial has a dedicated database and no Git deployment integration.
+It currently shares the [Google OAuth client](../deploy/fly/README.md#google-sign-in)
+with Azure, using a distinct secret and callback.
 GitHub Actions builds and tests the API and Next.js together. Automatic
 production deployment on a push to `master` is disabled here. The manual job
 targets Azure App Service, deploys just the ASP.NET artifact and can run
