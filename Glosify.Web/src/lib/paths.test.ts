@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { createHmac } from 'node:crypto'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server'
 import { NextRequest } from 'next/server'
 import { config, proxy } from '@/proxy'
@@ -28,7 +29,12 @@ describe('MVC bookmarks', () => {
       'ExternalLoginCallback',
       'ForgotPassword',
     ]) {
-      expect(unstable_doesMiddlewareMatch({ config, url: '/Account/' + action })).toBe(false)
+      const path = '/Account/' + action
+      expect(unstable_doesMiddlewareMatch({ config, url: path })).toBe(true)
+      const forwarded = await proxy(new NextRequest('https://study.invalid' + path))
+      expect(forwarded.headers.get('x-middleware-next')).toBe('1')
+      expect(forwarded.headers.has('location')).toBe(false)
+      expect(forwarded.headers.has('content-security-policy')).toBe(false)
     }
   })
 
@@ -86,6 +92,61 @@ describe('MVC bookmarks', () => {
     '/TypingQuiz/Session?sessionId=bad',
   ])('leaves %s to its own route', (path) => {
     expect(redirect(path)).toBeUndefined()
+  })
+})
+
+describe('Vercel sign-in forwarding', () => {
+  const key = 'a'.repeat(64)
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.restoreAllMocks()
+  })
+
+  it.each([
+    '/Account/ExternalLogin',
+    '/Account/ExternalLoginCallback',
+    '/signin-google',
+    '/signin-microsoft',
+    '/login',
+    '/demo',
+    '/api/auth/login',
+    '/api/extension-auth/sign-in',
+    '/Identity/Account/LoginWith2fa',
+  ])('authenticates the visitor on %s without exposing the signing key', async (path) => {
+    vi.stubEnv('VERCEL', '1')
+    vi.stubEnv('GLOSIFY_VISITOR_KEY', key)
+    vi.spyOn(Date, 'now').mockReturnValue(1800000000000)
+    expect(unstable_doesMiddlewareMatch({ config, url: path })).toBe(true)
+    const request = new NextRequest('https://study.invalid' + path, {
+      headers: {
+        'x-vercel-forwarded-for': '2001:db8::7',
+        'x-forwarded-for': '192.0.2.1, 192.0.2.2',
+        'x-glosify-visitor': 'untrusted',
+      },
+    })
+    const result = await proxy(request)
+    const data = '1800000000|2001:db8::7'
+    const proof = createHmac('sha256', key).update(data).digest('hex')
+    expect(result.headers.get('x-middleware-request-x-glosify-visitor')).toBe(data + '|' + proof)
+    expect(result.headers.has('x-glosify-visitor')).toBe(false)
+    expect(JSON.stringify([...result.headers])).not.toContain(key)
+  })
+
+  it('refuses to sign untrusted or ambiguous client addresses', async () => {
+    vi.stubEnv('GLOSIFY_VISITOR_KEY', key)
+    for (const [platform, address] of [
+      ['', '192.0.2.1'],
+      ['1', ''],
+      ['1', '192.0.2.1, 192.0.2.2'],
+    ]) {
+      vi.stubEnv('VERCEL', platform)
+      const result = await proxy(
+        new NextRequest('https://study.invalid/signin-google', {
+          headers: { 'x-vercel-forwarded-for': address, 'x-real-ip': '192.0.2.1' },
+        }),
+      )
+      expect(result.status).toBe(503)
+    }
   })
 })
 

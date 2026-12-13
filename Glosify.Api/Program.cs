@@ -1,6 +1,7 @@
 using Azure.Monitor.OpenTelemetry.AspNetCore;
 using Glosify.Data;
 using Glosify.Extensions;
+using Glosify.Infrastructure;
 using Glosify.Infrastructure.Api;
 using Glosify.Infrastructure.Health;
 using Glosify.Infrastructure.Telemetry;
@@ -239,7 +240,7 @@ var app = builder.Build();
 
 // Resolve the TLS scheme and client IP at the host's proxy boundary before
 // redirects, authentication and per-client rate limiting.
-app.UseForwardedHeaders(Glosify.Infrastructure.TrustedForwarding.Create(builder.Configuration));
+app.UseTrustedForwarding(builder.Configuration);
 
 app.UseGlobeGlotterDomains();
 

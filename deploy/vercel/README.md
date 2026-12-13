@@ -42,6 +42,28 @@ Keep `/Account/ExternalLogin`, `/signin-google` and
 `/Account/ExternalLoginCallback` routed to the same API. Google returns to
 the domain where the sign-in flow began and the browser holds its cookie.
 
+## Visitor addresses for signup and login
+
+The [Fly proxy](https://docs.fly.io/networking/request-headers) sees the
+address of the Vercel server. For a public release, set the same random
+32-byte value, encoded as 64 hex characters, in two secret stores.
+Use `GLOSIFY_VISITOR_KEY` in the Vercel Production environment and
+`ForwardedHeaders__VercelKey` in the corresponding Fly app. Keep this key
+separate from `Abuse__SignupHashKey` and the Google credentials. Never set
+it in a client bundle or a preview that shares the production database.
+
+The [Next.js proxy](../../Glosify.Web/src/proxy.ts) signs
+[Vercel's visitor IP](https://vercel.com/docs/headers/request-headers#x-vercel-forwarded-for)
+and a timestamp for Identity and token routes. The API checks the signature
+before authentication and rate limiting. It ignores unsigned client IP
+headers. With the key enabled it rejects external sign-in requests and
+callbacks lacking a valid signature. Direct mobile API calls keep Fly's
+client address.
+
+For an existing deployment enable signing in Vercel first, then verification
+on Fly. Roll back in reverse order. Verify both sign-in forms through Vercel.
+Set the key on a new app before sending visitors to it.
+
 ## Verify the live trial
 
 Run these checks at the repository root with Node 24.

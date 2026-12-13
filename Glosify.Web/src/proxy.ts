@@ -1,8 +1,34 @@
+import { createHmac } from 'node:crypto'
+import { isIP } from 'node:net'
 import { legacyTarget } from './lib/legacy'
 import { localizedPath } from './lib/public'
 import { NextRequest, NextResponse } from 'next/server'
 
+// Fly-Client-IP identifies the last proxy, so sign Vercel's own visitor
+// address for the API's signup and credential limits. Never sign a list
+// supplied by a caller or send the shared key in a request.
+function forwardIdentity(request: NextRequest) {
+  const key = process.env.GLOSIFY_VISITOR_KEY
+  if (!key) return NextResponse.next()
+  const address = request.headers.get('x-vercel-forwarded-for') ?? ''
+  if (process.env.VERCEL !== '1' || key.length < 32 || !isIP(address)) {
+    return new NextResponse(null, { status: 503, headers: { 'cache-control': 'no-store' } })
+  }
+  const data = Math.floor(Date.now() / 1000) + '|' + address
+  const proof = createHmac('sha256', key).update(data).digest('hex')
+  const headers = new Headers(request.headers)
+  headers.set('x-glosify-visitor', data + '|' + proof)
+  return NextResponse.next({ request: { headers } })
+}
+
 export async function proxy(request: NextRequest) {
+  if (
+    /^\/(?:login|demo|signin-google|signin-microsoft|Identity|api\/(?:auth|extension-auth)|Account\/(?:Login|Logout|Register|ExternalLogin(?:Callback)?|ForgotPassword))(?:\/|$)/.test(
+      request.nextUrl.pathname,
+    )
+  )
+    return forwardIdentity(request)
+
   if (request.method === 'GET' || request.method === 'HEAD') {
     const path = request.nextUrl.pathname.split('/').filter(Boolean)
     const target = legacyTarget(path, request.nextUrl.searchParams)
@@ -86,6 +112,14 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    '/login',
+    '/demo',
+    '/signin-google',
+    '/signin-microsoft',
+    '/Account/:action(Login|Logout|Register|ExternalLogin|ExternalLoginCallback|ForgotPassword)',
+    '/Identity/:path*',
+    '/api/auth/:path*',
+    '/api/extension-auth/:path*',
     '/((?!api/|_next/|_test/|Account/(?:Login|Logout|Register|ExternalLogin|ForgotPassword)|Identity/|Home/Error|login|demo|signin-|display-language|learning-language|extension/|sso/|Payments/Webhook|images/|js/|css/|models/|lib/|samples/|auth.css|auth.js|robots.txt|favicon.ico|sitemap.xml|healthz|readyz|deployment-version).*)',
   ],
 }
