@@ -8,18 +8,21 @@ const request = (path, init = {}) =>
   fetch(origin + path, { redirect: 'error', signal: AbortSignal.timeout(45_000), ...init })
 
 const started = Date.now()
+// A cold SQL Server can take longer than the ordinary per-request timeout.
+const readiness = AbortSignal.timeout(150_000)
 for (;;) {
-  const ready = await request('/readyz')
+  const ready = await request('/readyz', { signal: readiness })
   const status = await ready.text()
   if (ready.ok && status === 'Healthy') break
-  if (![502, 503, 504].includes(ready.status) || Date.now() - started > 150_000) {
+  if (![502, 503, 504].includes(ready.status)) {
     throw new Error(`Trial readiness failed with HTTP ${ready.status}`)
   }
-  await delay(3_000)
+  await delay(3_000, undefined, { signal: readiness })
 }
 console.log(`Database ready in ${Date.now() - started} ms`)
 
 const live = await request('/healthz')
+assert.equal(live.status, 200)
 assert.equal(await live.text(), 'Healthy')
 assert.ok(live.headers.has('strict-transport-security'))
 const revision = (await (await request('/deployment-version')).text()).trim()
@@ -44,8 +47,9 @@ assert.equal(denied.status, 400)
 await denied.text()
 
 const csrf = await request(session + '/antiforgery')
+assert.equal(csrf.status, 200)
 const cookie = csrf.headers.getSetCookie().find(value => value.startsWith('.AspNetCore.Antiforgery.'))
-assert.ok(cookie && /; secure/i.test(cookie), 'Expected a secure antiforgery cookie')
+assert.ok(cookie && /; secure/i.test(cookie) && /; httponly/i.test(cookie), 'Expected a secure antiforgery cookie')
 headers.Cookie = cookie.split(';')[0]
 headers.RequestVerificationToken = (await csrf.json()).token
 assert.ok(headers.RequestVerificationToken)
