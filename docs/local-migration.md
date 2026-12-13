@@ -136,7 +136,8 @@ the development WebSocket and the response to an expired voice session.
   unavailable.
 - The unpacked extension tests use a local mock backend. The additional
   real tab-capture test runs on Linux with X11 and xdotool.
-- The migration has not been released to Azure or Vercel.
+- The [Vercel and Fly guest trial](../deploy/vercel/README.md) is isolated
+  from production. The Azure release remains pending.
   The [deployment runbook](DEPLOYMENT.md) explains the manual release gate
   and the remaining work for a coordinated rollout. Publishing only the
   ASP.NET artifact leaves the new browser pages unavailable.

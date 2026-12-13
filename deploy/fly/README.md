@@ -4,7 +4,9 @@ This is the isolated, non-production backend for the React migration. Try
 [the anonymous session](https://glosify-api-trial.fly.dev/api/web/session),
 [the language catalog](https://glosify-api-trial.fly.dev/api/web/languages)
 or [the browser API schema](https://glosify-api-trial.fly.dev/openapi/web.json).
-The React pages run locally. Use synthetic data and a fresh browser profile.
+The [React frontend](https://glosify-web-trial.vercel.app/) runs on Vercel.
+See the [web trial instructions](../vercel/README.md) or run React locally
+as described below. Use synthetic data and a fresh browser profile.
 
 The API uses the existing `Testing` environment so it can publish its schema
 and run without production secrets. Use the guest flow. There are no provider
@@ -131,6 +133,6 @@ volume alone at $0.45 per month. Check the billing dashboard for total usage.
 With a card on file, using up the [Free plan’s $5 monthly allowance](https://docs.fly.io/about/free-plan)
 automatically switches the organization to paid billing for the entire month.
 
-When the trial is over, permanently delete the API app first and the SQL app
-second from their Fly dashboards. Confirm that the SQL volume is gone and
-check the billing dashboard. Deletion discards trial data.
+When the trial is over, remove the Vercel frontend first, then delete the
+API app followed by the SQL app from their Fly dashboards. Confirm that the
+SQL volume is gone and check the billing dashboard. Deletion discards trial data.

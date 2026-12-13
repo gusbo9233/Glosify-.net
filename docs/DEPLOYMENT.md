@@ -1,8 +1,9 @@
 # Deployment runbook
 
-**This migration branch is for local use.** Its GitHub Actions workflow builds
-and tests the API and Next.js together. Automatic production deployment on a
-push to `master` is disabled here. The existing manual deployment job still
+**The migration has a separate [Vercel and Fly guest trial](../deploy/vercel/README.md).**
+The trial uses a dedicated database and has no Git deployment integration.
+GitHub Actions builds and tests the API and Next.js together. Automatic
+production deployment on a push to `master` is disabled here. The manual job
 targets Azure App Service, deploys just the ASP.NET artifact and can run
 database migrations. Running it by itself would leave the browser site without
 its React pages.
@@ -12,7 +13,7 @@ single-site release procedure. Before a coordinated rollout, plan how Next.js
 and the API will share one browser origin for Identity, API calls and the voice
 WebSocket. Validate public URLs, callbacks, streamed responses and upload limits
 in that environment. [The migration notes](local-migration.md) list what is
-verified locally. There is no Vercel deployment in this branch.
+verified locally. The trial leaves the production domains and release gates unchanged.
 
 Preserve branch protections, the [review workflow](REVIEW-WORKFLOW.md), the
 migration checks, and readiness and accounting verification. External review
