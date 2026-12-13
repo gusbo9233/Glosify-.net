@@ -59,8 +59,9 @@ export function Privacy({ contact, text }: LegalProps) {
         <article className="legal-document">
         <header>
             <h1>Política de privacidad</h1>
-            <p>Última actualización 14 de agosto de 2026</p>
+            <p>Última actualización 13 de diciembre de 2026</p>
         </header>
+        <p>Vercel aloja el sitio web y reenvía las solicitudes a la API alojada en Fly.io. Ambos proveedores procesan tu dirección IP y los datos que envías en cada solicitud, como la información de inicio de sesión y el contenido de aprendizaje. Microsoft Azure almacena los datos de las cuentas, los registros de aprendizaje, los archivos que subes y las copias de seguridad del servicio en producción.</p>
         <aside className="legal-language-notice">
             Esta traducción se proporciona para tu comodidad. Si difiere de la versión en inglés, la versión en inglés prevalece.
             <DocumentLink href="/privacy/english">Lee la versión en inglés que rige</DocumentLink>.
@@ -90,7 +91,7 @@ export function Privacy({ contact, text }: LegalProps) {
         <p>GlobeGlotter usa estos datos para autenticarse contigo, entregarte las funciones solicitadas de aprendizaje y subtítulos, mantener tu contenido, administrar los créditos y el presupuesto de la aplicación, prevenir abusos, solucionar fallas y cumplir con obligaciones legales. El tratamiento es necesario para prestarte el servicio que solicitas y para intereses legítimos de seguridad y fiabilidad; el almacenamiento opcional de transcripciones se basa en tu elección explícita.</p>
 
         <h2>Almacenamiento, conservación y eliminación</h2>
-        <p>El guardado de transcripciones está desactivado de forma predeterminada. Cuando se activa, el habla original finalizada se almacena en tu cuenta privada de GlobeGlotter hasta que elimines la transcripción o la cuenta. El contenido de la cuenta y los registros de créditos se conservan mientras la cuenta esté activa y durante el tiempo que sea razonablemente necesario por motivos de seguridad, contabilidad, gestión de disputas u obligaciones legales. Las copias de respaldo en la nube y de registros operativos caducan según los cronogramas de retención configurados de Microsoft Azure en lugar de desaparecer de inmediato.</p>
+        <p>El guardado de transcripciones está desactivado de forma predeterminada. Cuando se activa, el habla original finalizada se almacena en tu cuenta privada de GlobeGlotter hasta que elimines la transcripción o la cuenta. El contenido de la cuenta y los registros de créditos se conservan mientras la cuenta esté activa y durante el tiempo que sea razonablemente necesario por motivos de seguridad, contabilidad, gestión de disputas u obligaciones legales. Las copias de respaldo en la nube y de registros operativos caducan según los cronogramas de retención configurados en lugar de desaparecer de inmediato.</p>
         <p>Puedes eliminar las transcripciones guardadas desde la página de Transcripts y usar las herramientas de eliminación de administración de la cuenta después de iniciar sesión. También puedes contactar a la dirección anterior. Eliminar contenido no revoca la propia copia de un proveedor de OAuth; gestiona también esa relación con Google o Microsoft.</p>
 
         <h2>GlobeGlotter Translator</h2>

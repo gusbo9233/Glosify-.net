@@ -7,7 +7,7 @@ export function Privacy({ contact, text }: LegalProps) {
         <article className="legal-document">
         <header>
             <h1>Privacy Policy</h1>
-            <p>Last updated 6 September 2026</p>
+            <p>Last updated 13 December 2026</p>
         </header>
 
         <p>This policy applies to the GlobeGlotter web application, its APIs, and the GlobeGlotter Translator and Live Subtitles Chrome extensions.</p>
@@ -29,7 +29,7 @@ export function Privacy({ contact, text }: LegalProps) {
 
         <h2>Assistant content and operational analytics</h2>
         <p>GlobeGlotter stores saved assistant chats so you can return to them. Content capture is also currently enabled for assistant operations. This means an analytics record may contain the complete effective model request—including system instructions, replayed chat history, selected learning context, and tool schemas—as well as the model response, tool arguments, and tool results. Known secrets are redacted before storage, but these records can still contain your prompts and learning content.</p>
-        <p>Separate Azure Monitor telemetry records operational information such as model and tool names, token counts, timings, outcomes, and pseudonymous correlation identifiers. It is designed not to copy complete prompts, responses, tool arguments, tool results, tab audio, or caption text into that telemetry.</p>
+        <p>When enabled, Azure Monitor records operational information such as model and tool names, token counts, timings, outcomes, and pseudonymous correlation identifiers. It is designed not to copy complete prompts, responses, tool arguments, tool results, tab audio, or caption text into that telemetry.</p>
 
         <h2>How and why the data is used</h2>
         <ul>
@@ -44,11 +44,12 @@ export function Privacy({ contact, text }: LegalProps) {
         <p>Chrome captures audio only after you start subtitles for the active tab. Captions are transient unless you opt in to saving the source transcript. Google or Microsoft processes authentication data under its own policy when you choose that provider.</p>
 
         <h2>Service providers, disclosures, and transfers</h2>
-        <p>GlobeGlotter uses Microsoft Azure for application hosting, databases, blob storage, monitoring, and identity infrastructure; Cloudflare for M2M100 translation in Scribe mode; OpenAI for the direct AI and Enhanced subtitle processing described above; ElevenLabs for read-aloud and Scribe speech features; Stripe for checkout and payment processing when enabled; and Google or Microsoft for optional sign-in. These providers process data on GlobeGlotter&apos;s behalf or as independent controllers for their own parts of the service.</p>
+        <p>Vercel hosts the website and forwards requests to the API on Fly.io. Both providers process your IP address and the data you send with a request, such as sign-in information and learning content. Microsoft Azure stores account data, learning records, uploaded files and backups for the production service.</p>
+        <p>Depending on the features you use, Google or Microsoft handles sign-in, OpenAI processes AI requests and Enhanced subtitles, ElevenLabs provides speech and Scribe features, Cloudflare translates Scribe captions and Stripe processes payments. These providers process data on behalf of GlobeGlotter or act as independent controllers for their parts of the service.</p>
         <p>Some providers may process data outside Sweden or the EU/EEA. Where GlobeGlotter is responsible for such a transfer, it relies on an applicable lawful transfer mechanism and contractual safeguards. Contact GlobeGlotter for more information. Data may also be disclosed where required by law, to protect legal rights or service security, or as part of a lawful reorganization. GlobeGlotter does not sell personal data or use it for personalized advertising.</p>
 
         <h2>Cookies, local storage, and external resources</h2>
-        <p>The web application uses essential authentication, security, antiforgery, and language-preference cookies. The extensions store only the local settings, short-lived state, and GlobeGlotter authentication material needed for their disclosed functions. Translator settings include source and target languages and optional preferences; translation history is not stored in Chrome. GlobeGlotter does not use advertising cookies. The pages currently load font resources from Google, which causes the browser to connect to Google and disclose ordinary connection information such as the IP address.</p>
+        <p>The web application uses essential authentication, security, antiforgery, and language-preference cookies. The extensions store only the local settings, short-lived state, and GlobeGlotter authentication material needed for their disclosed functions. Translator settings include source and target languages and optional preferences; translation history is not stored in Chrome. GlobeGlotter does not use advertising cookies. The website serves its own fonts.</p>
 
         <h2>Retention and deletion</h2>
         <ul>

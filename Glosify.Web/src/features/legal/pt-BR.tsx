@@ -7,8 +7,9 @@ export function Privacy({ contact, text }: LegalProps) {
         <article className="legal-document">
         <header>
             <h1>Política de Privacidade</h1>
-            <p>Última atualização em 14 de agosto de 2026</p>
+            <p>Última atualização em 13 de dezembro de 2026</p>
         </header>
+        <p>A Vercel hospeda o site e encaminha as solicitações à API hospedada na Fly.io. Ambas processam seu endereço IP e os dados que você envia com cada solicitação, como informações de login e conteúdo de aprendizagem. O Microsoft Azure armazena os dados das contas, os registros de aprendizagem, os arquivos enviados e as cópias de segurança do serviço em produção.</p>
         <aside className="legal-language-notice">
             Esta tradução é fornecida para sua conveniência. Se ela diferir da versão em inglês, a versão em inglês prevalece.
             <DocumentLink href="/privacy/english">Leia a versão em inglês que prevalece</DocumentLink>.
@@ -38,7 +39,7 @@ export function Privacy({ contact, text }: LegalProps) {
         <p>O GlobeGlotter usa esses dados para autenticar você, fornecer os recursos solicitados de aprendizado e legendas, manter seu conteúdo, administrar créditos e o orçamento do aplicativo, prevenir abuso, solucionar falhas e cumprir obrigações legais. O processamento é necessário para fornecer o serviço que você solicita e para interesses legítimos de segurança e confiabilidade; o armazenamento opcional de transcrições é baseado na sua escolha explícita.</p>
 
         <h2>Armazenamento, retenção e exclusão</h2>
-        <p>O salvamento de transcrições vem desativado por padrão. Quando ativado, a fala original finalizada é armazenada na sua conta privada do GlobeGlotter até que você exclua a transcrição ou a conta. O conteúdo da conta e os registros de créditos são retidos enquanto a conta estiver ativa e pelo tempo razoavelmente necessário para segurança, contabilidade, tratamento de disputas ou obrigações legais. As cópias de backup na nuvem e dos logs operacionais expiram de acordo com os cronogramas de retenção configurados da Microsoft Azure, em vez de desaparecerem imediatamente.</p>
+        <p>O salvamento de transcrições vem desativado por padrão. Quando ativado, a fala original finalizada é armazenada na sua conta privada do GlobeGlotter até que você exclua a transcrição ou a conta. O conteúdo da conta e os registros de créditos são retidos enquanto a conta estiver ativa e pelo tempo razoavelmente necessário para segurança, contabilidade, tratamento de disputas ou obrigações legais. As cópias de backup na nuvem e dos logs operacionais expiram de acordo com os cronogramas de retenção configurados, em vez de desaparecerem imediatamente.</p>
         <p>Você pode excluir transcrições salvas na página Transcripts e usar as ferramentas de exclusão de gerenciamento da conta após entrar. Você também pode entrar em contato pelo endereço acima. Excluir conteúdo não revoga a cópia do próprio provedor OAuth; gerencie esse relacionamento com o Google ou a Microsoft também.</p>
 
         <h2>GlobeGlotter Translator</h2>

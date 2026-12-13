@@ -59,8 +59,9 @@ export function Privacy({ contact, text }: LegalProps) {
         <article className="legal-document">
         <header>
             <h1>Gizlilik Politikası</h1>
-            <p>Son güncelleme 14 Ağustos 2026</p>
+            <p>Son güncelleme 13 Aralık 2026</p>
         </header>
+        <p>Vercel web sitesini barındırır ve istekleri Fly.io üzerinde çalışan API’ye iletir. Her iki sağlayıcı da IP adresinizi ve istekle birlikte gönderdiğiniz oturum açma bilgileri ve öğrenme içerikleri gibi verileri işler. Microsoft Azure, canlı hizmetin hesap verilerini, öğrenme kayıtlarını, yüklenen dosyaları ve yedeklerini saklar.</p>
         <aside className="legal-language-notice">
             Bu çeviri yalnızca kolaylık sağlamak içindir. İngilizce sürümle farklılık olması halinde İngilizce sürüm geçerlidir.
             <DocumentLink href="/privacy/english">Geçerli İngilizce sürümü okuyun</DocumentLink>.
@@ -91,7 +92,7 @@ export function Privacy({ contact, text }: LegalProps) {
         <p>GlobeGlotter bu verileri sizi doğrulamak, talep ettiğiniz öğrenme ve altyazı özelliklerini sunmak, içeriğinizi yönetmek, kredileri ve uygulama bütçesini idare etmek, kötüye kullanımı önlemek, sorunları gidermek ve yasal yükümlülüklere uymak için kullanır. İşleme, talep ettiğiniz hizmeti sağlamak ve meşru güvenlik ile güvenilirlik çıkarları için gereklidir; isteğe bağlı transkript depolama ise açık seçiminize dayanır.</p>
 
         <h2>Depolama, saklama ve silme</h2>
-        <p>Transkript kaydı varsayılan olarak kapalıdır. Etkinleştirildiğinde, son hali verilmiş orijinal konuşma, transkripti veya hesabı siz silene kadar özel GlobeGlotter hesabınızda saklanır. Hesap içeriği ve kredi kayıtları, hesap aktif olduğu sürece ve güvenlik, muhasebe, uyuşmazlık yönetimi veya yasal yükümlülükler için makul ölçüde gerekli olduğu müddetçe saklanır. Bulut yedekleme ve operasyon günlük kopyaları, yapılandırılmış Microsoft Azure saklama planlarına göre süreleri dolunca hemen ortadan kalkmaz.</p>
+        <p>Transkript kaydı varsayılan olarak kapalıdır. Etkinleştirildiğinde, son hali verilmiş orijinal konuşma, transkripti veya hesabı siz silene kadar özel GlobeGlotter hesabınızda saklanır. Hesap içeriği ve kredi kayıtları, hesap aktif olduğu sürece ve güvenlik, muhasebe, uyuşmazlık yönetimi veya yasal yükümlülükler için makul ölçüde gerekli olduğu müddetçe saklanır. Bulut yedekleri ve işlem günlüklerinin kopyaları, belirlenen saklama sürelerinin sonunda silinir.</p>
         <p>Oturum açtıktan sonra Transkriptler sayfasından kaydedilmiş transkriptleri silebilir ve hesap yönetimi silme araçlarını kullanabilirsiniz. Ayrıca yukarıdaki adrese de başvurabilirsiniz. İçeriği silmek, bir OAuth sağlayıcısının kendi kopyasını geri almaz; o ilişkiyi de Google veya Microsoft üzerinden yönetin.</p>
 
         <h2>GlobeGlotter Translator</h2>

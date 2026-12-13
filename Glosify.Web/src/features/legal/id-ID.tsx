@@ -22,8 +22,9 @@ export function Privacy({ contact, text }: LegalProps) {
         <article className="legal-document">
         <header>
             <h1>Kebijakan Privasi</h1>
-            <p>Terakhir diperbarui 14 Agustus 2026</p>
+            <p>Terakhir diperbarui 13 Desember 2026</p>
         </header>
+        <p>Vercel menyediakan hosting untuk situs web dan meneruskan permintaan ke API yang berjalan di Fly.io. Kedua penyedia ini memproses alamat IP Anda dan data yang Anda kirim bersama permintaan, seperti informasi masuk dan materi pembelajaran. Microsoft Azure menyimpan data akun, catatan pembelajaran, berkas yang diunggah, dan cadangan layanan produksi.</p>
         <aside className="legal-language-notice">
             Terjemahan ini disediakan untuk kenyamanan. Jika berbeda dari versi bahasa Inggris, versi bahasa Inggris yang berlaku.
             <DocumentLink href="/privacy/english">Baca versi bahasa Inggris yang berlaku</DocumentLink>.
@@ -53,7 +54,7 @@ export function Privacy({ contact, text }: LegalProps) {
         <p>GlobeGlotter menggunakan data ini untuk mengautentikasi Anda, menyediakan fitur pembelajaran dan subtitle yang diminta, memelihara konten Anda, mengelola kredit dan anggaran aplikasi, mencegah penyalahgunaan, menelusuri kegagalan, dan mematuhi kewajiban hukum. Pemrosesan diperlukan untuk menyediakan layanan yang Anda minta dan untuk kepentingan keamanan serta keandalan yang sah; penyimpanan transkrip opsional didasarkan pada pilihan tegas Anda.</p>
 
         <h2>Penyimpanan, retensi, dan penghapusan</h2>
-        <p>Penyimpanan transkrip dinonaktifkan secara default. Saat diaktifkan, ucapan asli yang telah diselesaikan disimpan di akun pribadi GlobeGlotter Anda sampai Anda menghapus transkrip atau akun. Konten akun dan catatan kredit disimpan selama akun aktif dan selama secara wajar diperlukan untuk keamanan, akuntansi, penanganan sengketa, atau kewajiban hukum. Cadangan cloud dan salinan log operasional kedaluwarsa sesuai jadwal retensi Microsoft Azure yang dikonfigurasi, bukan langsung hilang.</p>
+        <p>Penyimpanan transkrip dinonaktifkan secara default. Saat diaktifkan, ucapan asli yang telah diselesaikan disimpan di akun pribadi GlobeGlotter Anda sampai Anda menghapus transkrip atau akun. Konten akun dan catatan kredit disimpan selama akun aktif dan selama secara wajar diperlukan untuk keamanan, akuntansi, penanganan sengketa, atau kewajiban hukum. Cadangan cloud dan salinan log operasional kedaluwarsa sesuai jadwal retensi yang dikonfigurasi, bukan langsung hilang.</p>
         <p>Anda dapat menghapus transkrip tersimpan dari halaman Transkrip dan menggunakan alat penghapusan pengelolaan akun setelah masuk. Anda juga dapat menghubungi alamat di atas. Menghapus konten tidak membatalkan salinan milik penyedia OAuth; kelola hubungan tersebut dengan Google atau Microsoft juga.</p>
 
         <h2>GlobeGlotter Translator</h2>

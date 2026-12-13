@@ -76,7 +76,7 @@ export function Privacy({ contact, text }: LegalProps) {
         <article className="legal-document">
         <header>
             <h1>Integritetspolicy</h1>
-            <p>Senast uppdaterad 27 augusti 2026</p>
+            <p>Senast uppdaterad 13 december 2026</p>
         </header>
 
         <aside className="legal-language-notice">
@@ -103,7 +103,7 @@ export function Privacy({ contact, text }: LegalProps) {
 
         <h2>Assistentinnehåll och driftanalys</h2>
         <p>GlobeGlotter lagrar sparade assistentchattar så att du kan återvända till dem. Innehållsinsamling är också för närvarande aktiverad för assistentkörningar. Det innebär att en analyspost kan innehålla hela den effektiva modellförfrågan—inklusive systeminstruktioner, återuppspelad chatthistorik, vald inlärningskontext och verktygsscheman—samt modellsvaret, verktygsargument och verktygsresultat. Kända hemligheter maskeras före lagring, men posterna kan fortfarande innehålla dina promptar och ditt inlärningsinnehåll.</p>
-        <p>Separat telemetri i Azure Monitor registrerar driftinformation som modell- och verktygsnamn, antal token, tider, resultat och pseudonyma korrelationsidentifierare. Den är utformad för att inte kopiera fullständiga promptar, svar, verktygsargument, verktygsresultat, flikljud eller undertext till den telemetrin.</p>
+        <p>När Azure Monitor är aktiverat registrerar det driftinformation som modell- och verktygsnamn, antal token, tider, resultat och pseudonyma korrelationsidentifierare. Den är utformad för att inte kopiera fullständiga promptar, svar, verktygsargument, verktygsresultat, flikljud eller undertext till den telemetrin.</p>
 
         <h2>Hur och varför uppgifterna används</h2>
         <ul>
@@ -118,11 +118,12 @@ export function Privacy({ contact, text }: LegalProps) {
         <p>Chrome fångar bara ljud efter att du startat undertexter för den aktiva fliken. Undertexter är tillfälliga om du inte väljer att spara källtranskriptionen. Google eller Microsoft behandlar autentiseringsuppgifter enligt sin egen policy när du väljer den leverantören.</p>
 
         <h2>Tjänsteleverantörer, utlämnande och överföringar</h2>
-        <p>GlobeGlotter använder Microsoft Azure för applikationsdrift, databaser, blobblagring, övervakning och identitetsinfrastruktur; Cloudflare för M2M100-översättning i Scribe-läget; OpenAI för den direkta AI- och förbättrade livetextningsbehandlingen som beskrivs ovan; ElevenLabs för uppläsning och Scribe-funktionerna; Stripe för betalning när den funktionen är aktiverad; samt Google eller Microsoft för valfri inloggning. Leverantörerna behandlar uppgifter för GlobeGlotters räkning eller som självständigt personuppgiftsansvariga för sina delar av tjänsten.</p>
+        <p>Vercel är värd för webbplatsen och vidarebefordrar anrop till API:et hos Fly.io. Båda leverantörerna behandlar din IP-adress och de uppgifter du skickar med ett anrop, till exempel inloggningsuppgifter och studiematerial. Microsoft Azure lagrar kontouppgifter, studieresultat, uppladdade filer och säkerhetskopior för produktionstjänsten.</p>
+        <p>Beroende på vilka funktioner du använder hanterar Google eller Microsoft inloggning, OpenAI behandlar AI-förfrågningar och förbättrade undertexter, ElevenLabs tillhandahåller uppläsning och Scribe-funktioner, Cloudflare översätter Scribe-undertexter och Stripe hanterar betalningar. Leverantörerna behandlar uppgifter för GlobeGlotters räkning eller som självständigt personuppgiftsansvariga för sina delar av tjänsten.</p>
         <p>Vissa leverantörer kan behandla uppgifter utanför Sverige eller EU/EES. När GlobeGlotter ansvarar för en sådan överföring används en tillämplig laglig överföringsmekanism och avtalsmässiga skyddsåtgärder. Kontakta GlobeGlotter för mer information. Uppgifter kan också lämnas ut när lag kräver det, för att skydda juridiska rättigheter eller tjänstens säkerhet eller som del av en laglig omorganisation. GlobeGlotter säljer inte personuppgifter och använder dem inte för personanpassad reklam.</p>
 
         <h2>Cookies, lokal lagring och externa resurser</h2>
-        <p>Webbapplikationen använder nödvändiga cookies för autentisering, säkerhet, skydd mot förfalskade formuläranrop och språkinställningar. Tilläggen lagrar endast de lokala inställningar, kortlivade tillstånd och autentiseringsuppgifter som behövs. Translator lagrar valda språk och valfria önskemål lokalt, men ingen översättningshistorik i Chrome. GlobeGlotter använder inga annonscookies. Sidorna hämtar för närvarande typsnittsresurser från Google, vilket gör att webbläsaren ansluter till Google och lämnar vanlig anslutningsinformation som IP-adress.</p>
+        <p>Webbapplikationen använder nödvändiga cookies för autentisering, säkerhet, skydd mot förfalskade formuläranrop och språkinställningar. Tilläggen lagrar endast de lokala inställningar, kortlivade tillstånd och autentiseringsuppgifter som behövs. Translator lagrar valda språk och valfria önskemål lokalt, men ingen översättningshistorik i Chrome. GlobeGlotter använder inga annonscookies. Webbplatsen tillhandahåller sina egna typsnitt.</p>
 
         <h2>Lagring och radering</h2>
         <ul>

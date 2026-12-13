@@ -25,6 +25,10 @@ describe.each(publicCultures)('server-rendered public content in %s', (culture) 
     const preview = renderToStaticMarkup(<Content contact={{ ...contact, contactEmail: '' }} text={text} />)
     expect(preview).not.toContain('mailto:')
     expect(preview).toContain(text['Legal.NoContact'])
+    if (name === 'privacy') {
+      for (const host of ['Vercel', 'Fly.io', 'Microsoft Azure']) expect(markup).toContain(host)
+      expect(markup).not.toContain('currently load font resources from Google')
+    }
     if (name === 'terms') expect(markup).toContain(String(contact.trialGrantCredits))
     if (culture !== 'en-GB' && name !== 'support') expect(markup).toContain('href="/' + name + '/english"')
   })

@@ -7,8 +7,9 @@ export function Privacy({ contact, text }: LegalProps) {
         <article className="legal-document">
         <header>
             <h1>隐私政策</h1>
-            <p>最后更新于 2026 年 8 月 14 日</p>
+            <p>最后更新于 2026 年 12 月 13 日</p>
         </header>
+        <p>Vercel 托管网站，并将请求转发给运行在 Fly.io 上的 API。两家服务提供商都会处理你的 IP 地址和随请求发送的数据，例如登录信息和学习内容。正式服务的账户数据、学习记录、上传的文件和备份存储在 Microsoft Azure 中。</p>
         <aside className="legal-language-notice">
             本译文仅为方便阅读而提供。如与英文版本不一致，以英文版本为准。
             <DocumentLink href="/privacy/english">阅读具有约束力的英文版本</DocumentLink>。
@@ -39,7 +40,7 @@ export function Privacy({ contact, text }: LegalProps) {
         <p>GlobeGlotter 使用这些数据来验证您的身份、提供您请求的学习和字幕功能、维护您的内容、管理积分和应用预算、防止滥用、排查故障并遵守法律义务。处理这些数据是为了提供您请求的服务，以及基于合法的安全和可靠性利益；可选的转录存储则基于您的明确选择。</p>
 
         <h2>存储、保留和删除</h2>
-        <p>转录保存默认关闭。启用后，最终定稿的原始语音会存储在您的私有 GlobeGlotter 账户中，直到您删除该转录或账户。账户内容和积分记录会在账户处于活动状态期间以及为安全、记账、争议处理或法律义务所合理需要的时间内保留。云备份和运营日志副本会根据已配置的 Microsoft Azure 保留计划到期，而不会立即消失。</p>
+        <p>转录保存默认关闭。启用后，最终定稿的原始语音会存储在您的私有 GlobeGlotter 账户中，直到您删除该转录或账户。账户内容和积分记录会在账户处于活动状态期间以及为安全、记账、争议处理或法律义务所合理需要的时间内保留。云备份和运营日志副本会根据已配置的保留计划到期，而不会立即消失。</p>
         <p>您可以在登录后从 Transcripts 页面删除已保存的转录，并使用账户管理删除工具。您也可以联系上述地址。删除内容不会撤销 OAuth 提供方自身的副本；请同样在 Google 或 Microsoft 侧管理该关系。</p>
 
         <h2>GlobeGlotter Translator</h2>

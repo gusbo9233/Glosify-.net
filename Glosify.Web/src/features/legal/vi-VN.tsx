@@ -7,8 +7,9 @@ export function Privacy({ contact, text }: LegalProps) {
         <article className="legal-document">
         <header>
             <h1>Chính sách bảo mật</h1>
-            <p>Cập nhật lần cuối ngày 14 tháng 8 năm 2026</p>
+            <p>Cập nhật lần cuối ngày 13 tháng 12 năm 2026</p>
         </header>
+        <p>Vercel lưu trữ trang web và chuyển tiếp yêu cầu đến API chạy trên Fly.io. Cả hai nhà cung cấp đều xử lý địa chỉ IP và dữ liệu bạn gửi kèm yêu cầu, chẳng hạn như thông tin đăng nhập và nội dung học tập. Microsoft Azure lưu trữ dữ liệu tài khoản, hồ sơ học tập, tệp đã tải lên và các bản sao lưu của dịch vụ chính thức.</p>
         <aside className="legal-language-notice">
             Bản dịch này được cung cấp để thuận tiện. Nếu có khác biệt so với phiên bản tiếng Anh, phiên bản tiếng Anh sẽ được ưu tiên áp dụng.
             <DocumentLink href="/privacy/english">Đọc phiên bản tiếng Anh có hiệu lực</DocumentLink>.
@@ -38,7 +39,7 @@ export function Privacy({ contact, text }: LegalProps) {
         <p>GlobeGlotter sử dụng dữ liệu này để xác thực bạn, cung cấp các tính năng học tập và phụ đề theo yêu cầu, duy trì nội dung của bạn, quản lý tín dụng và ngân sách ứng dụng, ngăn chặn lạm dụng, khắc phục sự cố và tuân thủ các nghĩa vụ pháp lý. Việc xử lý là cần thiết để cung cấp dịch vụ bạn yêu cầu và vì các lợi ích hợp pháp về bảo mật và độ tin cậy; việc lưu trữ bản ghi tùy chọn dựa trên lựa chọn rõ ràng của bạn.</p>
 
         <h2>Lưu trữ, thời hạn giữ và xóa</h2>
-        <p>Tính năng lưu bản ghi mặc định là tắt. Khi được bật, phần nói gốc đã hoàn tất sẽ được lưu trong tài khoản GlobeGlotter riêng tư của bạn cho đến khi bạn xóa bản ghi hoặc tài khoản. Nội dung tài khoản và hồ sơ tín dụng được lưu giữ trong khi tài khoản còn hoạt động và trong thời gian hợp lý cần thiết cho bảo mật, kế toán, xử lý tranh chấp hoặc nghĩa vụ pháp lý. Bản sao sao lưu đám mây và nhật ký vận hành sẽ hết hạn theo lịch lưu giữ Microsoft Azure đã cấu hình thay vì biến mất ngay lập tức.</p>
+        <p>Tính năng lưu bản ghi mặc định là tắt. Khi được bật, phần nói gốc đã hoàn tất sẽ được lưu trong tài khoản GlobeGlotter riêng tư của bạn cho đến khi bạn xóa bản ghi hoặc tài khoản. Nội dung tài khoản và hồ sơ tín dụng được lưu giữ trong khi tài khoản còn hoạt động và trong thời gian hợp lý cần thiết cho bảo mật, kế toán, xử lý tranh chấp hoặc nghĩa vụ pháp lý. Bản sao sao lưu đám mây và nhật ký vận hành sẽ hết hạn theo lịch lưu giữ đã cấu hình thay vì biến mất ngay lập tức.</p>
         <p>Bạn có thể xóa các bản ghi đã lưu từ trang Bản ghi và sử dụng các công cụ xóa trong quản lý tài khoản sau khi đăng nhập. Bạn cũng có thể liên hệ theo địa chỉ ở trên. Việc xóa nội dung không hủy bản sao mà nhà cung cấp OAuth của bạn đang giữ; hãy quản lý mối quan hệ đó với Google hoặc Microsoft.</p>
 
         <h2>GlobeGlotter Translator</h2>
