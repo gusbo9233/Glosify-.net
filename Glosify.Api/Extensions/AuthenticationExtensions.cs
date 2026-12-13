@@ -7,6 +7,7 @@ using Glosify.Services.Auth;
 using Glosify.Services.Language;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Policy;
 using Microsoft.AspNetCore.Identity;
@@ -162,7 +163,7 @@ public static class AuthenticationExtensions
         var microsoftClientSecret = configuration["Authentication:Microsoft:ClientSecret"];
         if (!string.IsNullOrWhiteSpace(googleClientId) && !string.IsNullOrWhiteSpace(googleClientSecret))
         {
-            authenticationBuilder.AddGoogle(options =>
+            void ConfigureGoogle(GoogleOptions options)
             {
                 options.ClientId = googleClientId;
                 options.ClientSecret = googleClientSecret;
@@ -179,7 +180,19 @@ public static class AuthenticationExtensions
                         context.Properties?.RedirectUri));
                     return Task.CompletedTask;
                 };
-            });
+            }
+
+            var origin = configuration["Authentication:Google:PublicOrigin"];
+            if (string.IsNullOrWhiteSpace(origin))
+            {
+                authenticationBuilder.AddGoogle(ConfigureGoogle);
+            }
+            else
+            {
+                services.AddSingleton(new GooglePublicOrigin(origin));
+                authenticationBuilder.AddOAuth<GoogleOptions, PublicOriginGoogleHandler>(
+                    GoogleDefaults.AuthenticationScheme, GoogleDefaults.DisplayName, ConfigureGoogle);
+            }
         }
 
         if (!string.IsNullOrWhiteSpace(microsoftClientId) && !string.IsNullOrWhiteSpace(microsoftClientSecret))

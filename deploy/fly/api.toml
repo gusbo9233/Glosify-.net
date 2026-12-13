@@ -14,6 +14,8 @@ kill_timeout = "30s"
   ASPNETCORE_HTTPS_PORT = "443"
   AllowedHosts = "glosify-api-trial.fly.dev"
   ForwardedHeaders__FlyProxy = "true"
+  # Vercel owns the correlation cookie. Only the API has the Google credentials.
+  Authentication__Google__PublicOrigin = "https://glosify-web-trial.vercel.app"
   Avatar__Enabled = "false"
   BlobStorage__AccountName = ""
   Demo__Enabled = "false"
