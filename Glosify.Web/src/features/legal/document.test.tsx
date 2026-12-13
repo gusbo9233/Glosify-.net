@@ -26,7 +26,8 @@ describe.each(publicCultures)('server-rendered public content in %s', (culture) 
     expect(preview).not.toContain('mailto:')
     expect(preview).toContain(text['Legal.NoContact'])
     if (name === 'privacy') {
-      for (const host of ['Vercel', 'Fly.io', 'Microsoft Azure']) expect(markup).toContain(host)
+      for (const host of ['Vercel', 'Fly.io']) expect(markup).toContain(host)
+      expect(markup).not.toContain('Microsoft Azure')
       expect(markup).not.toContain('currently load font resources from Google')
     }
     if (name === 'terms') expect(markup).toContain(String(contact.trialGrantCredits))

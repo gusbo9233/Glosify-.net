@@ -9,7 +9,7 @@ export function Privacy({ contact, text }: LegalProps) {
             <h1>Chính sách bảo mật</h1>
             <p>Cập nhật lần cuối ngày 13 tháng 12 năm 2026</p>
         </header>
-        <p>Vercel lưu trữ trang web và chuyển tiếp yêu cầu đến API chạy trên Fly.io. Cả hai nhà cung cấp đều xử lý địa chỉ IP và dữ liệu bạn gửi kèm yêu cầu, chẳng hạn như thông tin đăng nhập và nội dung học tập. Microsoft Azure lưu trữ dữ liệu tài khoản, hồ sơ học tập, tệp đã tải lên và các bản sao lưu của dịch vụ chính thức.</p>
+        <p>Vercel lưu trữ trang web và chuyển tiếp yêu cầu đến API chạy trên Fly.io. Cả hai nhà cung cấp đều xử lý địa chỉ IP và dữ liệu bạn gửi kèm yêu cầu, chẳng hạn như thông tin đăng nhập và nội dung học tập. Fly.io lưu trữ dữ liệu tài khoản, hồ sơ học tập, tệp đã tải lên và các bản sao lưu.</p>
         <aside className="legal-language-notice">
             Bản dịch này được cung cấp để thuận tiện. Nếu có khác biệt so với phiên bản tiếng Anh, phiên bản tiếng Anh sẽ được ưu tiên áp dụng.
             <DocumentLink href="/privacy/english">Đọc phiên bản tiếng Anh có hiệu lực</DocumentLink>.

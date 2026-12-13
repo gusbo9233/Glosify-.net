@@ -61,7 +61,7 @@ export function Privacy({ contact, text }: LegalProps) {
             <h1>Politique de confidentialité</h1>
             <p>Dernière mise à jour le 13 décembre 2026</p>
         </header>
-        <p>Vercel héberge le site et transmet les requêtes à l’API hébergée par Fly.io. Ces deux prestataires traitent votre adresse IP et les données envoyées avec chaque requête, par exemple les informations de connexion et le contenu pédagogique. Microsoft Azure stocke les données des comptes, les historiques d’apprentissage, les fichiers importés et les sauvegardes du service en production.</p>
+        <p>Vercel héberge le site et transmet les requêtes à l’API hébergée par Fly.io. Ces deux prestataires traitent votre adresse IP et les données envoyées avec chaque requête, par exemple les informations de connexion et le contenu pédagogique. Fly.io stocke les données des comptes, les historiques d’apprentissage, les fichiers importés et les sauvegardes.</p>
         <aside className="legal-language-notice">
             Cette traduction est fournie à titre de commodité. En cas de divergence avec la version anglaise, la version anglaise prévaut.
             <DocumentLink href="/privacy/english">Lire la version anglaise faisant foi</DocumentLink>.

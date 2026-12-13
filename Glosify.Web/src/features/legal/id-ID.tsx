@@ -24,7 +24,7 @@ export function Privacy({ contact, text }: LegalProps) {
             <h1>Kebijakan Privasi</h1>
             <p>Terakhir diperbarui 13 Desember 2026</p>
         </header>
-        <p>Vercel menyediakan hosting untuk situs web dan meneruskan permintaan ke API yang berjalan di Fly.io. Kedua penyedia ini memproses alamat IP Anda dan data yang Anda kirim bersama permintaan, seperti informasi masuk dan materi pembelajaran. Microsoft Azure menyimpan data akun, catatan pembelajaran, berkas yang diunggah, dan cadangan layanan produksi.</p>
+        <p>Vercel menyediakan hosting untuk situs web dan meneruskan permintaan ke API yang berjalan di Fly.io. Kedua penyedia ini memproses alamat IP Anda dan data yang Anda kirim bersama permintaan, seperti informasi masuk dan materi pembelajaran. Fly.io menyimpan data akun, catatan pembelajaran, berkas yang diunggah, dan cadangan data.</p>
         <aside className="legal-language-notice">
             Terjemahan ini disediakan untuk kenyamanan. Jika berbeda dari versi bahasa Inggris, versi bahasa Inggris yang berlaku.
             <DocumentLink href="/privacy/english">Baca versi bahasa Inggris yang berlaku</DocumentLink>.

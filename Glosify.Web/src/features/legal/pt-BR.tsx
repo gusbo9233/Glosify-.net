@@ -9,7 +9,7 @@ export function Privacy({ contact, text }: LegalProps) {
             <h1>Política de Privacidade</h1>
             <p>Última atualização em 13 de dezembro de 2026</p>
         </header>
-        <p>A Vercel hospeda o site e encaminha as solicitações à API hospedada na Fly.io. Ambas processam seu endereço IP e os dados que você envia com cada solicitação, como informações de login e conteúdo de aprendizagem. O Microsoft Azure armazena os dados das contas, os registros de aprendizagem, os arquivos enviados e as cópias de segurança do serviço em produção.</p>
+        <p>A Vercel hospeda o site e encaminha as solicitações à API hospedada na Fly.io. Ambas processam seu endereço IP e os dados que você envia com cada solicitação, como informações de login e conteúdo de aprendizagem. A Fly.io armazena os dados das contas, os registros de aprendizagem, os arquivos enviados e as cópias de segurança.</p>
         <aside className="legal-language-notice">
             Esta tradução é fornecida para sua conveniência. Se ela diferir da versão em inglês, a versão em inglês prevalece.
             <DocumentLink href="/privacy/english">Leia a versão em inglês que prevalece</DocumentLink>.

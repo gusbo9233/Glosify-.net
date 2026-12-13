@@ -9,7 +9,7 @@ export function Privacy({ contact, text }: LegalProps) {
             <h1>隐私政策</h1>
             <p>最后更新于 2026 年 12 月 13 日</p>
         </header>
-        <p>Vercel 托管网站，并将请求转发给运行在 Fly.io 上的 API。两家服务提供商都会处理你的 IP 地址和随请求发送的数据，例如登录信息和学习内容。正式服务的账户数据、学习记录、上传的文件和备份存储在 Microsoft Azure 中。</p>
+        <p>Vercel 托管网站，并将请求转发给运行在 Fly.io 上的 API。两家服务提供商都会处理你的 IP 地址和随请求发送的数据，例如登录信息和学习内容。账户数据、学习记录、上传的文件和备份存储在 Fly.io 中。</p>
         <aside className="legal-language-notice">
             本译文仅为方便阅读而提供。如与英文版本不一致，以英文版本为准。
             <DocumentLink href="/privacy/english">阅读具有约束力的英文版本</DocumentLink>。

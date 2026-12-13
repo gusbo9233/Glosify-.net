@@ -24,7 +24,7 @@ export function Privacy({ contact, text }: LegalProps) {
             <h1>プライバシーポリシー</h1>
             <p>最終更新日 2026年12月13日</p>
         </header>
-        <p>Vercel はウェブサイトをホストし、Fly.io 上の API にリクエストを転送します。両社は、IP アドレスと、ログイン情報や学習コンテンツなど、リクエストに含まれるデータを処理します。本番サービスのアカウント情報、学習記録、アップロードしたファイルおよびバックアップは Microsoft Azure に保存されます。</p>
+        <p>Vercel はウェブサイトをホストし、Fly.io 上の API にリクエストを転送します。両社は、IP アドレスと、ログイン情報や学習コンテンツなど、リクエストに含まれるデータを処理します。アカウント情報、学習記録、アップロードしたファイルおよびバックアップは Fly.io に保存されます。</p>
         <aside className="legal-language-notice">
             この翻訳は便宜上提供されています。英語版と異なる場合は、英語版が優先されます。
             <DocumentLink href="/privacy/english">適用される英語版を読む</DocumentLink>。

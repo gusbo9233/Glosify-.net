@@ -61,7 +61,7 @@ export function Privacy({ contact, text }: LegalProps) {
             <h1>Gizlilik Politikası</h1>
             <p>Son güncelleme 13 Aralık 2026</p>
         </header>
-        <p>Vercel web sitesini barındırır ve istekleri Fly.io üzerinde çalışan API’ye iletir. Her iki sağlayıcı da IP adresinizi ve istekle birlikte gönderdiğiniz oturum açma bilgileri ve öğrenme içerikleri gibi verileri işler. Microsoft Azure, canlı hizmetin hesap verilerini, öğrenme kayıtlarını, yüklenen dosyaları ve yedeklerini saklar.</p>
+        <p>Vercel web sitesini barındırır ve istekleri Fly.io üzerinde çalışan API’ye iletir. Her iki sağlayıcı da IP adresinizi ve istekle birlikte gönderdiğiniz oturum açma bilgileri ve öğrenme içerikleri gibi verileri işler. Fly.io hesap verilerini, öğrenme kayıtlarını, yüklenen dosyaları ve yedekleri saklar.</p>
         <aside className="legal-language-notice">
             Bu çeviri yalnızca kolaylık sağlamak içindir. İngilizce sürümle farklılık olması halinde İngilizce sürüm geçerlidir.
             <DocumentLink href="/privacy/english">Geçerli İngilizce sürümü okuyun</DocumentLink>.
