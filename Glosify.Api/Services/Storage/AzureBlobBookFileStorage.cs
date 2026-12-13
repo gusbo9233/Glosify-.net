@@ -4,18 +4,12 @@ using Glosify.Services.Ai;
 
 namespace Glosify.Services.Storage;
 
-public sealed class AzureBlobBookFileStorage : IBookFileStorage
+public sealed class AzureBlobBookFileStorage(GlosifyBlobServiceClient blobs, IPaidServiceGate paidServices)
+    : IBookFileStorage
 {
-    private readonly BlobContainerClient _containerClient;
-    private readonly IPaidServiceGate _paidServices;
-
-    public AzureBlobBookFileStorage(
-        GlosifyBlobServiceClient blobs,
-        IPaidServiceGate paidServices)
-    {
-        _containerClient = blobs.GetRequiredDefaultContainer();
-        _paidServices = paidServices;
-    }
+    // The assistant resolves the book service even when polling an empty queue.
+    // Only a file operation requires a configured container.
+    private readonly Lazy<BlobContainerClient> _container = new(blobs.GetRequiredDefaultContainer);
 
     public async Task<string> UploadAsync(
         Stream content,
@@ -23,7 +17,7 @@ public sealed class AzureBlobBookFileStorage : IBookFileStorage
         string contentType,
         CancellationToken cancellationToken = default)
     {
-        await _paidServices.EnsureAvailableAsync(cancellationToken);
+        await paidServices.EnsureAvailableAsync(cancellationToken);
         if (content is null)
         {
             throw new ArgumentNullException(nameof(content));
@@ -31,9 +25,10 @@ public sealed class AzureBlobBookFileStorage : IBookFileStorage
 
         blobName = RequireBlobName(blobName);
 
-        await _containerClient.CreateIfNotExistsAsync(cancellationToken: cancellationToken);
+        var container = _container.Value;
+        await container.CreateIfNotExistsAsync(cancellationToken: cancellationToken);
 
-        var blobClient = _containerClient.GetBlobClient(blobName);
+        var blobClient = container.GetBlobClient(blobName);
         var headers = new BlobHttpHeaders
         {
             ContentType = string.IsNullOrWhiteSpace(contentType)
@@ -64,14 +59,14 @@ public sealed class AzureBlobBookFileStorage : IBookFileStorage
     public async Task<Stream> OpenReadAsync(string blobName, CancellationToken cancellationToken = default)
     {
         blobName = RequireBlobName(blobName);
-        var blobClient = _containerClient.GetBlobClient(blobName);
+        var blobClient = _container.Value.GetBlobClient(blobName);
         return await blobClient.OpenReadAsync(cancellationToken: cancellationToken);
     }
 
     public async Task DeleteIfExistsAsync(string blobName, CancellationToken cancellationToken = default)
     {
         blobName = RequireBlobName(blobName);
-        var blobClient = _containerClient.GetBlobClient(blobName);
+        var blobClient = _container.Value.GetBlobClient(blobName);
         await blobClient.DeleteIfExistsAsync(cancellationToken: cancellationToken);
     }
 
