@@ -1,3 +1,4 @@
+using Glosify.Contracts;
 using System.Security.Claims;
 using Glosify.Controllers;
 using Glosify.Data;
@@ -64,8 +65,16 @@ public sealed class FlashcardControllerStalenessTests
         }
         else
         {
-            Assert.IsType<ViewResult>(result);
+            var step = Assert.IsType<PracticeStep>(Assert.IsType<OkObjectResult>(result).Value);
+            Assert.Equal(sentence.Text, step.Answer);
             Assert.True(session.IsAnswerRevealed);
+            Assert.Equal(step, (await controller.Session(session.SessionId)).Value);
+
+            db.QuizSentences.Remove(sentence);
+            await db.SaveChangesAsync();
+            var reopened = await controller.Session(session.SessionId);
+            Assert.Equal(409, Assert.IsType<ObjectResult>(reopened.Result).StatusCode);
+            Assert.Null(sessions.FindSession(session.SessionId, "user"));
         }
     }
 }

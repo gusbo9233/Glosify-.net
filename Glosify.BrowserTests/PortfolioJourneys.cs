@@ -84,22 +84,15 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
     {
         options.ExtraHTTPHeaders = new Dictionary<string, string> { ["X-Forwarded-For"] = TestClientIp };
         var context = await _browser!.NewContextAsync(options);
-        // Web fonts are an external presentation dependency, not part of the application
-        // contract exercised by these journeys. Stub their stylesheets so the observer can
-        // treat every other failed request as a test failure without depending on the public
-        // Google Fonts service or a runner's outbound-network policy.
-        await context.RouteAsync("https://fonts.googleapis.com/**", route =>
-            route.FulfillAsync(new RouteFulfillOptions
-            {
-                Status = 200,
-                ContentType = "text/css",
-                Body = string.Empty,
-            }));
-        context.Page += (_, page) => ObservePage(page);
+        // Local journeys must work offline. Report unexpected third-party requests.
+        await context.RouteAsync("**/*", route => new Uri(route.Request.Url).IsLoopback
+            ? route.ContinueAsync() : route.AbortAsync());
+        context.SetDefaultTimeout(12_000);
+        context.Page += (_, page) => ObservePage(page, options.JavaScriptEnabled is false);
         return context;
     }
 
-    private void ObservePage(IPage page)
+    private void ObservePage(IPage page, bool scriptsDisabled = false)
     {
         lock (_observedPagesLock)
         {
@@ -123,7 +116,12 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         page.RequestFinished += (_, request) => CompleteRequest(request);
         page.RequestFailed += (_, request) =>
         {
-            RecordFailedRequest(request);
+            // With JS disabled, Chromium blocks the Next script preload by
+            // design. Keep all other failures, including CSP errors with JS on.
+            var disabledPreload = scriptsDisabled && request.Failure == "csp"
+                && request.ResourceType == "script"
+                && new Uri(request.Url).AbsolutePath.StartsWith("/_next/static/chunks/", StringComparison.Ordinal);
+            if (!disabledPreload) RecordFailedRequest(request);
             CompleteRequest(request);
         };
     }
@@ -290,18 +288,16 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
 
     private async Task AssertLanguageCatalogSupportsSearchKeyboardMobileAndNoJavaScriptSelectionAsync()
     {
-        await Page.GotoAsync("/Languages?returnUrl=%2FQuizzes");
-        var cards = Page.Locator("[data-language-card]");
-        var expectedCountText = await Page.Locator("[data-language-picker]")
-            .GetAttributeAsync("data-language-count");
-        Assert.True(int.TryParse(expectedCountText, out var expectedCount));
-        await Expect(cards).ToHaveCountAsync(expectedCount);
+        await Page.GotoAsync("/languages?returnUrl=%2Fquizzes");
+        await WaitForWorkspaceAsync();
+        var cards = Page.Locator("button.language-card");
+        await Expect(cards).ToHaveCountAsync(Glosify.Services.Language.QuizLanguageCatalog.All.Count);
 
         var search = Page.GetByLabel("Find a mode or language");
         await search.FillAsync("Freestyle");
         await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Freestyle", Exact = true })).ToBeVisibleAsync();
         await search.FillAsync("not-a-language");
-        await Expect(Page.Locator("[data-language-empty]")).ToBeVisibleAsync();
+        await Expect(Page.Locator(".empty.panel")).ToBeVisibleAsync();
         await search.FillAsync("Portuguese");
         await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Portuguese (Brazil)", Exact = true })).ToBeVisibleAsync();
         await search.FillAsync("العربية");
@@ -316,6 +312,7 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await arabic.PressAsync("Enter");
         await Expect(Page).ToHaveURLAsync(new Regex("/Quizzes$", RegexOptions.IgnoreCase));
 
+        await WaitForWorkspaceAsync();
         var state = await _context!.StorageStateAsync();
         await using var noJavaScriptContext = await NewObservedContextAsync(new BrowserNewContextOptions
         {
@@ -325,21 +322,26 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
             ViewportSize = new ViewportSize { Width = 390, Height = 844 },
         });
         var noJavaScriptPage = await noJavaScriptContext.NewPageAsync();
-        await noJavaScriptPage.GotoAsync("/Languages?returnUrl=%2FQuizzes");
+        await noJavaScriptPage.GotoAsync("/languages?returnUrl=%2Fquizzes");
         await noJavaScriptPage.GetByRole(AriaRole.Button, new() { Name = "Serbian (Latin)", Exact = true })
             .PressAsync("Enter");
         await Expect(noJavaScriptPage).ToHaveURLAsync(new Regex("/Quizzes$", RegexOptions.IgnoreCase));
-        await Expect(noJavaScriptPage.Locator(".app-nav")).ToBeVisibleAsync();
+        await noJavaScriptPage.Locator("nav a[href='/settings']:visible").ClickAsync();
         await Expect(noJavaScriptPage.GetByRole(AriaRole.Button, new() { Name = "Log out", Exact = true })).ToBeVisibleAsync();
-        await noJavaScriptPage.Locator("[data-app-settings-open]").ClickAsync();
-        var displayLanguage = noJavaScriptPage.Locator("#app-settings select[name='culture']");
+        var displayLanguage = noJavaScriptPage.Locator(".preferences select[name='culture']");
         await Expect(displayLanguage).ToBeVisibleAsync();
-        await displayLanguage.SelectOptionAsync("en-GB");
+        await displayLanguage.SelectOptionAsync("sv-SE");
         await noJavaScriptPage.GetByRole(AriaRole.Button, new() { Name = "Change language", Exact = true }).ClickAsync();
-        await Expect(noJavaScriptPage).ToHaveURLAsync(new Regex("/Quizzes$", RegexOptions.IgnoreCase));
-        // URL matching happens before the destination's assets finish loading.
-        // Drain this observed context before disposal can strand its requests.
-        await noJavaScriptPage.WaitForLoadStateAsync(LoadState.Load);
+        await Expect(noJavaScriptPage.Locator("html")).ToHaveAttributeAsync("lang", "sv-SE");
+        var currentLanguage = noJavaScriptPage.Locator(".preferences a[href='/languages'] strong");
+        await Expect(currentLanguage).ToHaveTextAsync("serbiska (latinska)");
+        await displayLanguage.SelectOptionAsync("en-GB");
+        await noJavaScriptPage.Locator(".preferences form[action='/display-language'] button[type=submit]").ClickAsync();
+        await Expect(noJavaScriptPage.Locator("html")).ToHaveAttributeAsync("lang", "en-GB");
+        await Expect(currentLanguage).ToHaveTextAsync("Serbian (Latin)");
+        // For consecutive form POSTs to the same URL with scripts disabled,
+        // verify the final document itself before draining observed requests.
+        await noJavaScriptPage.WaitForFunctionAsync("document.readyState === 'complete'");
         await WaitForNetworkQuiescenceAsync();
     }
 
@@ -352,46 +354,70 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await Page.GotoAsync("/account/usage");
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Account usage" })).ToBeVisibleAsync();
         var row = Page.Locator("tbody tr").Filter(new() { HasTextRegex = new Regex("^quizzes", RegexOptions.IgnoreCase) });
-        await Expect(row.GetByRole(AriaRole.Cell).Nth(1)).ToHaveTextAsync("1");
-        await Expect(row.GetByRole(AriaRole.Cell).Nth(2)).ToHaveTextAsync("0");
-        await Expect(row.GetByRole(AriaRole.Cell).Nth(3)).ToHaveTextAsync("1,000");
+        await Expect(row.GetByRole(AriaRole.Cell).Nth(0)).ToHaveTextAsync("1");
+        await Expect(row.GetByRole(AriaRole.Cell).Nth(1)).ToHaveTextAsync("0");
+        await Expect(row.GetByRole(AriaRole.Cell).Nth(2)).ToHaveTextAsync("1,000");
         await Page.GetByRole(AriaRole.Button, new() { Name = "Delete practice history" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Dialog).GetByRole(AriaRole.Button, new() { Name = "Delete", Exact = true }).ClickAsync();
+        await Expect(Page.GetByRole(AriaRole.Dialog)).ToHaveCountAsync(0);
         await Expect(Page).ToHaveURLAsync(new Regex("/account/usage$", RegexOptions.IgnoreCase));
-        await Expect(row.GetByRole(AriaRole.Cell).Nth(1)).ToHaveTextAsync("1");
+        await Expect(row.GetByRole(AriaRole.Cell).Nth(0)).ToHaveTextAsync("1");
     }
 
     [BrowserFact]
     [Trait("Category", "Browser")]
     public async Task SocialOnlyRegistrationPreservesExistingPasswordLoginAndProtectedRedirect()
     {
-        // Libraries are guest-browsable; quiz settings still require an account.
-        await Page.GotoAsync("/Quizzes/Settings");
+        const string protectedPath = "/quizzes/11111111-1111-1111-1111-111111111111/settings";
+        await Page.GotoAsync(protectedPath);
         await Expect(Page).ToHaveURLAsync(new Regex("/login", RegexOptions.IgnoreCase));
+        Assert.Contains(protectedPath, Uri.UnescapeDataString(Page.Url));
 
         await Page.GotoAsync("/Account/Register");
         await Expect(Page.Locator("input[type=password]")).ToHaveCountAsync(0);
         var credentials = await RegisterAsync();
         await AssertLanguageCatalogSupportsSearchKeyboardMobileAndNoJavaScriptSelectionAsync();
-        // The mobile sidebar starts closed; account controls live inside it.
-        var sidebarToggle = Page.Locator("[data-sidebar-toggle]");
-        await Expect(sidebarToggle).ToHaveAttributeAsync("aria-expanded", "false");
-        await sidebarToggle.ClickAsync();
-        await Expect(Page.Locator(".app-navigation-identity strong")).ToHaveTextAsync(credentials.Email);
+        await Page.GotoAsync("/settings");
+        await WaitForWorkspaceAsync();
+        await Expect(Page.Locator(".preferences")).ToContainTextAsync(credentials.Email);
         await Page.GetByRole(AriaRole.Button, new() { Name = "Log out" }).ClickAsync();
         await Expect(Page).ToHaveURLAsync(new Regex("/$"));
+        await WaitForWorkspaceAsync();
 
-        await Page.GotoAsync("/login");
+        await Page.GotoAsync("/account/usage");
+        await Expect(Page).ToHaveURLAsync(new Regex("/login", RegexOptions.IgnoreCase));
         await Page.GetByLabel("Email Address").FillAsync(credentials.Email);
-        await Page.GetByLabel("Password").FillAsync(credentials.Password);
+        await Page.GetByLabel("Password", new() { Exact = true }).FillAsync(credentials.Password);
         await Page.GetByRole(AriaRole.Button, new() { Name = "Log In" }).ClickAsync();
-        await Expect(Page).Not.ToHaveURLAsync(new Regex("/login", RegexOptions.IgnoreCase));
-        await Page.GotoAsync("/Quizzes");
-        await Expect(Page).ToHaveURLAsync(new Regex("/Quizzes$", RegexOptions.IgnoreCase));
-        await Expect(sidebarToggle).ToHaveAttributeAsync("aria-expanded", "false");
-        await sidebarToggle.ClickAsync();
-        await Expect(Page.Locator(".app-navigation-identity strong")).ToHaveTextAsync(credentials.Email);
-        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Log out", Exact = true }))
-            .ToBeVisibleAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/account/usage$"));
+        await WaitForWorkspaceAsync();
+        var mobileMenu = Page.Locator(".topbar > button.mobile");
+        await Expect(mobileMenu).ToHaveAttributeAsync("aria-expanded", "false");
+        await mobileMenu.ClickAsync();
+        await Expect(Page.Locator(".mobile-rail")).ToBeVisibleAsync();
+        await Page.Locator(".mobile-rail a[href='/settings']").ClickAsync();
+        await Expect(Page.Locator(".preferences")).ToContainTextAsync(credentials.Email);
+        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Log out", Exact = true })).ToBeVisibleAsync();
+    }
+
+    private ILocator AnkiSettings => Page.Locator("#anki-settings");
+    private ILocator AnkiToggle => Page.Locator("button[aria-controls=anki-settings]");
+    private ILocator AnkiReveal => Page.GetByRole(AriaRole.Button, new() { NameRegex = new Regex("^Reveal answer for ") });
+    private ILocator AnkiDone => Page.GetByRole(AriaRole.Heading, new() { Name = "You’re done for now" });
+    private ILocator AnkiNotice => Page.Locator(".toast[role=status]");
+
+    private async Task LinkPortfolioQuizAsync()
+    {
+        await WaitForWorkspaceAsync();
+        await Page.GotoAsync("/anki");
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Your Anki collection is empty" })).ToBeVisibleAsync();
+        await AnkiSettings.GetByRole(AriaRole.Combobox).SelectOptionAsync(new SelectOptionValue { Label = "Portfolio Polish · English" });
+        await AnkiSettings.GetByRole(AriaRole.Button, new() { Name = "Add to Anki", Exact = true }).ClickAsync();
+        await Expect(AnkiNotice).ToHaveTextAsync("Quiz added to Anki.");
+        await Expect(AnkiSettings.GetByRole(AriaRole.Link)).ToHaveTextAsync("Portfolio Polish");
+        await Expect(AnkiSettings.GetByRole(AriaRole.Checkbox, new() { NameRegex = new Regex("dom") })).ToBeCheckedAsync();
+        await Expect(AnkiReveal).ToBeEnabledAsync();
+        await WaitForWorkspaceAsync();
     }
 
     [BrowserFact]
@@ -400,42 +426,33 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
     {
         await RegisterAndSelectPolishAsync();
         await CreateQuizWithWordAsync();
-        foreach (var (word, translation) in new[] { ("kot", "cat"), ("pies", "dog") })
-        {
-            await Page.WaitForLoadStateAsync(LoadState.Load);
-            await Page.GetByLabel("Word", new() { Exact = true }).FillAsync(word);
-            await Page.GetByLabel("Translation", new() { Exact = true }).FillAsync(translation);
-            await Page.GetByRole(AriaRole.Button, new() { Name = "Add word" }).ClickAsync();
-            await Expect(Page.Locator(".word-card").Filter(new() { HasText = word })).ToBeVisibleAsync();
-        }
-        await Page.WaitForLoadStateAsync(LoadState.Load);
-        await Page.GotoAsync("/Anki");
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Add to Anki", Exact = true }).ClickAsync();
-        await Expect(Page.Locator(".anki-message")).ToHaveTextAsync("Quiz added to Anki.");
-        await Page.WaitForLoadStateAsync(LoadState.Load);
-        await Page.Locator("[data-anki-settings-toggle]").ClickAsync();
+        await AddWordAsync("kot", "cat");
+        await AddWordAsync("pies", "dog");
+        await LinkPortfolioQuizAsync();
+        await AnkiToggle.ClickAsync();
 
         foreach (var (key, rating) in new[] { ("1", "again"), ("2", "hard"), ("3", "good"), ("4", "easy") })
         {
-            await Page.Locator(".card-reveal-button").FocusAsync();
+            await Expect(AnkiReveal).ToBeEnabledAsync();
+            await AnkiReveal.FocusAsync();
             await Page.Keyboard.PressAsync("Space");
-            await Expect(Page.Locator(".flashcard.is-revealed")).ToBeVisibleAsync();
-            await Expect(Page.Locator(".study-rating-shortcut")).ToHaveTextAsync(new[] { "1", "2", "3", "4" });
+            await Expect(Page.Locator(".exercise .answer")).ToBeVisibleAsync();
+            await Expect(Page.Locator(".grades kbd")).ToHaveTextAsync(new[] { "1", "2", "3", "4" });
             if (key == "1" && _settings.TraceDirectory is { } directory)
             {
                 await Page.ScreenshotAsync(new PageScreenshotOptions { Path = Path.Combine(directory, "anki-rating-shortcuts.png"), Animations = ScreenshotAnimations.Disabled });
                 await Page.SetViewportSizeAsync(390, 844);
-                await Page.Locator(".rating-row").ScrollIntoViewIfNeededAsync();
+                await Page.Locator(".grades").ScrollIntoViewIfNeededAsync();
                 await Page.ScreenshotAsync(new PageScreenshotOptions { Path = Path.Combine(directory, "anki-rating-shortcuts-mobile.png"), Animations = ScreenshotAnimations.Disabled });
             }
             var request = await Page.RunAndWaitForRequestAsync(
                 () => Page.Keyboard.PressAsync(key),
-                request => request.Method == "POST" && new Uri(request.Url).AbsolutePath == "/Anki/Rate");
-            Assert.Contains($"name=\"rating\"\r\n\r\n{rating}\r\n", request.PostData);
-            await Expect(Page.Locator(".flashcard.is-revealed")).ToHaveCountAsync(0);
+                request => request.Method == "POST" && new Uri(request.Url).AbsolutePath == "/api/web/anki/rate");
+            Assert.Equal(rating, JsonSerializer.Deserialize<JsonElement>(request.PostData!).GetProperty("rating").GetString());
+            await Expect(Page.Locator(".exercise .answer")).ToHaveCountAsync(0);
         }
 
-        await Expect(Page.Locator(".anki-complete")).ToBeVisibleAsync();
+        await Expect(AnkiDone).ToBeVisibleAsync();
         await AssertNoPageErrorsAsync();
     }
 
@@ -445,37 +462,29 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
     {
         await RegisterAndSelectPolishAsync();
         await CreateQuizWithWordAsync();
-        await Page.WaitForLoadStateAsync(LoadState.Load);
-        await Page.GetByLabel("Word", new() { Exact = true }).FillAsync("kot");
-        await Page.GetByLabel("Translation", new() { Exact = true }).FillAsync("cat");
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Add word" }).ClickAsync();
-        await Expect(Page.Locator(".word-card").Filter(new() { HasText = "kot" })).ToBeVisibleAsync();
-        await Page.WaitForLoadStateAsync(LoadState.Load);
-        await Page.GotoAsync("/Anki");
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Add to Anki", Exact = true }).ClickAsync();
-        await Expect(Page.Locator(".anki-message")).ToHaveTextAsync("Quiz added to Anki.");
-        await Page.WaitForLoadStateAsync(LoadState.Load);
-        await Page.Locator("[data-anki-settings-toggle]").ClickAsync();
+        await AddWordAsync("kot", "cat");
+        await LinkPortfolioQuizAsync();
+        await AnkiToggle.ClickAsync();
 
-        var prompt = Page.Locator(".card-word .card-text");
+        var prompt = Page.Locator(".exercise h1");
         var firstPrompt = await prompt.InnerTextAsync();
-        await Page.Locator(".card-reveal-button").ClickAsync();
+        await AnkiReveal.ClickAsync();
         await Expect(Page.Locator("button[name=rating][value=again]")).ToContainTextAsync("Now");
         await Page.Locator("button[name=rating][value=again]").ClickAsync();
         await Expect(prompt).Not.ToHaveTextAsync(firstPrompt);
-        await Page.Locator(".card-reveal-button").ClickAsync();
+        await AnkiReveal.ClickAsync();
         await Page.Locator("button[name=rating][value=easy]").ClickAsync();
         await Expect(prompt).ToHaveTextAsync(firstPrompt);
 
         await Page.ReloadAsync();
         await Expect(prompt).ToHaveTextAsync(firstPrompt);
-        await Page.Locator(".card-reveal-button").ClickAsync();
+        await AnkiReveal.ClickAsync();
         await Page.Locator("button[name=rating][value=again]").ClickAsync();
-        await Expect(Page.Locator(".card-reveal-button")).ToBeVisibleAsync();
+        await Expect(AnkiReveal).ToBeVisibleAsync();
         await Expect(prompt).ToHaveTextAsync(firstPrompt);
-        await Page.Locator(".card-reveal-button").ClickAsync();
+        await AnkiReveal.ClickAsync();
         await Page.Locator("button[name=rating][value=easy]").ClickAsync();
-        await Expect(Page.Locator(".anki-complete")).ToBeVisibleAsync();
+        await Expect(AnkiDone).ToBeVisibleAsync();
         await AssertNoPageErrorsAsync();
     }
 
@@ -485,21 +494,17 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
     {
         await RegisterAndSelectPolishAsync();
         await CreateQuizWithWordAsync();
-        await Page.GotoAsync("/Anki");
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Add to Anki", Exact = true }).ClickAsync();
-        await Expect(Page.Locator(".anki-message")).ToHaveTextAsync("Quiz added to Anki.");
-        await Page.WaitForLoadStateAsync(LoadState.Load);
-        var drawer = Page.Locator("#anki-settings");
-        await Expect(drawer.Locator("input[type=number]")).ToHaveCountAsync(0);
-        await Expect(drawer.GetByLabel("Quiz", new() { Exact = true })).ToBeVisibleAsync();
-        await Expect(drawer.Locator("[data-anki-item-key]:checked")).ToHaveCountAsync(1);
-        var word = drawer.Locator(".anki-item").First;
+        await LinkPortfolioQuizAsync();
+        await Expect(AnkiSettings.Locator("input[type=number]")).ToHaveCountAsync(0);
+        await Expect(AnkiSettings.GetByRole(AriaRole.Combobox)).ToBeVisibleAsync();
+        await Expect(AnkiSettings.Locator(".check-list input:checked")).ToHaveCountAsync(1);
+        var word = AnkiSettings.Locator(".check-list label").First;
         foreach (var (width, height, label) in new[] { (1280, 720, "desktop"), (390, 844, "mobile") })
         {
             await Page.SetViewportSizeAsync(width, height);
             // Let navigation initialize for this viewport before measuring the drawer.
             await Page.ReloadAsync();
-            await Page.WaitForLoadStateAsync(LoadState.Load);
+            await WaitForWorkspaceAsync();
             var bounds = (await word.BoundingBoxAsync())!;
             Assert.True(bounds.Y < height, "The word picker should start in the initial drawer viewport.");
             await word.ScrollIntoViewIfNeededAsync();
@@ -509,8 +514,12 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
             if (_settings.TraceDirectory is { } directory)
                 await Page.ScreenshotAsync(new PageScreenshotOptions { Path = Path.Combine(directory, $"anki-drawer-{label}.png"), Animations = ScreenshotAnimations.Disabled });
         }
-        await Page.Locator("[data-anki-settings-toggle]").ClickAsync();
-        await Expect(Page.Locator(".flashcard")).ToBeVisibleAsync();
+        await AnkiToggle.ClickAsync();
+        await Expect(AnkiSettings).ToBeHiddenAsync();
+        await Expect(AnkiReveal).ToBeVisibleAsync();
+        await Page.ReloadAsync();
+        await Expect(AnkiReveal).ToBeVisibleAsync();
+        await Expect(AnkiSettings).ToBeHiddenAsync();
         await AssertNoPageErrorsAsync();
     }
 
@@ -522,55 +531,44 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await CreateQuizWithWordAsync();
 
         await Page.GetByRole(AriaRole.Link, new() { NameRegex = new Regex("Start Quiz", RegexOptions.IgnoreCase) }).ClickAsync();
-        var reverseDirection = Page.Locator("label.choice").Filter(new()
-        {
-            Has = Page.Locator("input[name='PracticeDirection'][value='target-to-source']"),
-        });
-        await reverseDirection.ClickAsync();
-        await Expect(reverseDirection.Locator("input")).ToBeCheckedAsync();
-        await Page.GetByRole(AriaRole.Button, new() { NameRegex = new Regex("Start Quiz", RegexOptions.IgnoreCase) }).ClickAsync();
-
-        await Expect(Page).ToHaveURLAsync(new Regex("/FlashcardQuiz", RegexOptions.IgnoreCase));
-        await Expect(Page.Locator("[data-flashcard-session]")).ToBeVisibleAsync();
-        var revealForm = Page.Locator("[data-card-reveal-form]");
-        var revealButton = revealForm.Locator(".card-reveal-button");
-        var pronunciationButton = revealForm.Locator(".card-word button[data-tts]");
-        await Expect(revealButton).ToBeVisibleAsync();
-        await Expect(revealButton.Locator("[data-tts]")).ToHaveCountAsync(0);
-        await Expect(pronunciationButton).ToBeVisibleAsync();
-        await Expect(pronunciationButton).ToHaveAttributeAsync("aria-pressed", "false");
-        await pronunciationButton.FocusAsync();
-        await Expect(pronunciationButton).ToBeFocusedAsync();
-        await AssertPronunciationFollowsWordAsync(revealForm.Locator(".card-word"));
-        await revealButton.ClickAsync();
-        // Only the target language is playable, in the same row to the word's right.
-        await Expect(Page.Locator(".flashcard.is-revealed .card-word button[data-tts]")).ToBeVisibleAsync();
-        await Expect(Page.Locator(".flashcard.is-revealed .translation button[data-tts]")).ToHaveCountAsync(0);
+        var reverse = Page.Locator("fieldset").Filter(new() { HasText = "Practice Direction" }).Locator("button").Last;
+        await reverse.ClickAsync();
+        await Expect(reverse).ToHaveAttributeAsync("aria-pressed", "true");
+        await Expect(Page.Locator(".config-grid")).Not.ToContainTextAsync("Anki");
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Start Quiz" }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/practice/flashcards/"));
+        var prompt = Page.Locator(".exercise .prompt");
+        var reveal = Page.GetByRole(AriaRole.Button, new() { NameRegex = new Regex("Show Answer") });
+        await Expect(prompt.Locator("h1")).ToHaveTextAsync("dom");
+        await Expect(Page.Locator(".exercise .answer")).ToHaveCountAsync(0);
+        await Expect(reveal.Locator("[data-tts]")).ToHaveCountAsync(0);
+        var pronunciation = prompt.Locator("button[data-tts]");
+        await Expect(pronunciation).ToHaveAttributeAsync("aria-pressed", "false");
+        await Expect(pronunciation).ToHaveAttributeAsync("data-tts-lang", "Polish");
+        await pronunciation.FocusAsync();
+        await Expect(pronunciation).ToBeFocusedAsync();
+        await AssertPronunciationFollowsWordAsync(prompt);
+        await reveal.ClickAsync();
+        await Expect(Page.Locator(".exercise .answer h2")).ToHaveTextAsync("house");
+        await Expect(pronunciation).ToBeVisibleAsync();
+        await Expect(Page.Locator(".exercise .answer button[data-tts]")).ToHaveCountAsync(0);
         await Page.SetViewportSizeAsync(390, 844);
-        await AssertPronunciationFollowsWordAsync(Page.Locator(".flashcard.is-revealed .card-word"));
-        await Expect(Page.Locator(".study-rating-shortcut")).ToHaveTextAsync(new[] { "1", "4" });
-        if (_settings.TraceDirectory is { } directory)
-        {
-            await Page.Locator(".rating-row").ScrollIntoViewIfNeededAsync();
-            await Page.ScreenshotAsync(new PageScreenshotOptions { Path = Path.Combine(directory, "flashcard-rating-shortcuts.png"), Animations = ScreenshotAnimations.Disabled });
-        }
-
-        var againRequest = await Page.RunAndWaitForRequestAsync(
-            () => Page.Keyboard.PressAsync("1"),
-            request => request.Method == "POST" && new Uri(request.Url).AbsolutePath == "/FlashcardQuiz/Rate");
-        Assert.Contains("name=\"rating\"\r\n\r\nagain\r\n", againRequest.PostData);
-        await Expect(Page.Locator(".results.visible")).ToBeVisibleAsync();
-        // Regular quizzes finish the stack; retrying Again cards remains explicit.
+        await AssertPronunciationFollowsWordAsync(prompt);
+        await Expect(Page.Locator(".exercise button kbd")).ToHaveTextAsync(new[] { "1", "4" });
+        var again = await RateAsync("1");
+        Assert.EndsWith("rating=again", again.Url);
+        await Expect(Page.Locator(".results")).ToBeVisibleAsync();
         await Page.GetByRole(AriaRole.Button, new() { Name = "Retry missed answers only", Exact = true }).ClickAsync();
-        await Page.WaitForLoadStateAsync(LoadState.Load);
-        await Page.Locator(".card-reveal-button").ClickAsync();
-        await Expect(Page.Locator(".study-rating-shortcut")).ToHaveTextAsync(new[] { "1", "4" });
-        var goodRequest = await Page.RunAndWaitForRequestAsync(
-            () => Page.Keyboard.PressAsync("4"),
-            request => request.Method == "POST" && new Uri(request.Url).AbsolutePath == "/FlashcardQuiz/Rate");
-        Assert.Contains("name=\"rating\"\r\n\r\ngood\r\n", goodRequest.PostData);
-        await Expect(Page.Locator(".results.visible .result-score")).ToHaveTextAsync("100%");
+        await reveal.ClickAsync();
+        await Expect(Page.Locator(".exercise button kbd")).ToHaveTextAsync(new[] { "1", "4" });
+        var good = await RateAsync("4");
+        Assert.EndsWith("rating=good", good.Url);
+        await Expect(Page.Locator(".results .score")).ToHaveTextAsync("100%");
         await AssertNoPageErrorsAsync();
+
+        Task<IRequest> RateAsync(string key) => Page.RunAndWaitForRequestAsync(
+            () => Page.Keyboard.PressAsync(key),
+            request => request.Method == "POST" && new Uri(request.Url).AbsolutePath.EndsWith("/0/rate", StringComparison.Ordinal));
     }
 
     private static async Task AssertPronunciationFollowsWordAsync(ILocator row)
@@ -580,8 +578,8 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         var edges = await row.EvaluateAsync<double[]>("""
             async row => {
                 await document.fonts.ready;
-                await Promise.all(row.closest('.flashcard').getAnimations().map(animation => animation.finished));
-                const word = row.querySelector('.card-text').getBoundingClientRect();
+                await Promise.all(row.closest('.exercise').getAnimations().map(animation => animation.finished));
+                const word = row.querySelector('h1,h2').getBoundingClientRect();
                 const speaker = row.querySelector('button[data-tts]').getBoundingClientRect();
                 return [word.right, speaker.left];
             }
@@ -599,6 +597,9 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         var assistantWindow = Page.Locator("[data-assistant-window]");
         await assistantToggle.ClickAsync();
         await Expect(assistantWindow).ToBeVisibleAsync();
+        await Expect(assistantWindow.Locator("[data-assistant-submit]")).ToBeEnabledAsync();
+        await Page.Keyboard.PressAsync("Escape");
+        await Expect(assistantWindow).ToBeHiddenAsync();
 
         var trigger = Page.GetByRole(AriaRole.Button, new() { Name = "New Collection", Exact = true });
         await trigger.FocusAsync();
@@ -610,15 +611,20 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await Expect(dialog).ToBeVisibleAsync();
         await Expect(name).ToBeFocusedAsync();
 
+        var close = dialog.GetByRole(AriaRole.Button, new() { Name = "Close", Exact = true });
+        await Page.Keyboard.PressAsync("Shift+Tab");
+        await Expect(close).ToBeFocusedAsync();
         await Page.Keyboard.PressAsync("Shift+Tab");
         await Expect(create).ToBeFocusedAsync();
+        await Page.Keyboard.PressAsync("Tab");
+        await Expect(close).ToBeFocusedAsync();
         await Page.Keyboard.PressAsync("Tab");
         await Expect(name).ToBeFocusedAsync();
 
         await Page.Keyboard.PressAsync("Escape");
         await Expect(dialog).ToBeHiddenAsync();
-        await Expect(assistantWindow).ToBeVisibleAsync();
-        await Expect(assistantToggle).ToHaveAttributeAsync("aria-expanded", "true");
+        await Expect(assistantWindow).ToBeHiddenAsync();
+        await Expect(assistantToggle).ToHaveAttributeAsync("aria-expanded", "false");
         await Expect(trigger).ToBeFocusedAsync();
     }
 
@@ -634,53 +640,49 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await Expect(Page).ToHaveURLAsync(new Regex("/Quizzes$", RegexOptions.IgnoreCase));
         await Page.GetByRole(AriaRole.Button, new() { Name = "New Quiz", Exact = true }).ClickAsync();
         await Page.GetByLabel("Quiz Name", new() { Exact = true }).FillAsync("Movable quiz");
-        await Page.GetByLabel("Source Language", new() { Exact = true })
+        await Page.Locator("select[name=sourceLanguage]")
             .SelectOptionAsync(new SelectOptionValue { Label = "English" });
         await Page.GetByRole(AriaRole.Button, new() { Name = "Create Quiz", Exact = true }).Last.ClickAsync();
-        await Page.GotoAsync("/Quizzes");
-
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Movable quiz", Level = 1, Exact = true })).ToBeVisibleAsync();
+        var id = new Uri(Page.Url).Segments.Last();
+        await Page.GotoAsync("/quizzes");
+        await WaitForWorkspaceAsync();
         var attempts = 0;
-        string? moveRequestUrl = null;
-        await Page.RouteAsync("**/Quizzes/MoveQuizToCollection", async route =>
+        var path = $"/api/web/quizzes/{id}/collection";
+        await Page.RouteAsync("**" + path, async route =>
         {
             attempts++;
-            moveRequestUrl = route.Request.Url;
             if (attempts == 1)
             {
                 await route.FulfillAsync(new RouteFulfillOptions
                 {
                     Status = 503,
                     ContentType = "application/problem+json",
-                    Body = "{\"detail\":\"Moving is temporarily unavailable.\"}",
+                    Body = """{"detail":"Moving is temporarily unavailable."}""",
                 });
-                return;
             }
-
-            await route.AbortAsync();
+            else if (attempts == 2) await route.AbortAsync();
+            else await route.ContinueAsync();
         });
-        ExpectHttpFailure("POST", "/Quizzes/MoveQuizToCollection", 503);
-
-        var card = Page.Locator("[data-quiz-card]").Filter(new() { HasText = "Movable quiz" });
-        var target = Page.Locator("[data-collection-drop-target]").Filter(new() { HasText = "Drop target" });
-        var message = Page.Locator("[data-quiz-library-message]");
-
-        async Task DropQuizAsync()
-        {
-            var quizId = await card.GetAttributeAsync("data-quiz-id");
-            await target.EvaluateAsync("(element, id) => { const data = new DataTransfer(); data.setData('text/plain', id); element.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: data })); }", quizId);
-        }
-
-        await DropQuizAsync();
+        var card = Page.Locator("article[draggable]").Filter(new() { HasText = "Movable quiz" });
+        var target = Page.Locator(".folder-grid .link-panel").Filter(new() { HasText = "Drop target" });
+        var message = Page.Locator(".problem[role=alert]");
+        ExpectHttpFailure("PUT", path, 503);
+        await card.DragToAsync(target);
         await Expect(message).ToContainTextAsync("Moving is temporarily unavailable.");
-        Assert.Contains("MoveQuizToCollection", moveRequestUrl, StringComparison.OrdinalIgnoreCase);
-        await Expect(target).Not.ToHaveClassAsync(new Regex("is-drop-saving"));
+        await Expect(card).ToBeVisibleAsync();
 
-        await message.EvaluateAsync("element => { element.hidden = true; element.textContent = ''; }");
-        ExpectRequestFailure("POST", "/Quizzes/MoveQuizToCollection");
-        await DropQuizAsync();
+        ExpectRequestFailure("PUT", path);
+        await card.DragToAsync(target);
         await Expect(message).ToContainTextAsync("Could not move that quiz.");
-        await Expect(message).ToBeVisibleAsync();
-        await Expect(target).Not.ToHaveClassAsync(new Regex("is-drop-saving"));
+        await Expect(card).ToBeVisibleAsync();
+
+        await card.DragToAsync(target);
+        await Expect(card).ToHaveCountAsync(0);
+        await Expect(message).ToHaveCountAsync(0);
+        await target.GetByRole(AriaRole.Link).ClickAsync();
+        await Expect(card).ToBeVisibleAsync();
+        Assert.Equal(3, attempts);
     }
 
     [BrowserFact]
@@ -712,7 +714,7 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await Page.GetByLabel("2. Paste generated JSON").FillAsync(json);
         await Page.GetByRole(AriaRole.Button, new() { Name = "Preview JSON" }).ClickAsync();
 
-        var preview = Page.Locator("[data-json-import-preview]");
+        var preview = Page.Locator("[role=dialog] section").Filter(new() { HasText = "Import preview" });
         await Expect(preview).ToBeVisibleAsync();
         await Expect(preview).ToContainTextAsync("Imported root quiz");
         await Expect(preview).ToContainTextAsync("Imported travel");
@@ -733,27 +735,28 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
     {
         await RegisterAndSelectPolishAsync();
         await CreateQuizWithWordAsync();
-        await Page.GotoAsync("/Anki");
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Your Anki collection is empty" })).ToBeVisibleAsync();
-
-        var settings = Page.Locator("[data-anki-settings]");
-        await settings.GetByLabel("Quiz").SelectOptionAsync(new SelectOptionValue { Label = "Portfolio Polish" });
-        await settings.GetByRole(AriaRole.Button, new() { Name = "Add to Anki" }).ClickAsync();
-        await Expect(Page.Locator(".anki-linked")).ToContainTextAsync("Portfolio Polish");
-        await Expect(settings.Locator("label.anki-item", new() { HasText = "dom" }).Locator("input")).ToBeCheckedAsync();
+        await LinkPortfolioQuizAsync();
+        await Expect(Page.Locator(".exercise .prompt button")).ToHaveCountAsync(0);
+        await Expect(Page.Locator(".exercise .answer")).ToHaveCountAsync(0);
 
         await Page.GetByRole(AriaRole.Button, new() { Name = "Reveal answer for house", Exact = true }).ClickAsync();
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "house", Exact = true })).ToBeVisibleAsync();
-        await Expect(Page.Locator(".card-answer .translation .card-text")).ToHaveTextAsync("dom");
+        await Expect(Page.Locator(".answer h2")).ToHaveTextAsync("dom");
         await Page.GetByRole(AriaRole.Button, new() { NameRegex = new Regex("good", RegexOptions.IgnoreCase) }).ClickAsync();
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "You’re done for now" })).ToBeVisibleAsync();
-        await Expect(Page.Locator(".anki-stats")).ToContainTextAsync("1 reviewed today");
-        await Expect(Page.Locator(".anki-stats")).ToContainTextAsync("100% retention");
+        await Expect(Page.Locator(".anki-today")).ToContainTextAsync("1 reviewed today");
+        await Expect(Page.Locator(".anki-today")).ToContainTextAsync("100% retention");
 
-        // The other direction is a separate track: its card is still new.
-        await Page.Locator(".anki-direction button[aria-pressed=false]").ClickAsync();
+        await Page.Locator("details.stats summary").ClickAsync();
+        await Expect(Page.Locator("details.stats .chart")).ToHaveCountAsync(2);
+        // The other direction is a separate track with a new card.
+        await Page.Locator("main .toggle button[aria-pressed=false]").ClickAsync();
         await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Reveal answer for dom", Exact = true })).ToBeVisibleAsync();
-        await Expect(Page.Locator(".anki-stats")).ToContainTextAsync("0 reviewed today");
+        await Expect(Page.Locator(".anki-today")).ToContainTextAsync("0 reviewed today");
+        await Expect(Page.Locator(".exercise .prompt button")).ToHaveCountAsync(1);
+        await AnkiReveal.ClickAsync();
+        await Expect(Page.Locator(".answer h2")).ToHaveTextAsync("house");
+        await Expect(Page.Locator(".exercise .answer button")).ToHaveCountAsync(0);
         await AssertNoPageErrorsAsync();
     }
 
@@ -762,80 +765,39 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
     public async Task CreateRenameSwitchAndDeleteAssistantChatsWithoutAi()
     {
         await RegisterAndSelectPolishAsync();
-        await Page.GotoAsync("/Quizzes");
         await Page.Locator("[data-assistant-toggle]").ClickAsync();
-        var chatsPane = Page.Locator("[data-assistant-pane='chats']");
-
-        async Task OpenChatsAsync()
-        {
-            await Page.Locator("[data-assistant-tab='chats']").DispatchEventAsync("click");
-            await Expect(chatsPane).ToBeVisibleAsync();
-        }
-
-        async Task DispatchAndAcceptDialogAsync(ILocator trigger, string? promptText = null)
-        {
-            Task? acceptTask = null;
-            void AcceptDialog(object? _, IDialog dialog) => acceptTask = dialog.AcceptAsync(promptText);
-
-            Page.Dialog += AcceptDialog;
-            try
-            {
-                await trigger.DispatchEventAsync("click");
-                if (acceptTask is null)
-                    throw new InvalidOperationException("The action completed without opening a dialog.");
-                await acceptTask;
-            }
-            finally
-            {
-                Page.Dialog -= AcceptDialog;
-            }
-        }
-
-        // The chat pane is visible in the initial markup, so visibility alone is not a
-        // readiness barrier. Wait until first-chat selection and history loading finish;
-        // otherwise their final pane switch can overwrite the Chats click below.
-        await Expect(Page.Locator("[data-assistant-panel]"))
-            .ToHaveAttributeAsync("data-assistant-initialized", "true");
+        var rows = Page.Locator("[data-assistant-chat-item]");
+        var chat = Page.Locator("[data-assistant-pane='chat']");
+        var previous = Page.GetByRole(AriaRole.Button, new() { Name = "Previous chats" });
+        await Expect(Page.Locator("[data-assistant-panel]")).ToHaveAttributeAsync("data-assistant-initialized", "true");
+        await Expect(rows).ToHaveCountAsync(1);
+        await Page.GetByRole(AriaRole.Button, new() { Name = "New chat" }).ClickAsync();
+        await Expect(rows).ToHaveCountAsync(2);
+        await Expect(chat).ToBeVisibleAsync();
+        await previous.ClickAsync();
+        await rows.First.GetByRole(AriaRole.Button, new() { Name = "Rename chat" }).ClickAsync();
+        await Page.GetByLabel("Chat name").FillAsync("Employer demo chat");
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Save", Exact = true }).ClickAsync();
+        var renamed = rows.Filter(new() { HasText = "Employer demo chat" });
+        await Expect(renamed).ToBeVisibleAsync();
+        await rows.Filter(new() { HasNotText = "Employer demo chat" }).Locator(".assistant-chat-main").ClickAsync();
+        await Expect(chat).ToBeVisibleAsync();
+        await previous.ClickAsync();
+        await renamed.Locator(".assistant-chat-main").ClickAsync();
+        await Expect(chat).ToBeVisibleAsync();
+        await previous.ClickAsync();
+        await Expect(renamed).ToHaveClassAsync(new Regex("is-active"));
+        await renamed.GetByRole(AriaRole.Button, new() { Name = "Delete chat" }).ClickAsync();
+        var deletion = await Page.RunAndWaitForResponseAsync(
+            () => Page.GetByRole(AriaRole.Button, new() { Name = "Delete", Exact = true }).ClickAsync(),
+            response => response.Request.Method == "DELETE"
+                && new Uri(response.Url).AbsolutePath.StartsWith("/api/web/assistant/Chats/", StringComparison.Ordinal));
+        Assert.Equal(200, deletion.Status);
+        await Expect(rows).ToHaveCountAsync(1);
+        await Expect(renamed).ToHaveCountAsync(0);
+        await Expect(chat).ToBeVisibleAsync();
+        await Expect(Page.Locator("[data-assistant-textarea]")).ToBeEditableAsync();
         await AssertNoPageErrorsAsync();
-        await OpenChatsAsync();
-        await Expect(Page.Locator("[data-assistant-new-chat]")).ToBeVisibleAsync();
-        await Expect(Page.Locator("[data-assistant-chat-item]")).ToHaveCountAsync(1);
-
-        // The handler immediately switches back to the chat pane, hiding this button. A
-        // direct DOM click avoids Playwright retrying its actionability checks after the
-        // successful handler has already started that transition.
-        await Page.Locator("[data-assistant-new-chat]").DispatchEventAsync("click");
-        // Creating a chat renders the list once when the POST completes and again after
-        // selection/history loading. Wait for the operation's final pane transition so
-        // the Chats click below cannot race that second render and replace the row while
-        // Playwright is hovering it.
-        await Expect(Page.Locator("[data-assistant-pane='chat']")).ToBeVisibleAsync();
-        await OpenChatsAsync();
-        await Expect(Page.Locator("[data-assistant-chat-item]")).ToHaveCountAsync(2);
-
-        await DispatchAndAcceptDialogAsync(
-            Page.Locator("[data-assistant-chat-item]").First
-                .Locator("button[aria-label='Rename chat']"),
-            "Employer demo chat");
-        await Expect(Page.Locator("[data-assistant-chat-item]").First).ToContainTextAsync("Employer demo chat");
-
-        // Renaming replaces the list rows asynchronously. Reassert the pane before
-        // interacting with the replacement row so a delayed selection transition
-        // cannot leave Playwright targeting a row inside the hidden Chats pane.
-        await OpenChatsAsync();
-        var deleteResponseTask = Page.WaitForResponseAsync(response =>
-            response.Request.Method.Equals("DELETE", StringComparison.OrdinalIgnoreCase)
-            && new Uri(response.Url).AbsolutePath.StartsWith("/Assistant/Chats/", StringComparison.Ordinal));
-        await DispatchAndAcceptDialogAsync(
-            Page.Locator("[data-assistant-chat-item]").First
-                .Locator("button[aria-label='Delete chat']"));
-        var deleteResponse = await deleteResponseTask;
-        Assert.Equal(200, deleteResponse.Status);
-        await Expect(Page.Locator("[data-assistant-chat-item]")).ToHaveCountAsync(1);
-        await Expect(Page.Locator("[data-assistant-pane='chat']")).ToBeVisibleAsync();
-        await OpenChatsAsync();
-        await Page.Locator(".assistant-chat-main").DispatchEventAsync("click");
-        await Expect(Page.Locator("[data-assistant-pane='chat']")).ToBeVisibleAsync();
     }
 
     [BrowserFact]
@@ -862,7 +824,7 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         };
 
         // Old saved proposals remain applicable after the durable-run rewrite.
-        await Page.RouteAsync("**/Assistant/Chats/*/History", route => route.FulfillAsync(new()
+        await Page.RouteAsync("**/api/web/assistant/Chats/*/History", route => route.FulfillAsync(new()
         {
             ContentType = "application/json",
             Body = JsonSerializer.Serialize(new { messages = new[]
@@ -886,7 +848,7 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
             }}),
         }));
         // Applying the mock proposal must also update the catalog fetched by the UI.
-        await Page.RouteAsync("**/Assistant/ContextOptions", route => route.FulfillAsync(new()
+        await Page.RouteAsync("**/api/web/assistant/context-options", route => route.FulfillAsync(new()
         {
             ContentType = "application/json",
             Body = JsonSerializer.Serialize(new
@@ -896,7 +858,7 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
                 transcripts = Array.Empty<object>(),
             }),
         }));
-        await Page.RouteAsync("**/Assistant/Apply/*", route =>
+        await Page.RouteAsync("**/api/web/assistant/Apply/*", route =>
         {
             applyAttempts++;
             return route.FulfillAsync(new RouteFulfillOptions
@@ -919,7 +881,7 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
                     }),
             });
         });
-        await Page.RouteAsync("**/Assistant/Chats/*", async route =>
+        await Page.RouteAsync("**/api/web/assistant/Chats/*", async route =>
         {
             if (!route.Request.Method.Equals("PATCH", StringComparison.OrdinalIgnoreCase))
             {
@@ -960,15 +922,19 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
                 }),
             });
         });
-        await Page.RouteAsync($"**/Quizzes/Details/{createdQuizId}", route => route.FulfillAsync(new RouteFulfillOptions
+        await Page.RouteAsync($"**/api/web/quizzes/{createdQuizId}", route => route.FulfillAsync(new RouteFulfillOptions
         {
             Status = 200,
-            ContentType = "text/html",
-            Body = "<html><body><h1>Travel Polish</h1></body></html>",
+            ContentType = "application/json",
+            Body = JsonSerializer.Serialize(new
+            {
+                quiz = createdQuiz,
+                words = Array.Empty<object>(),
+                sentences = Array.Empty<object>(),
+            }),
         }));
 
         await RegisterAndSelectPolishAsync();
-        await Page.GotoAsync("/Quizzes");
         await Page.Locator("[data-assistant-toggle]").ClickAsync();
         await Expect(Page.Locator("[data-assistant-pane='chat']")).ToBeVisibleAsync();
         var assistantInput = Page.Locator("[data-assistant-textarea]");
@@ -984,9 +950,9 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await Expect(pendingCard).Not.ToContainTextAsync("custom quiz");
         var applyButton = pendingCard.GetByRole(AriaRole.Button, new() { Name = "Apply", Exact = true });
         var rejectButton = pendingCard.GetByRole(AriaRole.Button, new() { Name = "Reject", Exact = true });
-        ExpectHttpFailure("POST", $"/Assistant/Apply/{assistantMessageId}", 409);
+        ExpectHttpFailure("POST", $"/api/web/assistant/Apply/{assistantMessageId}", 409);
         await applyButton.ClickAsync();
-        await Expect(Page.Locator("[data-assistant-status]")).ToContainTextAsync("Could not apply changes.");
+        await Expect(Page.Locator(".assistant-message [role=alert]")).ToContainTextAsync("The target collection changed. Retry the proposal.");
         await Expect(applyButton).ToBeEnabledAsync();
         await Expect(rejectButton).ToBeEnabledAsync();
 
@@ -995,6 +961,7 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await Expect(Page.Locator("[data-assistant-quiz-selector]")).ToHaveValueAsync(createdQuizId.ToString());
         await Expect(Page.Locator($"[data-assistant-quiz-selector] option[value='{createdQuizId}']"))
             .ToHaveTextAsync("Travel Polish (English → Polish)");
+        await Expect(Page.Locator("[data-assistant-status]")).ToContainTextAsync("Quiz created.");
         Assert.NotNull(contextPatch);
         using (var patchJson = JsonDocument.Parse(contextPatch))
         {
@@ -1007,8 +974,8 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await Page.Locator("[data-assistant-quiz-selector]").SelectOptionAsync("");
         await Expect(Page.Locator("[data-assistant-status]")).ToContainTextAsync("Could not save chat context");
 
-        await Page.GetByRole(AriaRole.Link, new() { Name = "Open quiz" }).ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex($"/Quizzes/Details/{createdQuizId}$", RegexOptions.IgnoreCase));
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Travel Polish" }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex($"/quizzes/{createdQuizId}$", RegexOptions.IgnoreCase));
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Travel Polish" })).ToBeVisibleAsync();
     }
 
@@ -1017,18 +984,19 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
     public async Task SwedishDisplayLanguagePersistsAcrossNavigationReloadMobileAndSignIn()
     {
         await Page.GotoAsync("/");
-        await OpenAppSettingsAsync();
+        await WaitForWorkspaceAsync();
         await Page.GetByLabel("Display language").SelectOptionAsync("sv-SE");
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "sv-SE");
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Gör nya ord till riktiga samtal." })).ToBeVisibleAsync();
+        await WaitForWorkspaceAsync();
         await Page.ReloadAsync();
+        await WaitForWorkspaceAsync();
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "sv-SE");
 
         await Page.SetViewportSizeAsync(390, 844);
-        // The media-query change closes the drawer asynchronously after resizing.
-        await Expect(Page.Locator("[data-sidebar-toggle]")).ToHaveAttributeAsync("aria-expanded", "false");
+        await Expect(Page.Locator(".topbar > button.mobile")).ToHaveAttributeAsync("aria-expanded", "false");
         await OpenAppSettingsAsync();
-        var mobileSelector = Page.GetByLabel("Visningsspråk");
+        var mobileSelector = Page.Locator(".preferences").GetByLabel("Visningsspråk");
         await Expect(mobileSelector).ToBeVisibleAsync();
         Assert.NotNull(await mobileSelector.BoundingBoxAsync());
 
@@ -1041,6 +1009,7 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await Page.GetByRole(AriaRole.Button, new() { Name = "Logga in" }).ClickAsync();
         await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "sv-SE");
 
+        await WaitForWorkspaceAsync();
         await using var otherDevice = await NewObservedContextAsync(new BrowserNewContextOptions { BaseURL = BaseUrl });
         var signedInPage = await otherDevice.NewPageAsync();
         await signedInPage.GotoAsync("/login");
@@ -1049,11 +1018,16 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await signedInPage.GetByRole(AriaRole.Button, new() { Name = "Log In" }).ClickAsync();
         await Expect(signedInPage.Locator("html")).ToHaveAttributeAsync("lang", "sv-SE");
 
-        await signedInPage.GotoAsync("/Languages");
+        await WaitForWorkspaceAsync(signedInPage);
+        await signedInPage.GotoAsync("/languages");
+        await WaitForWorkspaceAsync(signedInPage);
         await signedInPage.Locator("button[name='language'][value='pl']").ClickAsync();
-        foreach (var route in new[] { "/", "/Quizzes", "/Books", "/Anki", "/Transcripts" })
+        await Expect(signedInPage.Locator("figure.globe")).ToHaveAttributeAsync("data-region", "PL");
+        await WaitForWorkspaceAsync(signedInPage);
+        foreach (var route in new[] { "/", "/quizzes", "/books", "/anki", "/transcripts" })
         {
             await signedInPage.GotoAsync(route);
+            await WaitForWorkspaceAsync(signedInPage);
             await Expect(signedInPage.Locator("html")).ToHaveAttributeAsync("lang", "sv-SE");
         }
     }
@@ -1070,11 +1044,14 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await Page.GotoAsync("/");
         foreach (var culture in cultures)
         {
-            await OpenAppSettingsAsync();
-            await Page.Locator("select[name='culture']").SelectOptionAsync(culture);
+            await WaitForWorkspaceAsync();
+            if (await Page.Locator("html").GetAttributeAsync("lang") != culture)
+                await Page.Locator(".topbar select[name='culture']").SelectOptionAsync(culture);
             await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", culture);
             await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", culture == "ar" ? "rtl" : "ltr");
+            await WaitForWorkspaceAsync();
             await Page.ReloadAsync();
+            await WaitForWorkspaceAsync();
             await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", culture);
             await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", culture == "ar" ? "rtl" : "ltr");
         }
@@ -1084,6 +1061,7 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
             foreach (var suffix in new[] { "", "/privacy", "/terms", "/support" })
             {
                 await Page.GotoAsync($"/{culture}{suffix}");
+                await WaitForWorkspaceAsync();
                 await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", culture);
                 await Expect(Page.Locator("link[rel='canonical']")).ToHaveCountAsync(1);
                 await Expect(Page.Locator("link[rel='alternate'][hreflang='x-default']")).ToHaveCountAsync(1);
@@ -1093,7 +1071,7 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await Page.SetViewportSizeAsync(390, 844);
         await Page.GotoAsync("/ar");
         await OpenAppSettingsAsync();
-        var selector = Page.Locator("select[name='culture']");
+        var selector = Page.Locator(".preferences select[name='culture']");
         await Expect(selector).ToBeVisibleAsync();
         Assert.NotNull(await selector.BoundingBoxAsync());
         Assert.NotEmpty(await Page.ScreenshotAsync(new PageScreenshotOptions { FullPage = true }));
@@ -1102,11 +1080,11 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
 
     private async Task OpenAppSettingsAsync()
     {
-        var toggle = Page.Locator("[data-sidebar-toggle]");
-        if (await toggle.GetAttributeAsync("aria-expanded") == "false")
-            await toggle.ClickAsync();
-        await Page.Locator("[data-app-settings-open]").ClickAsync();
-        await Expect(Page.Locator("#app-settings")).ToBeVisibleAsync();
+        await WaitForWorkspaceAsync();
+        var menu = Page.Locator(".topbar > button.mobile");
+        if (await menu.IsVisibleAsync()) await menu.ClickAsync();
+        await Page.Locator(".rail:visible a[href='/settings']").ClickAsync();
+        await Expect(Page.Locator(".preferences")).ToBeVisibleAsync();
     }
 
     private async Task<(string Email, string Password)> RegisterAsync()
@@ -1119,10 +1097,11 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         await Page.GetByLabel("Password", new() { Exact = true }).FillAsync(password);
         await Page.GetByRole(AriaRole.Button, new() { Name = "Log In" }).ClickAsync();
         await Expect(Page).Not.ToHaveURLAsync(new Regex("/login", RegexOptions.IgnoreCase));
+        await WaitForWorkspaceAsync();
         return (email, password);
     }
 
-    private static async Task SeedExistingAccountAsync(string email, string password, string? culture = null)
+    private static async Task SeedExistingAccountAsync(string email, string password, string? culture = null, string? operatorId = null)
     {
         // The authenticated loopback handshake has already succeeded. Seed the
         // explicit test database directly; production signup stays closed.
@@ -1132,38 +1111,63 @@ public sealed partial class PortfolioJourneys : IAsyncLifetime
         var user = new ApplicationUser { UserName = email, NormalizedUserName = email.ToUpperInvariant(),
             Email = email, NormalizedEmail = email.ToUpperInvariant(), EmailConfirmed = true,
             DisplayCulture = culture, SecurityStamp = Guid.NewGuid().ToString() };
+        if (operatorId is not null)
+        {
+            // The test launcher generates this unique Identity id for its disposable SQL database.
+            Assert.Equal(Environment.GetEnvironmentVariable("GLOSIFY_BROWSER_ADMIN_USER_ID"), operatorId);
+            if (await db.Users.AnyAsync(row => row.Id == operatorId && row.Email == email)) return;
+            user.Id = operatorId;
+        }
         user.PasswordHash = new PasswordHasher<ApplicationUser>().HashPassword(user, password);
         db.Users.Add(user); await db.SaveChangesAsync();
+    }
+
+    // A hard navigation immediately after server rendering can abort the new
+    // document's hydration queries. Wait for the language catalog and the other
+    // requests observed in that workspace before leaving it in a journey.
+    private async Task WaitForWorkspaceAsync(IPage? page = null)
+    {
+        await (page ?? Page).Locator("body[data-tts-locales]").WaitForAsync(new() { State = WaitForSelectorState.Attached });
+        await WaitForNetworkQuiescenceAsync();
     }
 
     private async Task RegisterAndSelectPolishAsync()
     {
         await RegisterAsync();
-        await Page.GotoAsync("/Languages");
+        await Page.GotoAsync("/languages");
         await Page.GetByRole(AriaRole.Button, new() { Name = "Polish", Exact = true }).ClickAsync();
-        await Expect(Page.Locator(".language-context-pill-active")).ToHaveTextAsync(new Regex(@"\bPolish\s*$"));
-        await Expect(Page.Locator("[data-home-globe]")).ToHaveAttributeAsync("data-region", "PL");
-        await Page.GotoAsync("/Quizzes");
+        await Expect(Page.Locator(".study-choice")).ToContainTextAsync("Polish");
+        await Expect(Page.Locator("figure.globe")).ToHaveAttributeAsync("data-region", "PL");
+        await WaitForWorkspaceAsync();
+        await Page.GotoAsync("/quizzes");
+        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "New Quiz" })).ToBeVisibleAsync();
+        await WaitForWorkspaceAsync();
     }
 
     private async Task CreateQuizWithWordAsync()
     {
-        await Page.GotoAsync("/Quizzes");
         await Page.GetByRole(AriaRole.Button, new() { Name = "New Collection" }).ClickAsync();
-        await Page.GetByLabel("Collection Name").FillAsync("Portfolio collection");
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Create Collection" }).Last.ClickAsync();
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Portfolio collection" })).ToBeVisibleAsync();
-
+        await Page.Locator("input[name=name]").FillAsync("Portfolio collection");
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Create Collection" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Link, new() { NameRegex = new Regex("Portfolio collection") }).ClickAsync();
+        // The parent library already contains an h3 with this text and a New Quiz
+        // button. Wait for the collection's own page before opening its dialog.
+        await Expect(Page).ToHaveURLAsync(new Regex("/quizzes/collection/[0-9a-f-]+$", RegexOptions.IgnoreCase));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Portfolio collection", Level = 1, Exact = true })).ToBeVisibleAsync();
         await Page.GetByRole(AriaRole.Button, new() { Name = "New Quiz" }).ClickAsync();
-        await Page.GetByLabel("Quiz Name").FillAsync("Portfolio Polish");
-        await Page.GetByLabel("Source Language").SelectOptionAsync(new SelectOptionValue { Label = "English" });
-        await Page.GetByRole(AriaRole.Button, new() { Name = "Create Quiz" }).Last.ClickAsync();
-        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Portfolio Polish" })).ToBeVisibleAsync();
+        await Page.Locator("input[name=name]").FillAsync("Portfolio Polish");
+        await Page.Locator("select[name=sourceLanguage]").SelectOptionAsync(new SelectOptionValue { Label = "English" });
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Create Quiz" }).ClickAsync();
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Portfolio Polish", Level = 1, Exact = true })).ToBeVisibleAsync();
+        await AddWordAsync("dom", "house");
+    }
 
-        await Page.GetByLabel("Word").FillAsync("dom");
-        await Page.GetByLabel("Translation").FillAsync("house");
+    private async Task AddWordAsync(string word, string translation)
+    {
+        await Page.Locator("input[name=word]").FillAsync(word);
+        await Page.Locator("input[name=translation]").FillAsync(translation);
         await Page.GetByRole(AriaRole.Button, new() { Name = "Add word" }).ClickAsync();
-        await Expect(Page.Locator(".word-card")).ToContainTextAsync("dom");
+        await Expect(Page.Locator("article.list-line").Filter(new() { HasText = word }).First).ToContainTextAsync(translation);
     }
 
     private async Task AssertNoPageErrorsAsync()

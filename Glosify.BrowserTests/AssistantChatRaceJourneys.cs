@@ -164,7 +164,7 @@ public sealed partial class PortfolioJourneys
             }
             return FulfillHistoryAsync(route, "A history");
         });
-        await Page.RouteAsync("**/Assistant/Chats/chat-a", route =>
+        await Page.RouteAsync("**/api/web/assistant/Chats/chat-a", route =>
         {
             patches.Dequeue().SetResult(route);
             return Task.CompletedTask;
@@ -214,7 +214,7 @@ public sealed partial class PortfolioJourneys
             else return FulfillHistoryAsync(route, "A history");
             return Task.CompletedTask;
         });
-        await Page.RouteAsync("**/Assistant/Chats", route => route.Request.Method == "POST"
+        await Page.RouteAsync("**/api/web/assistant/Chats", route => route.Request.Method == "POST"
             ? route.FulfillAsync(new()
             {
                 ContentType = "application/json",
@@ -295,7 +295,7 @@ public sealed partial class PortfolioJourneys
         var create = new TaskCompletionSource<IRoute>(TaskCreationOptions.RunContinuationsAsynchronously);
         await SetupChatRaceAsync(route => FulfillHistoryAsync(route,
             route.Request.Url.Contains("/chat-b/", StringComparison.Ordinal) ? "B history" : "Other history"));
-        await Page.RouteAsync("**/Assistant/Chats", route =>
+        await Page.RouteAsync("**/api/web/assistant/Chats", route =>
         {
             if (route.Request.Method != "POST") return route.FallbackAsync();
             create.SetResult(route);
@@ -308,7 +308,7 @@ public sealed partial class PortfolioJourneys
         await Expect(RaceTranscript).ToContainTextAsync("B history");
         var response = Page.WaitForResponseAsync(response =>
             response.Url == pending.Request.Url && response.Request.Method == "POST");
-        if (statusCode >= 400) ExpectHttpFailure("POST", "/Assistant/Chats", statusCode);
+        if (statusCode >= 400) ExpectHttpFailure("POST", "/api/web/assistant/Chats", statusCode);
         await pending.FulfillAsync(new()
         {
             Status = statusCode,
@@ -341,7 +341,7 @@ public sealed partial class PortfolioJourneys
             }
             return FulfillHistoryAsync(route, "New chat history");
         });
-        await Page.RouteAsync("**/Assistant/Chats", route =>
+        await Page.RouteAsync("**/api/web/assistant/Chats", route =>
         {
             if (route.Request.Method == "GET")
             {
@@ -396,7 +396,7 @@ public sealed partial class PortfolioJourneys
         var requests = 0;
         await SetupChatRaceAsync(route => FulfillHistoryAsync(route, "History"));
         await OpenRaceAssistantAsync();
-        await Page.RouteAsync("**/Assistant/Chats", route =>
+        await Page.RouteAsync("**/api/web/assistant/Chats", route =>
         {
             if (Interlocked.Increment(ref requests) == 1)
             {
@@ -429,7 +429,7 @@ public sealed partial class PortfolioJourneys
         var older = new TaskCompletionSource<IRoute>(TaskCreationOptions.RunContinuationsAsynchronously);
         await SetupChatRaceAsync(route => FulfillHistoryAsync(route, "History"));
         await OpenRaceAssistantAsync();
-        await Page.RouteAsync("**/Assistant/Chats", route =>
+        await Page.RouteAsync("**/api/web/assistant/Chats", route =>
         {
             if (route.Request.Method == "GET")
             {
@@ -489,7 +489,7 @@ public sealed partial class PortfolioJourneys
             }
             return FulfillHistoryAsync(route, "B history");
         });
-        await Page.RouteAsync("**/Assistant/Chats", route =>
+        await Page.RouteAsync("**/api/web/assistant/Chats", route =>
         {
             if (Interlocked.Increment(ref catalogs) != 1) return route.FallbackAsync();
             catalog.SetResult(route);
@@ -513,7 +513,9 @@ public sealed partial class PortfolioJourneys
         await Page.Locator("[data-assistant-form]").DispatchEventAsync("submit");
         await FulfillRaceCatalogAsync(pendingCatalog, "");
         var pendingHistory = await initial.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        await Expect(Page.Locator("[data-assistant-textarea]")).ToHaveValueAsync("Before selection");
         await SelectRaceChatAsync("Chat B");
+        await Expect(Page.Locator("[data-assistant-textarea]")).ToHaveValueAsync("");
         await Expect(RaceSubmit).ToBeEnabledAsync();
         await SendRaceMessageAsync("Explicit B question");
         await Expect(RaceTranscript).ToContainTextAsync("Reply B");
@@ -562,12 +564,12 @@ public sealed partial class PortfolioJourneys
         }
         if (networkFailure)
         {
-            ExpectRequestFailure("POST", "/Assistant/Runs/chats/chat-a");
+            ExpectRequestFailure("POST", "/api/web/assistant/runs/chats/chat-a");
             await pending.AbortAsync("failed");
         }
         else
         {
-            ExpectHttpFailure("POST", "/Assistant/Runs/chats/chat-a", 500);
+            ExpectHttpFailure("POST", "/api/web/assistant/runs/chats/chat-a", 500);
             await pending.FulfillAsync(new()
             {
                 Status = 500,
@@ -598,7 +600,7 @@ public sealed partial class PortfolioJourneys
         await SetupChatRaceAsync(route =>
         {
             if (!fail) return FulfillHistoryAsync(route, "Recovered history");
-            ExpectHttpFailure("GET", "/Assistant/Chats/chat-a/History", 500);
+            ExpectHttpFailure("GET", "/api/web/assistant/Chats/chat-a/History", 500);
             return route.FulfillAsync(new() { Status = 500, ContentType = "application/json", Body = "{}" });
         });
         await RouteRunStartsAsync(route =>
@@ -619,9 +621,9 @@ public sealed partial class PortfolioJourneys
         Assert.Equal(0, sends);
         await Expect(RaceSubmit).ToBeDisabledAsync();
         await Expect(Page.Locator("[data-assistant-status]"))
-            .ToHaveTextAsync("Something went wrong. Please try again.");
+            .ToContainTextAsync("Something went wrong. Please try again.");
         fail = false;
-        await SelectRaceChatAsync("Chat A");
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Try again", Exact = true }).ClickAsync();
         await Expect(RaceTranscript).ToContainTextAsync("Recovered history");
         await Expect(RaceSubmit).ToBeEnabledAsync();
         await SendRaceMessageAsync("After recovery");
@@ -635,7 +637,7 @@ public sealed partial class PortfolioJourneys
     {
         var patch = new TaskCompletionSource<IRoute>(TaskCreationOptions.RunContinuationsAsynchronously);
         await SetupChatRaceAsync(route => FulfillHistoryAsync(route, "Stored history"));
-        await Page.RouteAsync("**/Assistant/Chats/chat-a", route =>
+        await Page.RouteAsync("**/api/web/assistant/Chats/chat-a", route =>
         {
             patch.SetResult(route);
             return Task.CompletedTask;
@@ -687,7 +689,7 @@ public sealed partial class PortfolioJourneys
         var patches = new Queue<TaskCompletionSource<IRoute>>();
         var sends = new Queue<TaskCompletionSource<IRoute>>();
         await SetupChatRaceAsync(route => FulfillHistoryAsync(route, "History"));
-        await Page.RouteAsync("**/Assistant/Chats/chat-a", route =>
+        await Page.RouteAsync("**/api/web/assistant/Chats/chat-a", route =>
         {
             patches.Dequeue().SetResult(route);
             return Task.CompletedTask;
@@ -711,7 +713,7 @@ public sealed partial class PortfolioJourneys
             var pendingSend = await send.Task.WaitAsync(TimeSpan.FromSeconds(10));
             if (failReply)
             {
-                ExpectHttpFailure("POST", "/Assistant/Runs/chats/chat-a", 500);
+                ExpectHttpFailure("POST", "/api/web/assistant/runs/chats/chat-a", 500);
                 await pendingSend.FulfillAsync(new()
                 {
                     Status = 500, ContentType = "application/problem+json", Body = "{\"status\":500}",
@@ -741,7 +743,7 @@ public sealed partial class PortfolioJourneys
     {
         var patches = new Queue<TaskCompletionSource<IRoute>>();
         await SetupChatRaceAsync(route => FulfillHistoryAsync(route, "History"));
-        await Page.RouteAsync("**/Assistant/Chats/chat-a", route =>
+        await Page.RouteAsync("**/api/web/assistant/Chats/chat-a", route =>
         {
             patches.Dequeue().SetResult(route);
             return Task.CompletedTask;
@@ -785,7 +787,7 @@ public sealed partial class PortfolioJourneys
         var patchCount = 0;
         var createCount = 0;
         await SetupChatRaceAsync(route => FulfillHistoryAsync(route, "History"));
-        await Page.RouteAsync("**/Assistant/Chats/chat-a", route =>
+        await Page.RouteAsync("**/api/web/assistant/Chats/chat-a", route =>
         {
             if (Interlocked.Increment(ref patchCount) == 1)
             {
@@ -798,7 +800,7 @@ public sealed partial class PortfolioJourneys
                 Body = JsonSerializer.Serialize(new { id = "chat-a", title = "Chat A", preview = "" }),
             });
         });
-        await Page.RouteAsync("**/Assistant/Chats", route =>
+        await Page.RouteAsync("**/api/web/assistant/Chats", route =>
         {
             if (route.Request.Method != "POST") return route.FallbackAsync();
             Interlocked.Increment(ref createCount);
@@ -861,7 +863,7 @@ public sealed partial class PortfolioJourneys
                 turnId = Guid.NewGuid(), savedChanges = 0, parts = Array.Empty<object>(), plan = Array.Empty<object>(),
                 question = new { question = "Choose topics", options = new[] { "Travel", "Food" }, multiple = true } }),
         }));
-        await Page.RouteAsync($"**/Assistant/Runs/{runId}/events", route => route.FulfillAsync(new()
+        await Page.RouteAsync($"**/api/web/assistant/runs/{runId}/events", route => route.FulfillAsync(new()
         {
             ContentType = "text/event-stream", Body = ": waiting\n\n",
         }));
@@ -878,7 +880,7 @@ public sealed partial class PortfolioJourneys
 
     private async Task SetupChatRaceAsync(Func<IRoute, Task> history)
     {
-        await Page.RouteAsync("**/Assistant/Chats", route => route.FulfillAsync(new()
+        await Page.RouteAsync("**/api/web/assistant/Chats", route => route.FulfillAsync(new()
         {
             ContentType = "application/json",
             Body = JsonSerializer.Serialize(new { chats = new[]
@@ -887,18 +889,18 @@ public sealed partial class PortfolioJourneys
                 new { id = "chat-b", title = "Chat B", preview = "", updatedAt = DateTimeOffset.UtcNow },
             }}),
         }));
-        await Page.RouteAsync("**/Assistant/Chats/*/History", history);
+        await Page.RouteAsync("**/api/web/assistant/Chats/*/History", history);
         // Mock runs use synthetic turn IDs that do not exist in the SQL database.
-        await Page.RouteAsync("**/Assistant/Turns/*/ClientMetrics", route =>
+        await Page.RouteAsync("**/api/web/assistant/Turns/*/ClientMetrics", route =>
             route.FulfillAsync(new() { Status = 204 }));
         // No chat has a run in progress unless a test starts one.
-        await Page.RouteAsync("**/Assistant/Runs/chats/*", route => route.FulfillAsync(new()
+        await Page.RouteAsync("**/api/web/assistant/runs/chats/*", route => route.FulfillAsync(new()
         {
             ContentType = "application/json",
             Body = "null",
         }));
         await RegisterAndSelectPolishAsync();
-        await Page.GotoAsync("/Quizzes");
+
     }
 
     private async Task OpenRaceAssistantAsync()
@@ -964,7 +966,7 @@ public sealed partial class PortfolioJourneys
 
     /// <summary>Handles starting a run; reading a chat's latest run falls through to "none".</summary>
     private Task RouteRunStartsAsync(Func<IRoute, Task> start) =>
-        Page.RouteAsync("**/Assistant/Runs/chats/*", route => route.Request.Method == "POST" ? start(route) : route.FallbackAsync());
+        Page.RouteAsync("**/api/web/assistant/runs/chats/*", route => route.Request.Method == "POST" ? start(route) : route.FallbackAsync());
 
     /// <summary>A run that finished with a text reply, for the chat named in the start URL.</summary>
     private string CompletedRun(IRoute route, string text)

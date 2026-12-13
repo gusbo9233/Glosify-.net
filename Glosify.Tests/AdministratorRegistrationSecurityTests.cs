@@ -3,7 +3,6 @@ using AngleSharp.Html.Parser;
 using Glosify.Data;
 using Glosify.Models.Entities;
 using Glosify.Services.RealtimeTranslation;
-using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -13,7 +12,6 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Options;
 using Xunit;
 
 namespace Glosify.Tests;
@@ -86,17 +84,11 @@ public sealed class AdministratorRegistrationSecurityTests
         var profile = await client.GetAsync("/Identity/Account/Manage");
         profile.EnsureSuccessStatusCode();
         Assert.Contains(email, await profile.Content.ReadAsStringAsync());
-        foreach (var path in new[] { "/Admin/AiCredits", "/Admin/TranslationCaptures" })
+        foreach (var path in new[] { "/api/web/admin/credits", "/Admin/TranslationCaptures", "/api/web/admin/captures" })
         {
             var response = await client.GetAsync(path);
-            Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
-            var cookieOptions = factory.Services.GetRequiredService<IOptionsMonitor<CookieAuthenticationOptions>>()
-                .Get(IdentityConstants.ApplicationScheme);
-            Assert.Equal(cookieOptions.AccessDeniedPath.Value, response.Headers.Location?.AbsolutePath);
-            Assert.Equal(path, Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(
-                response.Headers.Location!.Query)[cookieOptions.ReturnUrlParameter]);
+            await response.AssertProblemAsync(HttpStatusCode.Forbidden);
         }
-        var document = new HtmlParser().ParseDocument(await profile.Content.ReadAsStringAsync());
-        Assert.Empty(document.QuerySelectorAll("a[href='/Admin/AiCredits']"));
+        Assert.False((await client.SessionAsync()).IsAdmin);
     }
 }

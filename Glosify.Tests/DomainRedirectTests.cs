@@ -36,7 +36,7 @@ public sealed class DomainRedirectTests : IClassFixture<WebApplicationFactory<Pr
     {
         using var client = CreateClient(host);
 
-        var response = await client.GetAsync("/");
+        var response = await client.GetAsync("/api/web/session");
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Null(response.Headers.Location);
@@ -85,9 +85,9 @@ public sealed class DomainRedirectTests : IClassFixture<WebApplicationFactory<Pr
     {
         using var factory = _factory.WithWebHostBuilder(builder => builder.UseSetting("GlobeGlotter:CanonicalEnabled", "true"));
         using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
-        var cachedSource = new Uri("https://globeglotter.app/privacy/english");
+        var cachedSource = new Uri("https://globeglotter.app/login");
         // Emulate a browser that already cached the old 308 for this exact URL.
-        var cachedDestination = new Uri("https://glosify.se/privacy/english");
+        var cachedDestination = new Uri("https://glosify.se/login");
         var response = await client.GetAsync(cachedDestination);
         Assert.NotEqual(cachedSource, response.Headers.Location);
         Assert.Equal("globeglotter.app", response.Headers.Location!.Host);

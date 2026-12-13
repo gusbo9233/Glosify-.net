@@ -1,19 +1,8 @@
 // Local review server. Explicit routes keep source files and other outputs private.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { routes } from './assets.mjs';
 
-const root = new URL('../../../', import.meta.url);
-const output = new URL('output/likeness-avatar/', root);
-const routes = new Map([
-    ['/', [new URL('viewer/index.html', output), 'text/html; charset=utf-8']],
-    ['/preview.js', [new URL('viewer/preview.js', output), 'text/javascript']],
-    ['/preview.js.LEGAL.txt', [new URL('viewer/preview.js.LEGAL.txt', output), 'text/plain']],
-    ['/avatar.glb', [new URL('models/likeness.glb', output), 'model/gltf-binary']],
-    ['/favicon.png', [new URL('Glosify/wwwroot/images/favicon-32x32.png', root), 'image/png']],
-    ['/images/library.jpg', [new URL('Glosify/wwwroot/images/avatar/library.jpg', root), 'image/jpeg']],
-    ['/js/avatar/meshopt.worker.js',
-        [new URL('Glosify/wwwroot/js/avatar/meshopt.worker.js', root), 'text/javascript']],
-]);
 const port = Number(process.argv[2] || 5201);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid preview port');
 const allowedHosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);

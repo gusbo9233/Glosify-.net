@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Glosify.Filters;
 using Glosify.Infrastructure.Api;
 using Glosify.Services.Ai;
@@ -9,6 +10,7 @@ using Glosify.Services.Quizzes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Infrastructure;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
@@ -119,6 +121,46 @@ public sealed class ApiProblemDetailsContractTests
         Assert.Equal("application/json", response.Content.Headers.ContentType?.MediaType);
         using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         Assert.True(json.RootElement.GetProperty("paths").TryGetProperty("/api/quizzes", out _));
+        Assert.False(json.RootElement.GetProperty("paths").TryGetProperty("/api/web/quizzes", out _));
+    }
+
+    [Fact]
+    public void Browser_routes_inherit_antiforgery_protection_without_protocol_exemptions()
+    {
+        using var factory = CreateFactory();
+        var actions = factory.Services.GetRequiredService<IActionDescriptorCollectionProvider>()
+            .ActionDescriptors.Items.Where(action =>
+                action.AttributeRouteInfo?.Template is { } route &&
+                (route.StartsWith("api/web/", StringComparison.OrdinalIgnoreCase) || route == "learning-language"))
+            .ToArray();
+        Assert.Contains(actions, action => action.AttributeRouteInfo!.Template == "api/web/payments/checkout");
+        Assert.Contains(actions, action => action.AttributeRouteInfo!.Template == "learning-language");
+        Assert.All(actions, action =>
+        {
+            Assert.Contains(action.FilterDescriptors, f => f.Filter is AutoValidateAntiforgeryTokenAttribute);
+            Assert.DoesNotContain(action.FilterDescriptors, f => f.Filter is IgnoreAntiforgeryTokenAttribute);
+        });
+    }
+
+    [Fact]
+    public async Task BrowserOpenApiDescribesOnlyBrowserEndpointsAndSupportsLargeUtf8Imports()
+    {
+        using var factory = CreateFactory();
+        using var document = JsonDocument.Parse(await factory.CreateClient().GetStringAsync("/openapi/web.json"));
+        var paths = document.RootElement.GetProperty("paths");
+        Assert.All(paths.EnumerateObject(), path => Assert.StartsWith("/api/web/", path.Name));
+        Assert.True(paths.TryGetProperty("/api/web/quizzes", out _));
+        var import = paths.GetProperty("/api/web/quizzes/import/PreviewJsonImport").GetProperty("post");
+        Assert.True(import.GetProperty("requestBody").GetProperty("content").TryGetProperty("multipart/form-data", out _));
+
+        var apiRoot = factory.Services.GetRequiredService<IWebHostEnvironment>().ContentRootPath;
+        var snapshot = Path.Combine(apiRoot, "..", "Glosify.Web", "openapi.json");
+        var expected = JsonNode.Parse(await File.ReadAllTextAsync(snapshot))!.AsObject();
+        var actual = JsonNode.Parse(document.RootElement.GetRawText())!.AsObject();
+        expected.Remove("servers");
+        actual.Remove("servers");
+        Assert.True(JsonNode.DeepEquals(expected, actual),
+            "Browser endpoints changed. Refresh Glosify.Web/openapi.json and regenerate the TypeScript client.");
     }
 
     private static WebApplicationFactory<Program> CreateFactory(IPaidServiceGate? paidServiceGate = null) =>

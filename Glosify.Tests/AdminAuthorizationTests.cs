@@ -1,7 +1,9 @@
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 using System.Text.Json;
-using AngleSharp.Html.Parser;
+using System.Net;
+using System.Net.Http.Json;
+using Glosify.Contracts;
 using Glosify.Data;
 using Glosify.Models.Entities;
 using Microsoft.AspNetCore.Authentication;
@@ -25,15 +27,14 @@ public sealed class AdminAuthorizationTests
     private static readonly Guid LearnerCaptureSessionId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb");
 
     [Fact]
-    public async Task AiCredits_RedirectsAnonymousUsersToLogin()
+    public async Task AiCredits_RequiresAuthentication()
     {
         using var factory = new WebApplicationFactory<Program>();
-        var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, BaseAddress = new Uri("https://localhost") });
 
-        var response = await client.GetAsync("/Admin/AiCredits");
+        var response = await client.GetAsync("/api/web/admin/credits");
 
-        Assert.Equal(System.Net.HttpStatusCode.Redirect, response.StatusCode);
-        Assert.Contains("/login", response.Headers.Location?.OriginalString ?? string.Empty, StringComparison.OrdinalIgnoreCase);
+        await response.AssertProblemAsync(HttpStatusCode.Unauthorized);
     }
 
     [Fact]
@@ -43,7 +44,7 @@ public sealed class AdminAuthorizationTests
         var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
         client.DefaultRequestHeaders.Add(TestAuthHandler.EmailHeader, "learner@example.test");
 
-        var response = await client.GetAsync("/Admin/AiCredits");
+        var response = await client.GetAsync("/api/web/admin/credits");
 
         Assert.Equal(System.Net.HttpStatusCode.Forbidden, response.StatusCode);
     }
@@ -55,20 +56,48 @@ public sealed class AdminAuthorizationTests
         var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
         client.DefaultRequestHeaders.Add(TestAuthHandler.EmailHeader, "gusbo923@gmail.com");
 
-        var response = await client.GetAsync("/Admin/AiCredits");
+        var response = await client.GetAsync("/api/web/admin/credits");
 
         response.EnsureSuccessStatusCode();
-        Assert.Equal("text/html; charset=utf-8", response.Content.Headers.ContentType?.ToString());
-        var page = new HtmlParser().ParseDocument(await response.Content.ReadAsStringAsync());
-        foreach (var (name, expectedLabel) in new[] { ("search", "Search users by email"), ("Credits", "Grant credits to"), ("Note", "Note") })
-        {
-            var input = page.QuerySelector($"input[name='{name}']");
-            Assert.NotNull(input);
-            Assert.False(string.IsNullOrWhiteSpace(input.Id));
-            var label = page.QuerySelector($"label[for='{input.Id}']");
-            Assert.NotNull(label);
-            Assert.Contains(expectedLabel, label.TextContent, StringComparison.Ordinal);
-        }
+        Assert.True(response.Headers.CacheControl?.NoStore);
+        var report = Assert.IsType<CreditReport>(await response.Content.ReadFromJsonAsync<CreditReport>());
+        Assert.Equal(2, report.Users.Count);
+        Assert.Contains(report.Users, user => user.UserId == "admin-1");
+        Assert.Contains(report.Users, user => user.UserId == "learner-1");
+        Assert.NotNull(report.Pricing);
+        var search = await client.GetFromJsonAsync<CreditReport>("/api/web/admin/credits?search=learner");
+        Assert.Equal("learner-1", Assert.Single(search!.Users).UserId);
+        Assert.Equal("learner-1", search.SelectedUser?.UserId);
+    }
+
+    [Fact]
+    public async Task GrantsRequireAntiforgeryAndValidLedgerValues()
+    {
+        using var factory = CreateFactory();
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        client.DefaultRequestHeaders.Add(TestAuthHandler.EmailHeader, "changed@example.test");
+        client.DefaultRequestHeaders.Add("X-Test-UserId", "admin-1");
+        const string path = "/api/web/admin/credits";
+
+        Task<HttpResponseMessage> Grant(string note, int credits = 4, string userId = "learner-1") =>
+            client.PostAsJsonAsync(path, new { userId, credits, note });
+
+        await (await Grant("Missing token")).AssertProblemAsync(HttpStatusCode.BadRequest);
+        await client.SetWebAntiforgeryAsync();
+        await (await Grant(" ")).AssertProblemAsync(HttpStatusCode.BadRequest);
+        await (await Grant(new string('a', 513))).AssertProblemAsync(HttpStatusCode.BadRequest);
+        await (await Grant("No credits", 0)).AssertProblemAsync(HttpStatusCode.BadRequest);
+        await (await Grant("Negative", -1)).AssertProblemAsync(HttpStatusCode.BadRequest);
+        await (await Grant("Unknown user", userId: "absent")).AssertProblemAsync(HttpStatusCode.BadRequest);
+        Assert.Equal(HttpStatusCode.NoContent, (await Grant(new string('b', 512))).StatusCode);
+
+        using var scope = factory.Services.CreateScope();
+        var context = scope.ServiceProvider.GetRequiredService<GlosifyContext>();
+        var grant = await context.AiCreditTransactions.SingleAsync(row => row.Kind == AiCreditTransactionKinds.AdminGrant);
+        Assert.Equal("admin-1", grant.ActorUserId);
+        Assert.Equal("learner-1", grant.UserId);
+        Assert.Equal(4m, grant.CreditAmount);
+        Assert.Equal(new string('b', 512), grant.Note);
     }
 
     [Fact]
@@ -120,8 +149,9 @@ public sealed class AdminAuthorizationTests
     }
 
     [Theory]
-    [InlineData("/Admin/AiCredits")]
+    [InlineData("/api/web/admin/credits")]
     [InlineData("/Admin/TranslationCaptures")]
+    [InlineData("/api/web/admin/captures")]
     public async Task AdministratorEndpoints_RejectAllowlistedEmailOnAnotherAccount(string path)
     {
         using var factory = CreateFactory();
@@ -142,7 +172,7 @@ public sealed class AdminAuthorizationTests
         client.DefaultRequestHeaders.Add(TestAuthHandler.EmailHeader, "changed@example.test");
         client.DefaultRequestHeaders.Add("X-Test-UserId", "admin-1");
 
-        var response = await client.GetAsync("/Admin/AiCredits");
+        var response = await client.GetAsync("/api/web/admin/credits");
 
         response.EnsureSuccessStatusCode();
     }

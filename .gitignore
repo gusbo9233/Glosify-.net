@@ -374,6 +374,7 @@ FodyWeavers.xsd
 # Local secrets
 .env
 **/.env
+client_secret*.apps.googleusercontent.com*.json
 
 # Public repo hygiene
 .DS_Store
@@ -383,8 +384,8 @@ FodyWeavers.xsd
 **/appsettings.Development.json
 *.docx
 *.pdf
-!Glosify/wwwroot/samples/una-manana-en-madrid.pdf
-!Glosify/wwwroot/samples/starter-*.pdf
+!Glosify.Api/wwwroot/samples/una-manana-en-madrid.pdf
+!Glosify.Api/wwwroot/samples/starter-*.pdf
 
 # LaTeX build artifacts
 docs/*.aux
@@ -400,7 +401,20 @@ output/
 docs/tmp/
 docs/output/
 
-# Frontend sources live in Glosify/Frontend; these are build outputs.
-Glosify/wwwroot/js/
-Glosify/wwwroot/css/
+# Frontend sources live in Glosify.Web/engines; these are build outputs.
+Glosify.Api/wwwroot/js/
+Glosify.Api/wwwroot/css/
 Glosify.ClientTests/build/
+
+# Next.js output, local credentials, and generated development metadata
+Glosify.Web/.next/
+Glosify.Web/.vercel/
+Glosify.Web/out/
+Glosify.Web/next-env.d.ts
+Glosify.Web/*.tsbuildinfo
+Glosify.Web/.env*
+!Glosify.Web/.env.example
+Glosify.Web/certificates/
+Glosify.Api/.local-books/
+Glosify.Web/public/js/
+Glosify.Web/public/css/

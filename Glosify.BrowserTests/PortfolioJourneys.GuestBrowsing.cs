@@ -8,75 +8,111 @@ namespace Glosify.BrowserTests;
 public sealed partial class PortfolioJourneys
 {
     [BrowserFact]
+    public async Task DisplayLanguageChangesLabelsButPreservesTheLearningLanguageAndNumericOrder()
+    {
+        await Page.GotoAsync("/sv-SE");
+        await WaitForWorkspaceAsync();
+        await Page.GotoAsync("/languages");
+        await WaitForWorkspaceAsync();
+        var search = Page.Locator("main input[type=search]");
+        foreach (var term in new[] { "spanska", "Spanish", "Español" })
+        {
+            await search.FillAsync(term);
+            var spanish = Page.Locator("button.language-card[value=es]");
+            await Expect(spanish).ToBeVisibleAsync();
+            await Expect(spanish).ToHaveAccessibleNameAsync("spanska");
+        }
+        await Page.Locator("button.language-card[value=es]").ClickAsync();
+        await Expect(Page.Locator(".rail.desktop .study-choice")).ToContainTextAsync("spanska");
+        await WaitForWorkspaceAsync();
+        await Page.GotoAsync("/ar");
+        await WaitForWorkspaceAsync();
+        await Page.SetViewportSizeAsync(390, 844);
+        await Page.GotoAsync("/preview/quiz/sample/settings");
+        await Expect(Page.Locator("html")).ToHaveAttributeAsync("dir", "rtl");
+        await Expect(Page.Locator("main .config-grid")).ToContainTextAsync("الإسبانية");
+        await Expect(Page.Locator("fieldset strong[dir=ltr]")).ToHaveTextAsync("0–100%");
+        await Expect(Page.Locator(".key-values dd[dir=ltr]")).ToHaveTextAsync("5 / 5");
+        Assert.True(await Page.EvaluateAsync<bool>("document.documentElement.scrollWidth <= innerWidth"));
+        await WaitForWorkspaceAsync();
+    }
+
+    [BrowserFact]
     public async Task GuestCanBrowsePracticeDismissLoginAndSignInToOwnLibrary()
     {
+        var sampleLogin = Page.GetByRole(AriaRole.Button, new() { Name = "Log in to create your own" });
+        var reveal = Page.GetByRole(AriaRole.Button, new() { NameRegex = new Regex("Show Answer") });
+        var cover = Page.Locator(".book-thumb canvas");
+        var progress = Page.Locator(".practice .row.spread small").First;
         foreach (var section in new[] { "Books", "Quiz", "Anki", "Transcripts", "Translations" })
         {
             await Page.GotoAsync($"/{section}");
-            await Expect(Page.Locator("[data-guest-return]")).ToHaveCountAsync(1);
-            if (section == "Anki")
-                await Expect(Page.Locator("[data-sample-reveal]")).ToBeVisibleAsync();
-            else
-                await Expect(Page.Locator("[data-guest-return]")).ToBeVisibleAsync();
-            await Expect(Page.Locator(".guest-preview")).ToHaveCountAsync(0);
-            // IntersectionObserver starts the PDF fetch after the page's initial requests.
-            if (section == "Books")
-                await Expect(Page.Locator("[data-book-preview]")).ToHaveClassAsync(new Regex(@"\bis-rendered\b"));
-            await WaitForNetworkQuiescenceAsync();
+            await Expect(sampleLogin).ToHaveCountAsync(1);
+            if (section == "Anki") await Expect(reveal).ToBeVisibleAsync();
+            else await Expect(Page.Locator("main a[href^='/preview/']")).ToBeVisibleAsync();
+            if (section == "Books") await Expect(cover).ToHaveClassAsync(new Regex(@"\bis-rendered\b"));
+            await WaitForWorkspaceAsync();
         }
+
         await Page.GotoAsync("/preview/quiz/spanish/practice/typing");
-        await Page.Locator("[data-answer-input]").FillAsync("hola");
-        await Page.Locator("[data-check-button]").ClickAsync();
-        await Expect(Page.Locator("[data-feedback]")).ToHaveTextAsync("Correct!");
-        await Page.GetByRole(AriaRole.Link, new() { Name = "Sign in to create your own" }).ClickAsync();
-        await Expect(Page.Locator("[data-login-dialog]")).ToBeVisibleAsync();
-        // Closing aborts a pending form fetch, so dismiss only after the form has loaded.
-        await Expect(Page.Locator("[data-login-dialog] .auth-form")).ToBeVisibleAsync();
+        await Page.Locator("input[name=answer]").FillAsync("hola");
+        await Page.Keyboard.PressAsync("Enter");
+        var feedback = Page.Locator(".exercise [role=status]");
+        await Expect(feedback).ToContainTextAsync("Correct");
+        await sampleLogin.ClickAsync();
+        var dialog = Page.GetByRole(AriaRole.Dialog);
+        await Expect(dialog.GetByRole(AriaRole.Link, new() { Name = "Log in" })).ToBeVisibleAsync();
         await Page.Keyboard.PressAsync("Escape");
-        await Expect(Page.Locator("[data-feedback]")).ToHaveTextAsync("Correct!");
-        await Page.Locator("[data-check-button]").ClickAsync();
-        await Expect(Page.Locator("[data-sample-progress]")).ToContainTextAsync("Card 2 of 5");
+        await Expect(feedback).ToContainTextAsync("Correct");
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Next", Exact = true }).ClickAsync();
+        await Expect(progress).ToHaveTextAsync("2 / 5");
+        await WaitForWorkspaceAsync();
         await Page.ReloadAsync();
-        await Expect(Page.Locator("[data-sample-progress]")).ToContainTextAsync("Card 1 of 5");
-        await Page.GotoAsync("/Anki");
+        await Expect(progress).ToHaveTextAsync("1 / 5");
+        await WaitForWorkspaceAsync();
+        await Page.GotoAsync("/anki");
         for (var index = 0; index < 5; index++)
         {
-            await Page.Locator("[data-sample-reveal]").ClickAsync();
-            await Page.Locator("button[name=rating][value=good]").ClickAsync();
+            await reveal.ClickAsync();
+            await Page.GetByRole(AriaRole.Button, new() { Name = "Got it" }).ClickAsync();
         }
-        await Expect(Page.Locator("[data-sample-progress]")).ToHaveTextAsync("Complete · 5 of 5 correct");
+        await Expect(Page.Locator(".results .score")).ToHaveTextAsync("100%");
+        await Expect(Page.Locator(".results")).ToContainTextAsync("5 Remembered");
+        await WaitForWorkspaceAsync();
 
         var email = $"guest-{Guid.NewGuid():N}@example.test";
         const string password = "GuestPreview!123";
         await SeedExistingAccountAsync(email, password);
-        await Page.GotoAsync("/Books");
-        await Expect(Page.Locator(".book-title").Filter(new() { HasText = "First words in Spanish" })).ToBeVisibleAsync();
-        await Expect(Page.Locator("[data-book-preview]")).ToHaveClassAsync(new Regex(@"\bis-rendered\b"));
-        await WaitForNetworkQuiescenceAsync(); // Signing in navigates away from the cover's PDF fetch.
-        await Page.Locator(".books-upload-button").ClickAsync();
-        var dialog = Page.Locator("[data-login-dialog]");
-        await dialog.GetByLabel("Email Address").FillAsync(email);
-        await dialog.GetByLabel("Password", new() { Exact = true }).FillAsync(password);
-        await dialog.Locator(".auth-form button[type=submit]").ClickAsync();
-        await Expect(Page).ToHaveURLAsync(new Regex("/Books$", RegexOptions.IgnoreCase));
-        await Expect(Page.Locator("[data-guest-return]")).ToHaveCountAsync(0);
-        await Expect(Page.Locator(".app-navigation-identity")).ToContainTextAsync(email);
+        await Page.GotoAsync("/books");
+        await Expect(Page.Locator(".book-tile")).ToContainTextAsync("First words in Spanish");
+        await Expect(cover).ToHaveClassAsync(new Regex(@"\bis-rendered\b"));
+        await WaitForWorkspaceAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Upload a PDF" }).ClickAsync();
+        await dialog.GetByRole(AriaRole.Link, new() { Name = "Log in" }).ClickAsync();
+        await Page.GetByLabel("Email Address").FillAsync(email);
+        await Page.GetByLabel("Password", new() { Exact = true }).FillAsync(password);
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Log In" }).ClickAsync();
+        await Expect(Page).ToHaveURLAsync(new Regex("/books$"));
+        await Expect(Page.Locator(".user-avatar")).ToHaveAttributeAsync("title", email);
+        await Expect(Page.Locator(".book-upload")).ToBeVisibleAsync();
+        await Expect(sampleLogin).ToHaveCountAsync(0);
         // The bundled sample is never copied into the signed-in library.
         await Expect(Page.Locator("a[href^='/preview/']")).ToHaveCountAsync(0);
-        await Expect(Page.Locator(".book-title").Filter(new() { HasText = "First words in Spanish" })).ToHaveCountAsync(0);
+        await Expect(Page.Locator(".book-tile")).ToHaveCountAsync(0);
     }
 
     [BrowserFact]
     public async Task GuestPracticeShowsOneRestartControl()
     {
-        foreach (var mode in new[] { "typing", "flashcards" })
+        foreach (var url in new[] { "/preview/quiz/sample/practice/typing", "/preview/quiz/sample/practice/flashcards", "/preview/anki/sample" })
         {
-            await Page.GotoAsync($"/preview/quiz/sample/practice/{mode}");
-            await Expect(Page.Locator("[data-sample-progress]")).ToContainTextAsync("Card 1 of 5");
-            await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Restart full quiz" })).ToHaveCountAsync(1);
+            await Page.GotoAsync(url);
+            await Expect(Page.Locator(".practice .row.spread small").First).ToHaveTextAsync("1 / 5");
+            var restart = Page.GetByRole(AriaRole.Button, new() { Name = "Restart full quiz" });
+            await Expect(restart).ToHaveCountAsync(1);
+            await restart.ClickAsync();
+            await WaitForWorkspaceAsync();
         }
-        await Page.GotoAsync("/preview/anki/sample");
-        await Expect(Page.GetByRole(AriaRole.Button, new() { Name = "Restart all cards" })).ToHaveCountAsync(1);
     }
 
     [BrowserFact]
@@ -85,7 +121,7 @@ public sealed partial class PortfolioJourneys
         await Page.GotoAsync("/preview/books/sample");
         await Page.Locator("[data-translation-language]").SelectOptionAsync("German");
         await Expect(Page.Locator("[data-translation-heading-language]")).ToHaveTextAsync("German");
-        await Expect(Page.Locator("[data-login-dialog]")).ToBeHiddenAsync();
+        await Expect(Page.GetByRole(AriaRole.Dialog)).ToBeHiddenAsync();
         await Expect(Page.GetByText("The language preference could not be saved.")).ToHaveCountAsync(0);
     }
 
@@ -100,7 +136,7 @@ public sealed partial class PortfolioJourneys
             foreach (var width in new[] { 390, 768, 1280, 1920 })
             {
                 await Page.SetViewportSizeAsync(width, 844);
-                foreach (var selector in new[] { ".reader-back", "[data-zoom-out]", "[data-zoom-in]", "[data-reader-tts]", "[data-reader-speech-settings]", "[data-translation-language]" })
+                foreach (var selector in new[] { ".reader a[href='/books']", "[data-zoom-out]", "[data-zoom-in]", "[data-reader-tts]", "[data-reader-speech-settings]", "[data-translation-language]" })
                 {
                     await Page.Locator(selector).ClickAsync(new() { Trial = true });
                 }

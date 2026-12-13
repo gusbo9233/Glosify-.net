@@ -8,6 +8,7 @@ using Glosify.Models.Entities;
 using Glosify.Services.Auth;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -28,6 +29,85 @@ public sealed class ExternalSignInSecurityTests
     private const string ProviderKey = "external-signin-provider-key";
     private const string ReturnUrl = "/Identity/Account/Manage";
     private static readonly string Verifier = new('a', 43);
+
+    [Theory]
+    [InlineData("http://web.example.test")]
+    [InlineData("https://name@web.example.test")]
+    [InlineData("https://web.example.test/signin-google")]
+    [InlineData("https://web.example.test/?query")]
+    [InlineData("https://web.example.test/#fragment")]
+    [InlineData("//web.example.test")]
+    public void GooglePublicOriginRequiresABareHttpsOrigin(string origin) =>
+        Assert.Throws<InvalidOperationException>(() => new GooglePublicOrigin(origin));
+
+    [Theory]
+    [InlineData("", "https://localhost/signin-google")]
+    [InlineData("https://web.example.test/", "https://web.example.test/signin-google")]
+    public async Task GoogleUsesTheSameBrowserCallbackForChallengeAndTokenExchange(string origin, string callback)
+    {
+        using var provider = new TestGoogleBackchannel();
+        using var factory = CreateFactory().WithWebHostBuilder(builder =>
+        {
+            builder.UseSetting("Authentication:Google:ClientId", "browser-test");
+            builder.UseSetting("Authentication:Google:ClientSecret", "test-only");
+            builder.UseSetting("Authentication:Google:PublicOrigin", origin);
+            builder.ConfigureTestServices(services =>
+                services.Configure<GoogleOptions>(GoogleDefaults.AuthenticationScheme,
+                    options => options.BackchannelHttpHandler = provider));
+        });
+        using var client = CreateClient(factory);
+        client.DefaultRequestHeaders.Add("X-Forwarded-Host", "other.example.test");
+        var login = new HtmlParser().ParseDocument(await client.GetStringAsync("/login"));
+        var form = login.QuerySelector("input[name=provider][value=Google]")!.Closest("form")!;
+        var proof = form.QuerySelector("input[name=__RequestVerificationToken]")!.GetAttribute("value")!;
+        using var challenge = await client.PostAsync(form.GetAttribute("action"), new FormUrlEncodedContent(
+            new Dictionary<string, string>
+            {
+                ["provider"] = "Google", ["returnUrl"] = ReturnUrl, ["__RequestVerificationToken"] = proof,
+            }));
+        Assert.Equal(HttpStatusCode.Redirect, challenge.StatusCode);
+        var location = challenge.Headers.Location!;
+        Assert.Equal("accounts.google.com", location.Host);
+        var parameters = QueryHelpers.ParseQuery(location.Query);
+        Assert.Equal(callback, parameters["redirect_uri"].ToString());
+        Assert.False(string.IsNullOrWhiteSpace(parameters["state"]));
+
+        var path = QueryHelpers.AddQueryString("/signin-google?code=test-code", "state", parameters["state"].ToString());
+        // A separate browser has no correlation cookie and must never reach the token endpoint.
+        using var uncorrelated = CreateClient(factory);
+        using var denied = await uncorrelated.GetAsync(path);
+        Assert.StartsWith("/login?externalLoginError=Google", denied.Headers.Location!.OriginalString);
+        Assert.Null(provider.Callback);
+        AssertNoApplicationCookie(factory, denied);
+
+        // The frontend forwards the callback to the API while the original browser keeps its cookie.
+        using var exchange = await client.GetAsync(path);
+        Assert.Equal(HttpStatusCode.Redirect, exchange.StatusCode);
+        Assert.Equal(callback, provider.Callback);
+        Assert.StartsWith("/Account/ExternalLoginCallback", exchange.Headers.Location!.OriginalString);
+        using var signIn = await client.GetAsync(exchange.Headers.Location);
+        Assert.Equal(HttpStatusCode.Redirect, signIn.StatusCode);
+        Assert.Equal(ReturnUrl, signIn.Headers.Location!.OriginalString);
+        var session = await client.GetFromJsonAsync<JsonElement>("/api/web/session");
+        Assert.False(string.IsNullOrEmpty(session.GetProperty("userId").GetString()));
+    }
+
+    private sealed class TestGoogleBackchannel : HttpMessageHandler
+    {
+        public string? Callback { get; private set; }
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            if (request.Method == HttpMethod.Post)
+            {
+                var body = QueryHelpers.ParseQuery(await request.Content!.ReadAsStringAsync(ct));
+                Callback = body["redirect_uri"].ToString();
+                return new(HttpStatusCode.OK) { Content = JsonContent.Create(new { access_token = "test-token", token_type = "Bearer" }) };
+            }
+
+            return new(HttpStatusCode.OK) { Content = JsonContent.Create(new { id = ProviderKey, email = Email, verified_email = true }) };
+        }
+    }
 
     [Theory]
     [InlineData("locked", true)]

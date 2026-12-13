@@ -32,12 +32,7 @@ public class NavigationTests : IClassFixture<WebApplicationFactory<Program>>
             })));
 
     [Theory]
-    [InlineData("/")]
-    [InlineData("/Home")]
-    [InlineData("/Home/Index")]
-    [InlineData("/Home/Privacy")]
-    [InlineData("/Home/Terms")]
-    [InlineData("/Home/Support")]
+    [InlineData("/Account/ForgotPassword")]
     [InlineData("/login")]
     [InlineData("/Account/Login")]
     [InlineData("/Account/Register")]
@@ -52,33 +47,23 @@ public class NavigationTests : IClassFixture<WebApplicationFactory<Program>>
     }
 
     [Fact]
-    public async Task PublicAuthAndLegalPagesExposeTheStoreDisclosuresAndWorkingLinks()
+    public async Task PublicAuthPagesExposeTheStoreDisclosuresAndWorkingLinks()
     {
         var client = CreateClient();
         var login = await (await client.GetAsync("/login")).Content.ReadAsStringAsync();
         var register = await (await client.GetAsync("/Account/Register?returnUrl=%2Fextension%2Fconnect%3Fstate%3Dtest")).Content.ReadAsStringAsync();
-        var privacy = await (await client.GetAsync("/Home/Privacy")).Content.ReadAsStringAsync();
-        var terms = await (await client.GetAsync("/Home/Terms")).Content.ReadAsStringAsync();
-        var support = await (await client.GetAsync("/Home/Support")).Content.ReadAsStringAsync();
-
         Assert.Contains("receive 100 credits once when you sign in with Google or Microsoft", login);
         Assert.Contains("Password accounts do not receive automatic trial credits", login);
         Assert.Contains("100-credit trial", register);
         Assert.Contains("returnUrl=%2Fextension%2Fconnect%3Fstate%3Dtest", register);
         Assert.DoesNotContain("href=\"#\"", login);
         Assert.DoesNotContain("href=\"#\"", register);
-        Assert.Contains("Chrome Web Store Limited Use", privacy);
-        Assert.Contains("complete effective model request", privacy);
-        Assert.Contains("Transcript saving is off by default", privacy);
-        Assert.Contains("GlobeGlotter Translator and Live Subtitles Chrome extensions", privacy);
-        Assert.Contains("translation history is not stored in Chrome", privacy);
-        Assert.Contains("Saved translations are retained until you explicitly delete them", privacy);
-        Assert.Contains("100-credit trial", terms);
-        Assert.Contains("provider reports token or audio usage", terms);
-        Assert.Contains("mandatory consumer rights", terms);
-        Assert.Contains("AI-generated replies", terms);
-        Assert.Contains("The Translator processes text only after you choose Translate", terms);
-        Assert.Contains("Do not send passwords", support);
+        foreach (var markup in new[] { login, register })
+        {
+            var document = new HtmlParser().ParseDocument(markup);
+            foreach (var documentPath in new[] { "/privacy", "/terms", "/support" })
+                Assert.NotNull(document.QuerySelector($"a[href='{documentPath}']"));
+        }
     }
 
     [Fact]
@@ -102,81 +87,27 @@ public class NavigationTests : IClassFixture<WebApplicationFactory<Program>>
 
         var login = await (await client.GetAsync("/login")).Content.ReadAsStringAsync();
         var register = await (await client.GetAsync("/Account/Register")).Content.ReadAsStringAsync();
-        var terms = await (await client.GetAsync("/Home/Terms")).Content.ReadAsStringAsync();
-
         Assert.Contains("receive 321 credits once", login);
         Assert.Contains("321-credit trial", register);
-        Assert.Contains("321-credit trial", terms);
-
-        string[] localizedTermsRoutes =
-        [
-            "/sv-SE/terms",
-            "/es-419/terms",
-            "/pt-BR/terms",
-            "/fr-FR/terms",
-            "/ja-JP/terms",
-            "/zh-Hans/terms",
-            "/uk-UA/terms",
-            "/tr-TR/terms",
-            "/id-ID/terms",
-            "/vi-VN/terms",
-            "/ar/terms",
-        ];
-        foreach (var route in localizedTermsRoutes)
-        {
-            var localizedTerms = await (await client.GetAsync(route)).Content.ReadAsStringAsync();
-            Assert.Contains("321", localizedTerms);
-        }
+        Assert.Equal(321, (await client.SessionAsync()).Contact.TrialGrantCredits);
     }
 
     [Fact]
-    public async Task ApplicationLayoutKeepsLegalPagesAccessible()
+    public async Task Anonymous_session_supplies_preferences_without_any_privileged_actions()
     {
-        var document = await GetDocumentAsync(CreateClient(), "/");
-        var footer = document.QuerySelector("footer.app-legal-footer");
-
-        Assert.NotNull(footer);
-        Assert.NotNull(footer!.QuerySelector("a[href='/Home/Privacy']"));
-        Assert.NotNull(footer.QuerySelector("a[href='/Home/Terms']"));
-        Assert.NotNull(footer.QuerySelector("a[href='/Home/Support']"));
-    }
-
-    [Fact]
-    public async Task Anonymous_settings_keep_preferences_and_login_without_admin_actions()
-    {
-        var document = await GetDocumentAsync(CreateClient(), "/");
-        var settings = document.QuerySelector("dialog#app-settings");
-        Assert.NotNull(settings);
-        Assert.NotNull(settings!.QuerySelector("[data-speech-settings]"));
-        Assert.NotNull(settings.QuerySelector(".display-language-selector"));
-        Assert.Null(settings.QuerySelector("#settings-account-tab"));
-        Assert.NotNull(document.QuerySelector(".app-sidebar .app-navigation-account a[href='/login']"));
-        Assert.Null(document.QuerySelector(".app-sidebar .app-navigation-identity"));
-        Assert.Null(document.QuerySelector(".app-sidebar form[action='/Account/Logout']"));
-        Assert.Null(settings.QuerySelector("#settings-admin"));
-        Assert.Null(settings.QuerySelector("form[action='/Account/Logout']"));
-        Assert.Null(document.QuerySelector("header.app-topbar"));
-    }
-
-    // Libraries and the language picker are guest-browsable; the selectors prove a guest
-    // sees bundled samples or the picker rather than personal content.
-    [Theory]
-    [InlineData("/Quizzes", "[data-guest-return]")]
-    [InlineData("/Quizzes/Index", "[data-guest-return]")]
-    [InlineData("/Anki", "[data-guest-return]")]
-    [InlineData("/Languages", "form.language-form[action='/Languages/Select']")]
-    public async Task Get_GuestRoute_RendersWithoutLoginWhenAnonymous(string url, string selector)
-    {
-        var document = await GetDocumentAsync(CreateClient(), url);
-        Assert.NotNull(document.QuerySelector(selector));
-        Assert.Null(document.QuerySelector(".app-navigation-identity"));
+        var session = await CreateClient().SessionAsync();
+        Assert.Null(session.UserId);
+        Assert.Null(session.Email);
+        Assert.False(session.IsAdmin);
+        Assert.False(session.GameEnabled);
+        Assert.False(session.AvatarEnabled);
+        Assert.False(session.PaymentsEnabled);
+        Assert.Equal(12, session.Cultures.Count);
     }
 
     [Theory]
-    [InlineData("/Quizzes/Settings")]
-    [InlineData("/FlashcardQuiz")]
-    [InlineData("/TypingQuiz")]
-    [InlineData("/Admin/AiCredits")]
+    [InlineData("/Identity/Account/Manage")]
+    [InlineData("/Identity/Account/Manage/ChangePassword")]
     public async Task Get_AuthorizedRoute_RedirectsToLoginWhenAnonymous(string url)
     {
         var client = CreateClient();
@@ -260,6 +191,8 @@ public class NavigationTests : IClassFixture<WebApplicationFactory<Program>>
         Assert.Contains("connect-src 'self';", csp);
         Assert.Contains("worker-src 'self';", csp);
         Assert.DoesNotContain("jsdelivr", csp, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("fonts.googleapis.com", csp, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("fonts.gstatic.com", csp, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("communication.azure.com", csp, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("speech.microsoft.com", csp, StringComparison.OrdinalIgnoreCase);
 
@@ -269,27 +202,28 @@ public class NavigationTests : IClassFixture<WebApplicationFactory<Program>>
     }
 
     [Theory]
-    [InlineData("/js/avatar/meshopt.worker.js?v=0.24.0-1", true)]
-    [InlineData("/js/avatar/scene.min.js", false)]
-    [InlineData("/login", false)]
-    public async Task OnlyMeshoptWorkerMayCompileWebAssembly(string path, bool isDecoder)
+    [InlineData("/api/web/session")]
+    [InlineData("/auth.js")]
+    [InlineData("/login")]
+    public async Task Identity_and_API_do_not_require_WebAssembly(string path)
     {
         var response = await CreateClient().GetAsync(path);
         response.EnsureSuccessStatusCode();
         var csp = Assert.Single(response.Headers.GetValues("Content-Security-Policy"));
         Assert.DoesNotContain("'unsafe-eval'", csp);
-        if (isDecoder)
-        {
-            Assert.Contains("script-src 'self' 'wasm-unsafe-eval';", csp);
-            Assert.Contains("connect-src 'none';", csp);
-            Assert.Contains("worker-src 'none';", csp);
-        }
-        else
-        {
-            Assert.DoesNotContain("'wasm-unsafe-eval'", csp);
-            Assert.Contains("script-src 'self';", csp);
-            Assert.Contains("worker-src 'self';", csp);
-        }
+        Assert.DoesNotContain("'wasm-unsafe-eval'", csp);
+        Assert.Contains("script-src 'self';", csp);
+        Assert.Contains("worker-src 'self';", csp);
+    }
+
+    [Fact]
+    public async Task Api_does_not_serve_or_authorize_the_web_apps_decoder()
+    {
+        var response = await CreateClient().GetAsync("/js/avatar/meshopt.worker.js");
+        Assert.Equal(System.Net.HttpStatusCode.Found, response.StatusCode);
+        var csp = Assert.Single(response.Headers.GetValues("Content-Security-Policy"));
+        Assert.DoesNotContain("'wasm-unsafe-eval'", csp);
+        Assert.Contains("script-src 'self';", csp);
     }
 
     [Fact]
@@ -306,54 +240,6 @@ public class NavigationTests : IClassFixture<WebApplicationFactory<Program>>
         var response = await client.PostAsync("/Account/Login", content);
 
         Assert.Equal(System.Net.HttpStatusCode.BadRequest, response.StatusCode);
-    }
-
-    [Fact]
-    public async Task Home_RendersSidebarWithExpectedNavLinks()
-    {
-        var client = CreateClient();
-        var document = await GetDocumentAsync(client, "/");
-
-        var hrefs = document.QuerySelectorAll("aside a")
-            .Select(a => a.GetAttribute("href") ?? string.Empty)
-            .Where(h => h.Length > 0)
-            .ToArray();
-
-        Assert.NotNull(document.QuerySelector("aside .app-sidebar-brand .wordmark a[href='/']"));
-        Assert.Contains(hrefs, h => h.Equals("/", StringComparison.Ordinal) || h.Contains("/Home", StringComparison.OrdinalIgnoreCase));
-        Assert.Contains(hrefs, h => h.Contains("/Languages", StringComparison.OrdinalIgnoreCase));
-        Assert.Contains(hrefs, h => h.Contains("/Quiz", StringComparison.OrdinalIgnoreCase));
-        Assert.Contains(hrefs, h => h.Contains("/Anki", StringComparison.OrdinalIgnoreCase));
-    }
-
-    [Fact]
-    public async Task Home_RendersOnlyTheHeroAndSharedNavigation()
-    {
-        var client = CreateClient();
-        var document = await GetDocumentAsync(client, "/");
-
-        Assert.Equal(
-            "Turn new words into real conversations.",
-            document.QuerySelector("#home-title")?.TextContent.Trim());
-        Assert.NotNull(document.QuerySelector("a[href='/login'], a[href*='/Account/Login']"));
-        Assert.NotNull(document.QuerySelector("a[href*='/Quiz']"));
-        Assert.NotNull(document.QuerySelector("a[href*='/Books']"));
-        Assert.Null(document.QuerySelector("a[href*='/Explore']"));
-        Assert.NotNull(document.QuerySelector("a[href*='/Anki']"));
-        Assert.Null(document.QuerySelector("a[href*='/Speaking']"));
-        Assert.Null(document.QuerySelector("a[href*='/Classroom']"));
-    }
-
-    [Fact]
-    public async Task Home_LinksUseTheCanonicalLandingRoute()
-    {
-        var client = CreateClient();
-        var document = await GetDocumentAsync(client, "/");
-
-        var homeLinks = document.QuerySelectorAll("a[href='/']");
-
-        Assert.NotEmpty(homeLinks);
-        Assert.All(homeLinks, link => Assert.Equal("/", link.GetAttribute("href")));
     }
 
     private static async Task<AngleSharp.Dom.IDocument> GetDocumentAsync(HttpClient client, string url)

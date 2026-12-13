@@ -128,7 +128,7 @@ public sealed class AssistantLearningManagementTests
             var study = new AnkiStudyService(scope.ServiceProvider.GetRequiredService<Glosify.Data.GlosifyContext>(),
                 scope.ServiceProvider.GetRequiredService<IAnkiCollectionService>(), new Fsrs6AnkiScheduler(), h.Clock);
             var card = (await study.GetNextAsync(collectionId, AssistantHarness.UserId, PracticeDirection.TargetToSource))!.Card!;
-            Assert.True(await study.RateAsync(new(collectionId, card.CardId, "good", Guid.NewGuid(), card.RowVersion, 500), AssistantHarness.UserId));
+            Assert.Equal(AnkiRatingOutcome.Saved, await study.RateAsync(new(collectionId, card.CardId, "good", Guid.NewGuid(), card.RowVersion, 500), AssistantHarness.UserId));
         }
         var undo = await h.UndoAsync(run.Id);
         Assert.Equal(reviewBeforeUndo ? 0 : 1, undo.Undone);

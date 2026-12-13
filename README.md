@@ -6,9 +6,13 @@
 
 **[Live app](https://glosify.se)** · [Case study](docs/portfolio-case-study.md) · [Architecture](docs/ARCHITECTURE.md) · [ADRs](docs/adr/) · [Tests](Glosify.Tests/)
 
-GlobeGlotter is an ASP.NET Core 10 MVC language-learning application with quizzes,
-FSRS-6 study collections, books, saved assistant chats, a focused text-translator
-Chrome extension, and a separate extension for live translated subtitles.
+GlobeGlotter is a language-learning app with quizzes, FSRS-6 study collections,
+PDF reading, saved conversations, and Chrome extensions for translation and live
+subtitles. This branch runs a Next.js web app and an ASP.NET Core 10 controller
+API locally. The live link above still points to the existing release.
+
+**[Local migration and verification](docs/local-migration.md)** ·
+[React development](Glosify.Web/README.md) · [API controllers](Glosify.Api/Controllers/)
 
 Explore and public library sharing were retired on October 17, 2026. See
 [the decision and recovery branch](docs/adr/0003-retire-explore.md).
@@ -19,7 +23,7 @@ Visitors can browse Books, Quizzes, Anki, Transcripts, and Translations without
 signing in. Each section offers a bundled starter sample matching the selected
 learning language, rendered in the same library cards, readers, quiz workspace,
 and Anki study UI as personal content. `/preview/{section}/sample` pages use
-bundled view models and one-page PDFs, never a shared account or public library
+sample API data and one-page PDFs, never a shared account or public library
 records. Old `/spanish` links remain compatible and follow the current selection.
 Sample typing and flashcard practice runs only in browser memory and resets on
 refresh.
@@ -33,7 +37,7 @@ cookie takes precedence over the older account cookie. A guest's explicit choice
 becomes the saved account language after successful sign-in to a personal account;
 otherwise the saved account language is restored. Signed-in pages and the assistant
 use that saved preference, so an older browser cookie cannot override it. All 69 learning languages
-are covered, with English meanings; English samples use Spanish meanings.
+are covered with English meanings. English samples use Spanish meanings.
 Freestyle has a solar-system starter. With no selection, samples default to Spanish.
 
 Each accepted assistant message captures the selected learning language for its
@@ -46,12 +50,12 @@ accepted work retains the language it was sent with.
 Clearing the selection opens a chat with no learning language; earlier chats
 become available again when their language is selected.
 
-Starter phrases live in `Glosify/Services/Guest/starter-content.json` and are
+Starter phrases live in `Glosify.Api/Services/Guest/starter-content.json` and are
 embedded in the application. Each language has five practice phrases and a short
 greeting dialogue. After editing the content, regenerate the one-page PDFs with
 `node scripts/build-guest-books.mjs` (uses the existing LiveSubtitles extension
 Playwright dependency and locally installed Chrome). Generated PDFs are bundled
-under `Glosify/wwwroot/samples/starter-*.pdf`; no translation provider or database
+under `Glosify.Api/wwwroot/samples/starter-*.pdf`; no translation provider or database
 is needed to browse them.
 
 ## AI services
@@ -74,59 +78,61 @@ local AI work, set the same name with user secrets. No OpenAI key belongs in an
 appsettings file, browser storage, or the extension:
 
 ```bash
-dotnet user-secrets set "OPENAI_SECRET_KEY" "<key>" --project Glosify
+dotnet user-secrets set "OPENAI_SECRET_KEY" "<key>" --project Glosify.Api
 ```
 
 ## Design and stack
 
-The repository deliberately keeps one web project. MVC and API controllers
-orchestrate HTTP work, feature services own application rules, and EF Core talks
-directly to SQL Server. There is no generic repository, CQRS layer, or separate
-domain assembly.
-
-Main technologies include .NET 10, EF Core 10, Azure SQL, ASP.NET Core Identity,
-OpenAI, Cloudflare Workers AI, Azure Blob Storage, ElevenLabs v3/Scribe v2,
-Stripe, OpenTelemetry,
-xUnit, AngleSharp, and Playwright.
+React renders the workspace. Next.js handles routing and server rendering,
+including localized landing, legal and support documents. ASP.NET Core hosts the
+browser, mobile and extension APIs plus the existing Identity screens. Feature
+services own business rules and query SQL Server through EF Core. All secrets,
+provider requests, pricing and storage access stay in the API.
 
 ```text
-Glosify/                         Web app and EF migrations
-Glosify.Tests/                   .NET unit, integration, and contract tests
+Glosify.Api/                     ASP.NET Core, Identity, EF Core and migrations
+Glosify.Web/                     Next.js App Router, React, TypeScript and Vitest
+Glosify.Web/engines/             PDF, speech, avatar and study modules
+Glosify.Tests/                   .NET unit, integration and contract tests
 Glosify.BrowserTests/            Chromium user journeys
-Glosify.ClientTests/             Browser JavaScript tests
-Glosify.LiveSubtitles.Extension/ Chrome extension and tests
+Glosify.ClientTests/             Browser module tests
+Glosify.LiveSubtitles.Extension/ Live subtitles extension and tests
 Glosify.Translator.Extension/    Text-translator extension and tests
-docs/                            Guides, ADRs, and screenshots
+docs/                            Guides, decisions and screenshots
 scripts/                         Development and operations helpers
 ```
 
 ## Local setup
 
-You need the .NET 10 SDK, Node.js 24, and Docker or another container runtime.
-Install web assets before building: `npm ci --prefix Glosify/Frontend`.
-See [frontend ownership and build commands](Glosify/Frontend/README.md). Development
-uses the local SQL Server container rather than Azure SQL.
+Install the .NET 10 SDK, Node.js with npm, Docker with Compose, Bash and curl.
+Start Docker first. On a Mac already using the project's Colima profile, run
+`colima start --profile glosify`. Use the Docker context containing `glosify-sql`.
 
 ```bash
-dotnet tool restore
-docker compose -f docker-compose.dev.yml up -d
-
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" \
-  "Server=localhost,1433;Database=glosifydb;User Id=sa;Password=Local_Dev_Only_1;Encrypt=True;TrustServerCertificate=True;" \
-  --project Glosify
-
-./scripts/dev-db-reset.sh
 dotnet dev-certs https --trust
-dotnet run --project Glosify --launch-profile https
+./scripts/dev-local.sh
 ```
 
-In Development, register with an email and password at
-`https://localhost:7032/Account/Register`; the login route is `/login`.
-The password signup form and `/api/auth/register` are enabled only in Development;
-other environments require Google or Microsoft for signup. Ordinary quiz, Anki,
-sharing, and UI development does not
-need external service credentials. Azure-backed features use `az login` during
-local development.
+Open [the workspace](https://localhost:3000), [create an account](https://localhost:3000/Account/Register)
+or [sign in](https://localhost:3000/login). Keep the same hostname and port
+throughout sign-in. Press Ctrl+C in the terminal to stop both apps. The SQL
+container stays available. [Readiness](https://localhost:7032/readyz) and
+[the browser contract](https://localhost:7032/openapi/web.json) are on the API.
+
+The script uses Node 24, installing an ignored project-local runtime under
+`tmp/node24` if needed. It installs missing web dependencies, starts the SQL
+service, builds the API and runs EF migrations against **GlosifyNextLocal** on
+localhost. An empty database gets a new schema. Existing rows in another database
+such as `glosifydb` are never imported or reset by startup. The optional
+`scripts/dev-db-reset.sh` **deletes all data in GlosifyNextLocal**. It is not
+part of normal startup.
+
+Development supports email and password registration, local PDF uploads,
+guest samples, quiz practice and Anki without cloud credentials. Local PDFs
+live in the ignored `Glosify.Api/.local-books` directory. Copying a SQL database
+alone does not copy blobs previously uploaded to Azure. For configured features,
+the API keeps its existing .NET user-secrets ID. Live provider calls may incur
+charges. Production registration uses Google or Microsoft.
 
 ### Test direct OpenAI locally
 
@@ -168,11 +174,12 @@ repository workflow.
 Chrome must trust the local ASP.NET Core HTTPS certificate. Scribe mode also
 requires ElevenLabs and the protected Cloudflare Worker configuration.
 
-The application never changes the schema at startup. Use:
+The API process leaves schema changes to EF tooling. The local launcher runs
+the update before starting the API. For a manual model check, use the same
+isolated connection string as the launcher.
 
 ```bash
-dotnet ef database update --project Glosify
-dotnet ef migrations has-pending-model-changes --project Glosify
+dotnet ef migrations has-pending-model-changes --project Glosify.Api
 ```
 
 ## Tests
@@ -181,15 +188,22 @@ Use .NET 10 and Node.js 24. Install the locked JavaScript dependencies before
 running any npm check:
 
 ```bash
-npm ci --prefix Glosify/Frontend
+npm ci --prefix Glosify.Web
+npm ci --prefix Glosify.Web/engines
 npm ci --prefix Glosify.ClientTests
 npm ci --prefix Glosify.LiveSubtitles.Extension
 npm ci --prefix Glosify.Translator.Extension
 
 dotnet test Glosify.slnx -c Release
 python3 -m unittest discover -s scripts -p 'test_*.py'
-npm run lint --prefix Glosify/Frontend
-npm run typecheck --prefix Glosify/Frontend
+node --test scripts/upload-chrome-web-store.test.mjs
+npm run format:check --prefix Glosify.Web
+npm run lint --prefix Glosify.Web
+npm run typecheck --prefix Glosify.Web
+npm test --prefix Glosify.Web
+npm run build --prefix Glosify.Web
+npm run lint --prefix Glosify.Web/engines
+npm run typecheck --prefix Glosify.Web/engines
 npm test --prefix Glosify.ClientTests
 npm test --prefix Glosify.LiveSubtitles.Extension
 npm run lint --prefix Glosify.LiveSubtitles.Extension
@@ -214,16 +228,25 @@ dotnet test Glosify.Tests -c Release --filter FullyQualifiedName~SqlServer
 ```
 
 Application journeys run against published output in the `BrowserTesting` host
-environment. The reusable launcher requires an origin-only loopback URL, a matching per-run
-token, an initialized test database, and `REQUIRE_BROWSER_TESTS=true`:
+environment. Build the test project first and install the matching Playwright Chromium.
+The launcher builds Next.js for the two HTTP loopback origins on ports 5099
+and 5098, then runs the journeys against both apps. Use a disposable database.
+Replace the example password with the local SQL password. The migration command
+prepares the test schema, and browser tests create accounts and modify data.
 
 ```bash
-dotnet publish Glosify/Glosify.csproj -c Release -o /tmp/glosify-browser-publish
+dotnet tool restore
+dotnet build Glosify.slnx -c Release
+browserDatabase='Server=127.0.0.1,1433;Database=glosify-browser;User Id=sa;Password=...;Encrypt=True;TrustServerCertificate=True'
+ConnectionStrings__DefaultConnection="$browserDatabase" \
+dotnet ef database update --project Glosify.Api --configuration Release --no-build
+pwsh Glosify.BrowserTests/bin/Release/net10.0/playwright.ps1 install chromium
+dotnet publish Glosify.Api/Glosify.Api.csproj -c Release --no-build -o /tmp/glosify-browser-publish
 
 REQUIRE_BROWSER_TESTS=true \
 GLOSIFY_BROWSER_BASE_URL=http://localhost:5099 \
-GLOSIFY_BROWSER_RUN_TOKEN=replace-with-a-unique-local-token \
-ConnectionStrings__DefaultConnection='Server=127.0.0.1,1433;Database=glosify-browser;User Id=sa;Password=...;Encrypt=True;TrustServerCertificate=True' \
+GLOSIFY_BROWSER_RUN_TOKEN="$(node -p 'crypto.randomUUID()')" \
+ConnectionStrings__DefaultConnection="$browserDatabase" \
 OPENAI_SECRET_KEY=browser-testing-placeholder \
 Legal__ControllerName='Browser Test Operator' \
 Legal__ContactEmail=browser-tests@example.invalid \
@@ -232,15 +255,18 @@ bash scripts/run-browser-tests.sh /tmp/glosify-browser-publish
 
 Set `GLOSIFY_BROWSER_TRACE_DIRECTORY` to retain a Playwright trace for each
 application journey. The launcher validates the private browser-test handshake
-before any journey creates or changes data and always stops the published app.
+before any journey creates or changes data and stops both test processes on exit.
+Rebuild Next.js before using `npm start` with different origins. The normal
+HTTPS development command uses a separate build directory.
 
 Credential-gated direct OpenAI smoke tests can be enabled with
 `RUN_OPENAI_SMOKE_TESTS=true`; they read `OPENAI_SECRET_KEY` from the environment
 or the GlobeGlotter user-secret store.
 
-The workflow in `.github/workflows/master_glosify.yml` validates pull requests.
-A push to `master` applies the reviewed EF migration bundle and deploys Azure
-Web App `glosify-app`. See [the deployment runbook](docs/DEPLOYMENT.md).
+On this branch `.github/workflows/master_glosify.yml` validates pull requests
+and pushes to `master`. The Azure job requires a manual dispatch from `master`
+with `deploy` enabled. It publishes only the backend. A coordinated web release
+still needs to be planned. See [the deployment runbook](docs/DEPLOYMENT.md).
 
 ## Pull-request review
 

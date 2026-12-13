@@ -74,7 +74,7 @@ survives reloading and remains available regardless of how many cards were studi
 quizzes keep their existing behavior.
 
 `list_anki_collections` and `get_anki_collection` provide read-only, owned,
-paginated views (at most one collection per learning language). They do not invoke the synchronizing MVC read paths.
+paginated views (at most one collection per learning language). They do not invoke the synchronizing browser read paths.
 `add_anki_items` and `link_anki_quiz` return proposed changes; the existing runtime applies them immediately and journals them in the
 same transaction. No new HTTP endpoints are required. Learning history adds the
 `TrackQuizAttemptItems` migration described below.

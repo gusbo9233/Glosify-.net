@@ -53,7 +53,8 @@ jobs:
           node-version: 24.x
           cache: npm
           cache-dependency-path: |
-            Glosify/Frontend/package-lock.json
+            Glosify.Web/package-lock.json
+            Glosify.Web/engines/package-lock.json
             Glosify.ClientTests/package-lock.json
             Glosify.LiveSubtitles.Extension/package-lock.json
             Glosify.Translator.Extension/package-lock.json
@@ -71,18 +72,25 @@ jobs:
 
       - name: Install and check web frontend
         run: |
-          npm ci --prefix Glosify/Frontend
-          npm run lint --prefix Glosify/Frontend
-          npm run typecheck --prefix Glosify/Frontend
+          npm ci --prefix Glosify.Web
+          npm ci --prefix Glosify.Web/engines
+          npm run generate --prefix Glosify.Web
+          git diff --exit-code -- Glosify.Web/src/api/generated
+          npm run format:check --prefix Glosify.Web
+          npm run typecheck --prefix Glosify.Web
+          npm run lint --prefix Glosify.Web
+          npm test --prefix Glosify.Web
+          npm run lint --prefix Glosify.Web/engines
+          npm run typecheck --prefix Glosify.Web/engines
 
       - name: Build
         run: dotnet build Glosify.slnx --configuration Release --no-restore
 
       - name: Verify database migrations from empty SQL Server
         run: |
-          dotnet ef database update 20260827093000_PrepareClassroomRetirement --project Glosify/Glosify.csproj --configuration Release --no-build
-          dotnet ef database update --project Glosify/Glosify.csproj --configuration Release --no-build
-          dotnet ef migrations has-pending-model-changes --project Glosify/Glosify.csproj --configuration Release --no-build
+          dotnet ef database update 20260827093000_PrepareClassroomRetirement --project Glosify.Api/Glosify.Api.csproj --configuration Release --no-build
+          dotnet ef database update --project Glosify.Api/Glosify.Api.csproj --configuration Release --no-build
+          dotnet ef migrations has-pending-model-changes --project Glosify.Api/Glosify.Api.csproj --configuration Release --no-build
 
       - name: Test
         env:
@@ -163,15 +171,13 @@ jobs:
       - name: Test web frontend modules
         run: npm test --prefix Glosify.ClientTests
 
-      - name: Publish web application
-        run: |
-          dotnet publish Glosify/Glosify.csproj --configuration Release --no-build --output "${{ runner.temp }}/myapp"
-          node Glosify/Frontend/verify-publish.mjs "${{ runner.temp }}/myapp"
+      - name: Publish the API
+        run: dotnet publish Glosify.Api/Glosify.Api.csproj --configuration Release --no-build --output "${{ runner.temp }}/myapp"
 
       - name: Install Playwright Chromium
         run: pwsh Glosify.BrowserTests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
 
-      - name: Run browser journeys
+      - name: Build Next.js and run browser journeys against the published API
         env:
           REQUIRE_BROWSER_TESTS: "true"
           GLOSIFY_BROWSER_BASE_URL: http://localhost:5099
@@ -190,7 +196,7 @@ jobs:
       - name: Build EF migration bundle
         run: >-
           dotnet ef migrations bundle
-          --project Glosify/Glosify.csproj
+          --project Glosify.Api/Glosify.Api.csproj
           --configuration Release
           --no-build
           --target-runtime linux-x64
@@ -237,7 +243,9 @@ jobs:
             Glosify.Translator.Extension/test-results
 
   deploy:
-    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy))
+    # The split API cannot serve the public site by itself. Keep Azure rollout
+    # manual until the separate web origin has been configured.
+    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch' && inputs.deploy
     runs-on: ubuntu-latest
     needs: build
     concurrency:
@@ -352,7 +360,7 @@ jobs:
           [[ "$timeout" =~ ^[0-9]+$ && "$timeout" -le 600 ]] || exit 1
           sleep "$((timeout + 60))"
           for attempt in {1..72}; do
-            if dotnet app/Glosify.dll --credit-ledger-check drained; then exit 0; fi
+            if dotnet app/Glosify.Api.dll --credit-ledger-check drained; then exit 0; fi
             sleep 10
           done
           echo "::error::Billing did not drain. Migration has not started."
@@ -373,7 +381,7 @@ jobs:
       - name: Fingerprint preserved financial records
         env:
           ConnectionStrings__DefaultConnection: ${{ secrets.PRODUCTION_SQL_CONNECTION_STRING }}
-        run: dotnet app/Glosify.dll --credit-ledger-check fingerprint > "$RUNNER_TEMP/ledger-before.txt"
+        run: dotnet app/Glosify.Api.dll --credit-ledger-check fingerprint > "$RUNNER_TEMP/ledger-before.txt"
 
       - name: Apply reviewed migrations with workers stopped
         id: migration
@@ -388,7 +396,7 @@ jobs:
         env:
           ConnectionStrings__DefaultConnection: ${{ secrets.PRODUCTION_SQL_CONNECTION_STRING }}
         run: |
-          dotnet app/Glosify.dll --credit-ledger-check fingerprint > "$RUNNER_TEMP/ledger-after.txt"
+          dotnet app/Glosify.Api.dll --credit-ledger-check fingerprint > "$RUNNER_TEMP/ledger-after.txt"
           cmp "$RUNNER_TEMP/ledger-before.txt" "$RUNNER_TEMP/ledger-after.txt"
 
       - name: Deploy Azure Web App
@@ -482,7 +490,7 @@ jobs:
       - name: Verify real TTS and exact credit settlement before reopening
         env:
           ConnectionStrings__DefaultConnection: ${{ secrets.PRODUCTION_SQL_CONNECTION_STRING }}
-        run: python3 migration/verify-fractional-tts.py app/Glosify.dll
+        run: python3 migration/verify-fractional-tts.py app/Glosify.Api.dll
 
       - name: Reopen public ingress after successful verification
         run: |

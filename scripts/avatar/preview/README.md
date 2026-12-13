@@ -9,9 +9,12 @@ Prepare the pinned source assets with `scripts/avatar/prepare-human.py` as
 described in the parent README. The additional round-head target is pinned in
 `human-source.json`; existing source caches need that file as well.
 
-From the repository root:
+From the repository root with Node.js 24, build the shared web decoder
+before the viewer. The preview serves it from `Glosify.Web/public/js/avatar/`.
 
 ```sh
+npm ci --prefix Glosify.Web/engines
+npm run build --prefix scripts/avatar
 npm ci --prefix scripts/avatar
 mkdir -p output/likeness-avatar/models output/likeness-avatar/renders
 blender --background --factory-startup --python-exit-code 1 \
@@ -47,7 +50,7 @@ GG shield during breathing when reviewing changes. The result is an art
 directed character, not a face scan; the photo is not bundled or used as a texture.
 
 Anatomy, short02 hair, brows, eyes, and the source suit are MakeHuman CC0 assets,
-as documented in `Glosify/wwwroot/models/avatar/MAKEHUMAN-LICENSE.md`. The skin
+as documented in `Glosify.Api/wwwroot/models/avatar/MAKEHUMAN-LICENSE.md`. The skin
 painting, open-collar details, GG shield, and proportion changes are authored by
 the builder. Babylon.js and meshoptimizer use the repository's pinned versions;
 the viewer bundle retains linked third-party license notices.

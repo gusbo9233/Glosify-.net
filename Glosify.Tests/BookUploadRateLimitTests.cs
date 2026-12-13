@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Glosify.Extensions;
+using Glosify.Services.Payments;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.DependencyInjection;
@@ -106,14 +107,46 @@ public sealed class BookUploadRateLimitTests
     }
 
     [Fact]
-    public async Task EleventhCheckoutCreationWithinWindow_IsRejectedPerUser()
+    public async Task Checkout_counts_requests_per_signed_in_user_and_requires_antiforgery()
+    {
+        using var app = new AvatarFixture
+        {
+            Overrides = services => services.PostConfigure<StripeOptions>(options => options.Enabled = false)
+        };
+        const string url = "/api/web/payments/checkout?packageKey=test";
+        using var client = await app.Client("buyer");
+        using var missing = await client.PostAsync(url, null);
+        await missing.AssertProblemAsync(System.Net.HttpStatusCode.BadRequest);
+
+        // A verified request reaches the disabled checkout action. No Stripe call is made.
+        await app.Antiforgery(client);
+        for (var attempt = 2; attempt <= 10; attempt++)
+        {
+            using var accepted = await client.PostAsync(url, null);
+            await accepted.AssertProblemAsync(System.Net.HttpStatusCode.NotFound);
+        }
+        using var rejected = await client.PostAsync(url, null);
+        Assert.Equal(System.Net.HttpStatusCode.TooManyRequests, rejected.StatusCode);
+        Assert.NotNull(rejected.Headers.RetryAfter);
+
+        using var other = await app.Client("other-buyer");
+        await app.Antiforgery(other);
+        using var available = await other.PostAsync(url, null);
+        await available.AssertProblemAsync(System.Net.HttpStatusCode.NotFound);
+    }
+
+    [Theory]
+    [InlineData("/api/web/payments/checkout")]
+    [InlineData("/Payments/CreateCheckoutSession")]
+    [InlineData("/api/web/Payments/Checkout/")]
+    public async Task EleventhCheckoutCreationWithinWindow_IsRejectedPerUser(string path)
     {
         using var services = new ServiceCollection()
             .AddLogging()
             .AddGlosifyRateLimiting()
             .BuildServiceProvider();
         var limiter = services.GetRequiredService<IOptions<RateLimiterOptions>>().Value.GlobalLimiter!;
-        var context = CreateContext("/Payments/CreateCheckoutSession", "user-1");
+        var context = CreateContext(path, "user-1");
 
         for (var attempt = 0; attempt < 10; attempt++)
         {
@@ -121,11 +154,11 @@ public sealed class BookUploadRateLimitTests
             Assert.True(lease.IsAcquired);
         }
 
-        using var rejected = await limiter.AcquireAsync(context, 1);
+        using var rejected = await limiter.AcquireAsync(CreateContext("/api/web/payments/checkout", "user-1"), 1);
         Assert.False(rejected.IsAcquired);
 
         using var anotherUser = await limiter.AcquireAsync(
-            CreateContext("/Payments/CreateCheckoutSession", "user-2"),
+            CreateContext(path, "user-2"),
             1);
         Assert.True(anotherUser.IsAcquired);
     }

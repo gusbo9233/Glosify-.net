@@ -78,7 +78,7 @@ async function handleMessage(message, sender) {
       await startOverlay();
       return publicState();
     case "popup:open-saved":
-      await chrome.tabs.create({ url: new URL("/Translations", CONFIG.glosifyBaseUrl).toString() });
+      await chrome.tabs.create({ url: new URL("/translations", CONFIG.glosifyWebUrl ?? CONFIG.glosifyBaseUrl).toString() });
       return publicState();
     case "overlay:settings":
       await saveSettings(message.settings);

@@ -1,0 +1,384 @@
+.config-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(270px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.config-grid fieldset {
+  min-width: 0;
+}
+.config-grid legend {
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 1.04rem;
+}
+.config-grid .toggle,
+.config-grid aside > .btn {
+  width: 100%;
+}
+.config-grid .toggle > * {
+  flex-grow: 1;
+  padding-block: 12px;
+}
+.key-values > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  gap: 14px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.key-values > div:last-child {
+  border-bottom: none;
+}
+.key-values dt {
+  color: var(--sub);
+}
+.key-values dd {
+  font-weight: 550;
+  text-align: end;
+}
+.check-list {
+  max-height: min(480px, 42vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.check-list label {
+  border-bottom: 1px solid var(--border);
+  padding: 12px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.check-list label:hover {
+  background: var(--bg);
+}
+.check-list label:has(input:checked) {
+  background: var(--tint);
+}
+.practice {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.practice nav .text-link {
+  overflow-wrap: anywhere;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  appearance: none;
+  background: var(--border);
+  accent-color: var(--teal);
+}
+progress::-webkit-progress-bar {
+  background: var(--border);
+}
+progress::-webkit-progress-value {
+  background: var(--teal);
+  transition: width 0.25s ease;
+  border-radius: 8px;
+}
+progress::-moz-progress-bar {
+  background: var(--teal);
+}
+.exercise.panel,
+.results.panel {
+  padding: clamp(28px, 5vw, 68px) clamp(20px, 4.6vw, 58px);
+  gap: 26px;
+  align-items: center;
+  text-align: center;
+  min-height: 390px;
+  justify-content: center;
+  touch-action: pan-y pinch-zoom;
+}
+.exercise > * {
+  max-width: 100%;
+}
+.exercise .prompt {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 14px;
+}
+.card-term {
+  min-width: 0;
+  max-width: 100%;
+}
+.card-term :is(h1, h2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.card-term .icon-btn {
+  flex: none;
+}
+.exercise h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+}
+.exercise .answer {
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+  width: 100%;
+}
+.exercise h2 {
+  color: var(--teal-dark);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  margin-block: 8px;
+}
+.exercise .example {
+  margin: 18px 0 4px;
+  line-height: 1.65;
+}
+.exercise .btn.large,
+.results .btn {
+  min-width: min(100%, 165px);
+}
+.exercise form {
+  width: min(100%, 510px);
+  align-items: center;
+}
+.exercise .field {
+  width: 100%;
+  color: var(--sub);
+  font-weight: 500;
+  gap: 12px;
+}
+.exercise input[type='text'] {
+  text-align: center;
+  font-size: 1.3rem !important;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 16px;
+}
+.exercise kbd {
+  font-family: inherit;
+  font-size: 0.72rem;
+  border: 1px solid currentColor;
+  opacity: 0.85;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.success-text {
+  color: var(--teal);
+}
+.exercise .success-text,
+.exercise .destructive {
+  padding: 12px 22px;
+  background: var(--tint);
+  border-radius: 11px;
+  overflow-wrap: anywhere;
+}
+.exercise .destructive,
+.tag.missed {
+  background: var(--rose);
+  color: var(--red);
+}
+.score {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 5px solid var(--teal);
+  color: var(--teal-dark);
+  font-size: 1.9rem;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.keyboard {
+  width: 100%;
+}
+.keyboard > div {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 4px 0;
+}
+.keyboard button {
+  background: var(--subtle);
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  border-radius: 6px;
+}
+.keyboard button:hover {
+  background: var(--tint);
+}
+@media (min-width: 1021px) {
+  .config-grid aside {
+    position: sticky;
+    top: 24px;
+  }
+}
+@media (max-width: 1020px) {
+  .config-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 550px) {
+  .exercise.panel {
+    padding-inline: 13px;
+  }
+  .exercise .btn.large {
+    min-width: 0;
+    padding-inline: 15px;
+    gap: 7px;
+    font-size: 0.92rem;
+  }
+  .exercise kbd:not([aria-hidden]) {
+    display: none;
+  }
+  .practice .notice {
+    font-size: 0.84rem;
+    padding: 10px;
+  }
+  .config-grid .toggle {
+    flex-wrap: wrap;
+  }
+  .practice .row .btn {
+    flex: 1;
+  }
+  .practice.stack.spacious {
+    gap: 15px;
+  }
+  .config-grid .toggle > * {
+    padding: 10px 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .keyboard > div {
+    gap: 2px;
+  }
+}
+.anki-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+.anki-grid .exercise {
+  padding-inline: clamp(16px, 2.4vw, 36px);
+}
+.anki-today {
+  font-size: 0.875rem;
+  justify-content: center;
+  gap: 20px;
+}
+.membership.panel {
+  gap: 12px;
+  padding: 20px;
+}
+.membership .btn.primary {
+  width: 100%;
+}
+.membership a {
+  overflow-wrap: anywhere;
+}
+.membership .check-list {
+  max-height: 400px;
+}
+.membership .check-list h3 {
+  margin: 6px 0;
+}
+.grades {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  gap: 10px;
+}
+.grades .btn {
+  width: 100%;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 3px;
+}
+.grades .btn:first-child {
+  color: var(--red);
+}
+.grades .btn:nth-child(2) {
+  color: var(--amber);
+}
+.grades .btn:nth-child(n + 3) {
+  color: var(--teal-dark);
+}
+.grades .btn small {
+  color: var(--sub);
+}
+.stats summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 550;
+}
+.stats[open] summary {
+  margin-bottom: 20px;
+}
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 95px;
+}
+.chart > div {
+  flex: 1;
+  background: var(--teal);
+  border-radius: 4px 4px 0 0;
+  position: relative;
+}
+.chart > div:is(:hover, :focus-visible)::after {
+  position: absolute;
+  content: attr(data-label);
+  background: var(--text);
+  color: var(--bg);
+  z-index: 2;
+  border-radius: 4px;
+  font-size: 0.81rem;
+  white-space: nowrap;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 9px;
+}
+.membership[hidden] {
+  display: none;
+}
+@media (max-width: 1090px) {
+  .anki-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .anki-grid .membership {
+    grid-row: 1;
+    gap: 12px;
+  }
+  .anki-grid .membership h2 {
+    font-size: 1.15rem;
+  }
+  .anki-grid .membership .check-list {
+    max-height: 215px;
+  }
+  .anki-grid .membership .check-list h3 {
+    margin: 4px 0;
+  }
+}
+@media (max-width: 580px) {
+  .grades {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .anki-today {
+    gap: 12px;
+  }
+  .chart {
+    gap: 2px;
+  }
+}

@@ -18,7 +18,7 @@ timeout expires. Paid requests are not retried for transient failures.
 
 ## Development
 
-1. Run GlobeGlotter at `https://localhost:7032`.
+1. Run `./scripts/dev-local.sh` from the repository root. The extension uses `https://localhost:7032` for sign-in and translation and opens saved history at `https://localhost:3000/translations`.
 2. Run `npm install` and `npm run build:dev` in this directory.
 3. Open `chrome://extensions`, enable Developer mode, and load `artifacts/development` unpacked.
 4. The pinned development callback `https://gogoghheeaelbddlgiehjdpmnnpnpjfk.chromiumapp.org/glosify` is already present in the HTTPS launch profile's `ExtensionAuth:AllowedRedirectUris` list.

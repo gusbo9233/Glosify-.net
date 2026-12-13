@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html data-theme="@(Context.Request.Cookies["gg-theme"] == "dark" ? "dark" : "light")" lang="@CultureInfo.CurrentUICulture.Name" dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")" data-display-culture="@CultureInfo.CurrentUICulture.Name">
+<head>
+    <link rel="icon" type="image/png" sizes="32x32" href="~/images/favicon-32x32.png" asp-append-version="true" />
+    <link rel="icon" type="image/png" sizes="16x16" href="~/images/favicon-16x16.png" asp-append-version="true" />
+    <link rel="shortcut icon" type="image/x-icon" href="~/favicon.ico" asp-append-version="true" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>@ViewData["Title"] - GlobeGlotter</title>
+    <meta name="description" content="@(ViewData["Description"] as string ?? Text["Layout.AuthMetaDescription"])" />
+    <link rel="stylesheet" href="~/auth.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body class="auth-body">
+    @RenderBody()
+
+    <div class="auth-display-language">
+        @await Html.PartialAsync("_DisplayLanguageSelector")
+    </div>
+
+    <script src="~/auth.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

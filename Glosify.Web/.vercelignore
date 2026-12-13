@@ -1,0 +1,10 @@
+.env*
+.next/
+**/node_modules/
+certificates/
+obj/
+out/
+next-env.d.ts
+*.tsbuildinfo
+public/js/
+public/css/

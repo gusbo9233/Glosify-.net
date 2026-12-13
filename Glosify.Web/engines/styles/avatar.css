@@ -1,0 +1,162 @@
+.avatar-page{width:100%;max-width:1800px;margin:0 auto;padding:24px 8px 36px;color:#243b3c}.avatar-workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(285px,1fr);gap:24px;align-items:stretch}.avatar-stage{position:relative;min-height:640px;overflow:hidden;background:#dce8e4;border-radius:18px;isolation:isolate}.avatar-stage canvas{width:100%;height:100%;position:absolute;inset:0;display:block;outline:none;touch-action:pan-y}.avatar-stage-top{position:absolute;left:26px;right:26px;top:24px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;pointer-events:none}.avatar-name{font-family:Georgia,serif;font-size:26px}.avatar-name small{display:block;font-family:inherit;font-size:12px;color:#57716e;margin-top:3px}.avatar-stage-top>span:last-child{font-size:10px;background:#ffffffab;backdrop-filter:blur(12px);border-radius:20px;padding:8px 12px;letter-spacing:.03em}.avatar-stage-message{position:absolute;inset:40% 20px auto;text-align:center;color:#56726d;font-size:13px;pointer-events:none}.avatar-caption{position:absolute;bottom:120px;left:28px;right:28px;text-align:center;font-size:15px;line-height:1.6;max-height:135px;overflow:auto;padding:14px 18px;background:#f7faf6ed;border-radius:12px;box-shadow:0 5px 24px #2446320b}.avatar-settings{padding:23px 26px;background:#fff;border:1px solid #e1e8e5;border-radius:18px;display:flex;flex-direction:column}.avatar-settings-heading{display:flex;gap:12px;align-items:center;margin-bottom:24px}.avatar-step{font-size:11px;color:#809b8d}.avatar-settings h2{font-size:16px;font-weight:600;margin:0}.avatar-settings>label,.avatar-mode legend{font-size:11px;font-weight:600;margin:0 0 8px;color:#385452}.avatar-settings select{width:100%;padding:11px 12px;border:1px solid #dce5df;border-radius:7px;background:#fafcf9;font:inherit;font-size:12px;color:#284944}.avatar-settings select:disabled{opacity:.65}.avatar-help{font-size:10px;line-height:1.65;color:#74827c;margin:9px 0 20px}.avatar-mode{border:0;padding:0;margin:22px 0}.avatar-mode label{display:flex;gap:10px;align-items:center;border:1px solid #e1e8e3;border-radius:7px;padding:10px 12px;margin-top:7px;cursor:pointer}.avatar-mode label:has(input:checked){border-color:#789d88;background:#f0f6ef}.avatar-mode input{accent-color:#335f49}.avatar-mode span{font-size:12px}.avatar-mode small{display:block;color:#74827c;font-size:10px;margin-top:3px}.avatar-notice{font-size:11px;line-height:1.5;color:#9c4133;margin:8px 0 0}.avatar-notice:empty{display:none}.avatar-footer{display:flex;justify-content:space-between;gap:20px;font-size:10px;color:#7c8d81;margin-top:15px}.avatar-footer p{margin:0}.avatar-footer details{text-align:right;max-width:320px}.avatar-footer summary{cursor:pointer}.avatar-transcript{margin-top:22px;font-size:12px;color:#567163}.avatar-transcript ol{list-style:none;padding:15px 0;max-height:260px;overflow:auto}.avatar-transcript li{margin:0 0 12px;line-height:1.6}.avatar-transcript strong{display:inline-block;min-width:50px}.avatar-page :focus-visible{outline:3px solid #79a38d;outline-offset:4px}.avatar-caption[data-speaker=user]{font-style:italic}@media(max-width:1050px){.avatar-workspace{grid-template-columns:minmax(0,1.4fr) minmax(265px,1fr);gap:16px}.avatar-settings{padding:20px}}@media(max-width:720px){.avatar-page{padding:8px 0 25px}.avatar-workspace{grid-template-columns:1fr}.avatar-stage{min-height:510px}.avatar-settings{padding:22px}.avatar-stage-top{left:20px;right:20px}.avatar-caption{left:18px;right:18px}.avatar-footer{font-size:9px}}
+
+.avatar-footer,.avatar-transcript{color:#9fb3aa}
+
+/* Dark academia library portrait, with independent contrast for the controls. */
+.avatar-stage{background:#211f19 url('/images/avatar/library.jpg?v=academia-1') center center/cover no-repeat;min-height:660px}
+.avatar-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#12140f40,transparent 25%,transparent 55%,#11160ed9);z-index:-1}
+.avatar-stage canvas{z-index:-1}
+.avatar-stage-top{color:#fff;text-shadow:0 1px 12px #182c23a0}
+.avatar-name small{color:#fffdf2;font-family:system-ui,sans-serif;font-size:10px;letter-spacing:.04em}
+.avatar-stage-top>span:last-child{color:#304236;text-shadow:none;background:#fffdf0e8}
+.avatar-caption{background:#fffcf2f0;backdrop-filter:blur(12px);color:#304236;box-shadow:0 8px 28px #17251d12}
+
+.avatar-stage-message{color:#fff;background:#263e30b8;border-radius:12px;padding:12px;backdrop-filter:blur(8px)}
+.avatar-voice{margin-top:-12px;margin-bottom:0}
+@media(max-width:720px){.avatar-stage{min-height:540px}}
+
+/* Use the app's midnight surfaces and green accent for the settings drawer. */
+.avatar-workspace{--settings-width:clamp(300px,25%,360px);position:relative;grid-template-columns:minmax(0,1fr) var(--settings-width);gap:20px}
+.avatar-workspace.settings-closed{grid-template-columns:minmax(0,1fr);gap:0}
+.avatar-caption[hidden],.avatar-settings[hidden]{display:none}
+.avatar-settings{background:var(--surface,#112036);border-color:var(--outline-variant,#3d4a3d);color:var(--on-surface,#d6e3ff);padding:28px;color-scheme:dark;box-shadow:inset 0 1px 0 #ffffff06}
+.avatar-settings-heading{display:block;margin-bottom:26px}
+.avatar-step{display:block;font-size:9px;letter-spacing:.15em;font-weight:600;color:var(--secondary,#99d59d);margin-bottom:9px}
+.avatar-settings h2{font-family:var(--font-serif,Georgia,serif);font-size:25px;font-weight:400;letter-spacing:-.025em;line-height:1.2}
+.avatar-settings>label,.avatar-mode legend{font-size:12px;color:var(--on-surface,#d6e3ff)}
+.avatar-settings select{min-height:44px;background:var(--surface-low,#0d1c32);border-color:var(--outline-variant,#3d4a3d);color:var(--on-surface,#d6e3ff);font-size:13px;border-radius:9px}
+.avatar-settings .avatar-help{font-size:11px;color:var(--on-surface-variant,#bccbb9);margin-bottom:18px}
+.avatar-settings .avatar-voice{margin-bottom:0}
+.avatar-mode{margin:22px 0}
+.avatar-mode label{border-color:var(--outline-variant,#3d4a3d);background:var(--surface-low,#0d1c32);border-radius:9px;padding:12px;transition:background .15s,border-color .15s}
+.avatar-mode label:hover{border-color:var(--secondary,#99d59d)}
+.avatar-mode label:has(input:checked){border-color:var(--secondary,#99d59d);background:#99d59d12}
+.avatar-mode input{accent-color:var(--primary,#53e076)}
+.avatar-mode span{font-size:13px}.avatar-mode small{font-size:11px;color:var(--on-surface-variant,#bccbb9)}
+
+.avatar-notice{color:var(--error,#ffb4ab)}
+
+.avatar-settings{scroll-margin-top:80px}
+.avatar-settings:not([hidden]){animation:avatar-settings-enter .2s ease-out}
+@keyframes avatar-settings-enter{from{opacity:0}to{opacity:1}}
+@media(max-width:1100px){
+    .avatar-workspace{--settings-width:min(340px,calc(100% - 48px));grid-template-columns:minmax(0,1fr);gap:0}
+    .avatar-settings{position:absolute;z-index:2;inset:0 0 0 auto;width:var(--settings-width);overflow-y:auto;overscroll-behavior:contain;padding:24px 20px;box-shadow:-12px 0 28px #010e2440}
+    [dir="rtl"] .avatar-settings{inset:0 auto 0 0}
+    .avatar-settings h2{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){.avatar-settings{scroll-margin-top:80px}
+.avatar-settings:not([hidden]){animation:none}}
+
+/* Size the desktop stage from the viewport, never from the settings drawer, so closing
+   either sidebar only widens the room and the portrait keeps its scale. The drawer
+   matches the stage height and scrolls on its own. */
+@media(min-width:1100px){
+    .avatar-workspace{--stage-height:clamp(620px,calc(100dvh - 205px),980px);align-items:start}
+    .avatar-stage{height:var(--stage-height);min-height:0}
+    .avatar-settings{height:var(--stage-height);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
+}
+.avatar-caption{max-width:48rem;margin-inline:auto}
+
+
+/* One hold-to-record control; a larger target for touch screens. */
+.avatar-controls{position:absolute;bottom:26px;left:20px;right:20px;display:flex;justify-content:center}
+.avatar-controls button{display:grid;place-items:center;width:60px;height:60px;padding:0;border:1px solid #bde8d155;border-radius:50%;background:#254c47;color:#fff;box-shadow:0 4px 20px #071c2440;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background .15s,box-shadow .15s,transform .15s}
+.avatar-controls button[aria-pressed=false]:hover:not(:disabled){background:#32665d}
+.avatar-controls button[aria-pressed=true]{background:#b83e42;border-color:#ffc1c4;box-shadow:0 0 0 7px #f1777933,0 4px 20px #071c2440;transform:scale(1.04)}
+.avatar-controls button:disabled{opacity:.55;cursor:default}
+.avatar-controls svg{pointer-events:none}
+@media(max-width:720px){.avatar-controls{bottom:24px}.avatar-controls button{width:72px;height:72px}.avatar-controls svg{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.avatar-controls button{transition:none}}
+
+/* A floating chat stays inside the stage and clear of the voice controls. */
+.avatar-dialogue{position:absolute;z-index:1;top:96px;right:24px;width:320px;height:390px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;border:1px solid #eee8d61f;border-radius:16px;background:rgb(20 25 23 / 92%);color:#eeeade;box-shadow:0 12px 32px #09100c40;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;text-align:start;color-scheme:dark}
+.avatar-dialogue[hidden],.avatar-dialogue [hidden]{display:none}
+.avatar-chat-header{display:flex;align-items:center;flex:none;border-bottom:1px solid #eee8d614;padding:4px 8px 4px 14px}
+.avatar-chat-header button,.avatar-chat-footer button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;border-radius:8px;min-height:40px}
+.avatar-chat-header button:hover,.avatar-chat-footer button:hover{background:#ffffff0a}
+#avatar-chat-move{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0;text-align:start;font-size:13px;font-weight:600;cursor:grab;touch-action:none;user-select:none}
+#avatar-chat-move:active{cursor:grabbing}
+#avatar-chat-move .avatar-chat-title{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#avatar-chat-clear{flex-shrink:0;display:grid;place-items:center;width:40px;margin-left:4px;color:#a3b2a6}
+.avatar-chat-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px;overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:#778379 transparent}
+.avatar-chat-empty{margin:16px 0;color:#a8b5aa;font-size:14px;text-align:center}
+.avatar-chat-messages{list-style:none;padding:0;margin:0}
+.avatar-chat-messages li,.avatar-chat-current{padding:12px 14px;margin:0 18px 12px 0;border-radius:4px 12px 12px;background:#ffffff07}
+.avatar-chat-messages li[data-speaker=user],.avatar-chat-current[data-speaker=user]{margin-left:18px;margin-right:0;background:#8eae931a;border-radius:12px 4px 12px 12px}
+.avatar-chat-messages strong,.avatar-chat-speaker{display:block;font-size:11px;font-weight:600;color:#a7c4ae;margin-bottom:5px}
+.avatar-dialogue .avatar-caption{position:static;padding:0;margin:0;max-height:none;background:none;color:#eeeade;box-shadow:none;backdrop-filter:none;overflow:visible;font-size:16px;font-weight:400;font-style:normal;line-height:1.6;text-align:start;text-wrap:pretty}
+.avatar-translation{font-size:13px;line-height:1.6;color:#b9c2b9;margin:10px 0 0;text-wrap:pretty}
+.avatar-suggestion{border-top:1px solid #eee8d61f;margin-top:14px;padding-top:12px}
+.avatar-suggestion-label{display:block;font-size:11px;font-weight:500;color:#a7c4ae;margin-bottom:6px}
+.avatar-suggestion p{margin:6px 0 0;text-wrap:pretty}
+.avatar-chat-footer{display:flex;justify-content:flex-end;align-items:center;flex:none;padding-left:16px;border-top:1px solid #eee8d60d;color:#9bad9e;font-size:10px}
+#avatar-chat-resize{display:grid;place-items:center;width:44px;min-height:32px;cursor:nwse-resize;touch-action:none;user-select:none}
+.avatar-learning-help{margin-top:0;margin-bottom:0}
+.avatar-learning-help .avatar-help{margin:8px 0 0}
+
+.avatar-controls #avatar-hands-free{width:auto;min-height:56px;height:auto;border-radius:28px;padding:16px 24px;font:inherit;font-weight:600;touch-action:manipulation}
+.avatar-controls #avatar-hands-free[aria-pressed=true]{background:linear-gradient(#ad626033,#ad626033),#254c47;border-color:#bd8b7c66;color:#edc9c0;box-shadow:0 4px 20px #071c2430;transform:none}
+.avatar-controls #avatar-hands-free[aria-pressed=true]:hover:not(:disabled){background:linear-gradient(#ad62604d,#ad62604d),#254c47;border-color:#bd8b7c99}
+.avatar-controls button[hidden]{display:none}
+
+.avatar-chat-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .65rem .85rem; border-top: 1px solid rgba(255,255,255,.15); }
+.avatar-chat-actions button, .avatar-chat-actions a { font: inherit; font-size: .78rem; padding: .35rem .55rem; border: 1px solid currentColor; border-radius: .4rem; background: transparent; color: inherit; }
+.avatar-chat-actions button:disabled { opacity: .45; }
+.avatar-chat-actions [role="status"] { flex-basis: 100%; font-size: .75rem; }
+.avatar-autosave { display: flex; align-items: center; gap: .5rem; }
+
+.avatar-unsaved-dialog { max-width: min(30rem, calc(100vw - 2rem)); border: 1px solid var(--border-color, #ccc); border-radius: 1rem; padding: 1.5rem; color: var(--text-color, #222); background: var(--surface-color, #fff); }
+.avatar-unsaved-dialog::backdrop { background: rgb(0 0 0 / .4); }
+.avatar-unsaved-dialog .avatar-chat-actions { margin-top: 1rem; }
+
+.avatar-dialogue.is-minimized{top:auto;bottom:12px;height:50px}
+.avatar-dialogue.is-minimized .avatar-chat-body,.avatar-dialogue.is-minimized .avatar-chat-footer,.avatar-dialogue.is-minimized #avatar-chat-clear{display:none}
+.avatar-dialogue.is-minimized .avatar-chat-header{border-bottom:0}
+#avatar-chat-toggle{flex-shrink:0;width:40px;font-size:22px}
+.avatar-stage:has(.avatar-dialogue.is-minimized) .avatar-controls{bottom:80px}
+
+.avatar-dialogue.is-minimized,.avatar-dialogue.is-minimized #avatar-chat-move{cursor:pointer;touch-action:manipulation}
+.avatar-chat-unread{font-size:10px;line-height:1.2;color:#bdeec4;margin-left:8px}
+.avatar-save-error{padding:12px 16px;border:1px solid var(--error,#ffb4ab);border-radius:9px;color:var(--error,#ffb4ab);font-size:13px}
+
+
+
+/* Adaptive quality removes compositing effects before reducing avatar resolution. */
+.avatar-stage:has(canvas[data-background-quality="reduced"]) .avatar-dialogue,
+.avatar-stage:has(canvas[data-background-quality="reduced"]) .avatar-stage-message,
+.avatar-stage:has(canvas[data-background-quality="reduced"]) .avatar-stage-top>span:last-child{
+    backdrop-filter:none;-webkit-backdrop-filter:none
+}
+.avatar-stage:has(canvas[data-background-quality="reduced"]) .avatar-dialogue{background:#141917}
+.avatar-stage:has(canvas[data-background-quality="reduced"]) .avatar-stage-message{background:#263e30}
+
+.avatar-settings textarea{width:100%;box-sizing:border-box;min-height:88px;resize:vertical;padding:11px 12px;border:1px solid var(--outline-variant,#3d4a3d);border-radius:7px;background:var(--surface-container-low,#0d1b30);color:var(--on-surface,#d6e3ff);font:inherit;font-size:13px;line-height:1.5}
+.avatar-settings textarea::placeholder{color:var(--on-surface-var,#bccbb9);opacity:.7}
+
+/* The stage has its own contrast. Settings use the same surfaces as the workspace. */
+.canvas:has(.avatar-page){max-width:1700px;padding:12px clamp(10px,2.4vw,36px)}
+.avatar-page{
+ --outline-variant:var(--border);--on-surface:var(--text);--surface-low:var(--subtle);
+ --surface-container-high:var(--subtle);--surface-container-highest:var(--tint);
+ --on-surface-variant:var(--sub);--on-surface-var:var(--sub);--secondary:var(--teal);--primary:var(--teal);
+ --error:var(--red);--border-color:var(--border);
+ color:var(--text);padding:4px 0 10px
+}
+.avatar-page .avatar-settings{color-scheme:inherit;background:var(--surface);color:var(--text)}
+.avatar-settings .avatar-step{font-size:.76rem;letter-spacing:0}
+.avatar-settings-heading h2{font:600 1.36rem/1.26 var(--font-geist-sans),sans-serif}
+.avatar-page .avatar-settings :is(.avatar-help,.avatar-mode small),.avatar-page .avatar-footer{font-size:.8rem;color:var(--sub)}
+.avatar-page .avatar-settings :is(label,legend,select,textarea),.avatar-page .avatar-mode span{font-size:.895rem}
+.avatar-page .avatar-settings .avatar-mode input{min-width:16px}
+.avatar-page .avatar-chat-actions :is(a,button),.avatar-page #avatar-new-conversation{color:var(--teal-dark);background:var(--tint);border-radius:10px;padding:9px 13px;font-size:.85rem;font-weight:550}
+.avatar-unsaved-dialog{margin:auto;background:var(--surface);color:var(--text)}
+.avatar-settings-heading{margin-bottom:20px}
+.avatar-footer a{text-decoration:underline}
+ .speaking-heading{padding-bottom:14px}
+.speaking-heading h1{font-size:1.55rem}
+.speaking-heading .btn[aria-expanded=true]{background:var(--tint);color:var(--teal-dark)}
+@media(max-width:1100px){
+  .speaking-heading{position:sticky;top:0;background:var(--bg);z-index:4;padding:8px 0}
+  .avatar-page .avatar-stage{min-height:clamp(470px,calc(100dvh - 198px),740px)}
+}

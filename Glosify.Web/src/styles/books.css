@@ -1,0 +1,409 @@
+.book-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(224px, 100%), 1fr));
+  gap: 18px;
+}
+.book-upload .grow {
+  margin-inline: 16px;
+  flex-basis: 185px;
+}
+.book-tile.panel {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+.book-tile a {
+  display: block;
+  padding: 18px;
+  min-height: 100%;
+}
+.book-tile a:focus-visible {
+  outline-offset: -4px;
+}
+.book-tile a:hover h3 {
+  color: var(--teal);
+}
+.book-thumb {
+  background: var(--subtle);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: -18px -18px 16px;
+  padding: 24px;
+}
+.book-thumb > div {
+  background: white;
+  color: var(--teal);
+  width: 114px;
+  aspect-ratio: 1/1.4;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 6px 12px #24261619,
+    0 1px 5px #24261616;
+  transition: transform 0.2s;
+}
+.book-tile a:hover .book-thumb > div {
+  transform: translateY(-3px);
+}
+.book-thumb canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+.book-thumb canvas.is-rendered {
+  opacity: 1;
+}
+.delete-book {
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 10px;
+}
+.delete-book:hover {
+  color: var(--red);
+}
+.canvas:has(> .reader) {
+  padding: 12px clamp(12px, 2.4vw, 36px) 0;
+  max-width: 1800px;
+}
+.workspace:has(.reader) .coach-button {
+  display: none;
+}
+.reader {
+  height: calc(100dvh - 86px);
+  min-height: 476px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+.reader h1 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1.24rem;
+  text-align: start;
+}
+.reader header .reader-quiz {
+  max-width: 24%;
+}
+.reader-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  box-shadow: var(--shadow);
+}
+.reader-bar [role='group'],
+.reader-tabs {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  font-size: 0.86rem;
+  max-width: 100%;
+}
+.reader-bar select.compact {
+  font-size: 0.875rem;
+  max-width: 150px;
+}
+.reader-bar button,
+.reader-tabs button {
+  font-weight: 550;
+  padding: 8px 10px;
+  min-height: 38px;
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  border-radius: 9px;
+}
+.reader-bar button svg {
+  width: 18px;
+  height: 18px;
+}
+.reader-bar button:hover:not(:disabled),
+.reader-tabs button:hover {
+  background: var(--subtle);
+}
+.reader-bar button.is-active,
+.reader-tabs button.is-active {
+  background: var(--tint);
+  color: var(--teal-dark);
+}
+.reader-bar button[data-translation-state='error'],
+.reader .is-error {
+  color: var(--red);
+}
+.reader-tabs {
+  display: none;
+}
+.reader-workspace {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.reader-workspace.is-split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.original-pane,
+.translated-page {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 14px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  padding: 22px;
+}
+.pdf-page {
+  position: relative;
+  margin-inline: auto;
+  box-shadow: 0 2px 8px #2c302a16;
+  background: white;
+}
+.pdf-page canvas {
+  max-width: none;
+  display: block;
+}
+.translated-page {
+  background: var(--surface);
+  line-height: 1.85;
+}
+.translated-page > header {
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.translated-page > header small {
+  display: block;
+}
+.reader-translation-paragraph {
+  margin-bottom: 1.1em;
+}
+.reader-translation-segment {
+  cursor: pointer;
+  border-radius: 4px;
+  padding-block: 2px;
+}
+.reader-translation-segment:is(:hover, .is-linked) {
+  background: var(--tint);
+}
+.reader-translation-segment.is-reading {
+  background: var(--honey);
+}
+.reader-popover,
+.reader-status {
+  z-index: 23;
+  background: var(--elevated);
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-size: 0.94rem;
+  box-shadow: 0 3px 24px #121f1d24;
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+  max-height: 45vh;
+  overflow: auto;
+}
+.reader-popover {
+  position: fixed;
+  width: max-content;
+  max-width: min(420px, 90vw);
+  pointer-events: none;
+}
+.reader-status {
+  position: absolute;
+  bottom: 72px;
+  max-width: 92%;
+  align-self: center;
+}
+.reader footer {
+  height: 58px;
+  position: relative;
+  flex-shrink: 0;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 10px;
+}
+.reader footer small {
+  position: absolute;
+  inset-inline-start: 6px;
+  max-width: 32%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+@media (max-width: 980px) {
+  .reader-bar {
+    justify-content: center;
+  }
+  .reader-bar button span:not(.tag) {
+    display: none;
+  }
+  .reader-bar button {
+    padding: 7px;
+  }
+}
+@media (max-width: 760px) {
+  .reader-workspace.is-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reader-workspace.is-split.mobile-show-translation .original-pane,
+  .reader-workspace.is-split.mobile-show-original .translated-page {
+    display: none;
+  }
+  .reader-tabs {
+    display: flex;
+    align-self: center;
+  }
+  .reader {
+    gap: 7px;
+  }
+  .reader h1 {
+    font-size: 1.05rem;
+  }
+  .reader footer small,
+  .reader > header .btn span {
+    display: none;
+  }
+  .reader > header .btn {
+    padding-inline: 10px;
+  }
+  .reader-bar {
+    padding: 4px 6px;
+    gap: 2px;
+  }
+  .reader-bar [role='group'] {
+    justify-content: center;
+    flex: 1 1 286px;
+  }
+  .reader-bar select.compact {
+    max-width: 44%;
+  }
+  .book-upload .grow {
+    margin-inline: 0;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 520px) {
+  .canvas:has(> .reader) {
+    padding: 7px 8px 0;
+  }
+  .reader {
+    height: calc(100dvh - 67px);
+  }
+  .reader-bar button {
+    padding: 5px 7px;
+    font-size: 0.8rem;
+  }
+  .reader-bar [role='group'] {
+    gap: 0;
+    justify-content: space-evenly;
+  }
+  .reader-bar .tag {
+    font-size: 0.72rem;
+  }
+}
+
+.reader-highlight-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reader-highlight-fragment {
+  position: absolute;
+  border-radius: 2px;
+}
+
+.reader-highlight-fragment.is-selection {
+  background: color-mix(in srgb, #0f766e 24%, transparent);
+}
+
+.reader-highlight-fragment.is-linked {
+  background: color-mix(in srgb, #0f766e 16%, transparent);
+}
+
+.reader-highlight-fragment.is-hover {
+  background: color-mix(in srgb, #0f766e 12%, transparent);
+}
+
+.reader-highlight-fragment.is-speech {
+  border: 1px solid color-mix(in srgb, #0f766e 62%, transparent);
+  background: color-mix(in srgb, #0f766e 28%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, #0f766e 10%, transparent);
+}
+
+.textLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+}
+
+.textLayer :is(span, br) {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+}
+
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+}
+
+.textLayer span.markedContent {
+  top: 0;
+  height: 0;
+}
+
+.textLayer span[role='img'] {
+  user-select: none;
+  cursor: default;
+}
+
+.textLayer ::selection {
+  background: transparent;
+  color: transparent;
+}
+
+.textLayer span.is-linked-source {
+  background: transparent;
+}
+
+.textLayer br::selection {
+  background: transparent;
+}
+
+.textLayer .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: 0;
+  cursor: default;
+  user-select: none;
+}
+
+.textLayer.selecting .endOfContent {
+  top: 0;
+}

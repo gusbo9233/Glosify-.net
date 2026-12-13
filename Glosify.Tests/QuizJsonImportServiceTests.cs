@@ -16,6 +16,31 @@ namespace Glosify.Tests;
 public sealed class QuizJsonImportServiceTests
 {
     [Fact]
+    public async Task InternationalPreview_ResubmitsAfterFormEncodingNearTheByteLimit()
+    {
+        await using var db = CreateContext();
+        var service = CreateService(db);
+        var sentences = Enumerable.Range(1, 6).Select(i => new
+        {
+            text = i + new string('語', 3605),
+            translation = "Translation " + i,
+        });
+        var json = JsonSerializer.Serialize(new
+        {
+            version = 1,
+            source_language = "English",
+            quizzes = new[] { new { name = "Vocabulary", words = Array.Empty<object>(), sentences } },
+            collections = Array.Empty<object>(),
+        }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.Create(System.Text.Unicode.UnicodeRanges.All) });
+        var preview = await service.PreviewAsync(json, "Japanese", null, "user-1");
+        var form = preview.CanonicalJson.ReplaceLineEndings("\r\n");
+        Assert.InRange(System.Text.Encoding.UTF8.GetByteCount(form), 64_000, QuizJsonImportService.MaxJsonBytes);
+        Assert.Contains("語", form);
+        await service.ApplyAsync(form, "Japanese", null, "user-1");
+        Assert.Equal(6, await db.QuizSentences.CountAsync());
+    }
+
+    [Fact]
     public async Task FreestyleImport_ForcesDurableModeValuesAndRejectsSentences()
     {
         await using var db = CreateContext();

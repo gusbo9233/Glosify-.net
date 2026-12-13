@@ -186,7 +186,7 @@ public sealed class QuizLanguagePreferenceTests
 
     private static string CapabilitySnapshotPath => Path.GetFullPath(Path.Combine(
         AppContext.BaseDirectory,
-        "..", "..", "..", "..", "Glosify", "Services", "Language", "language-capabilities.json"));
+        "..", "..", "..", "..", "Glosify.Api", "Services", "Language", "language-capabilities.json"));
 
     private static GlosifyContext CreateContext() => new(
         new DbContextOptionsBuilder<GlosifyContext>()

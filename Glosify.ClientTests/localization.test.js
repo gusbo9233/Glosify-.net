@@ -6,6 +6,8 @@ import { localReturnUrl } from './build/guest/local-return-url.js';
 test('localized messages substitute repeated placeholders and retain caller fallbacks', () => {
     const text = createTextFormatter(JSON.stringify({ greeting: '{0}, {1}. {0}!', empty: '', invalid: 42 }));
     assert.equal(text('greeting', '', 'Hej', 2), 'Hej, 2. Hej!');
+    assert.equal(text('greeting', '', '$& {1}', 'b'), '$& {1}, b. $& {1}!');
+    assert.equal(text('greeting', '', 'a'), 'a, {1}. a!');
     assert.equal(text('empty', 'Fallback'), 'Fallback');
     assert.equal(text('invalid', 'Fallback'), 'Fallback');
     assert.equal(text('missing'), 'missing');

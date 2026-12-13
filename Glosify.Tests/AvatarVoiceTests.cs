@@ -49,10 +49,10 @@ public sealed class AvatarVoiceTests
             await AvatarWire.SendAsync(socket, new { type = "listen", mode = "push-to-talk" }, timeout.Token);
             var listening = await Until(socket, "listening", timeout.Token);
             await AvatarWire.SendAsync(socket, new { type = "commit" }, timeout.Token);
-            await Until(socket, "audio-end", timeout.Token); await Until(socket, "usage", timeout.Token);
+            await UntilWithTranscriptStatus(socket, timeout.Token, 1, "audio-end", "usage");
             await disposing.Task.WaitAsync(timeout.Token);
             await AvatarWire.SendAsync(socket, new { type = "played", turnId = listening.GetProperty("turnId").GetString() }, timeout.Token);
-            await Until(socket, "idle", timeout.Token);
+            await UntilWithTranscriptStatus(socket, timeout.Token, 2, "idle");
             for (var i = 0; i < 5; i++)
             {
                 clock.Advance(TimeSpan.FromSeconds(10));
@@ -114,8 +114,7 @@ public sealed class AvatarVoiceTests
             }
             await socket.SendAsync(new byte[6400], WebSocketMessageType.Binary, true, timeout.Token);
             await AvatarWire.SendAsync(socket, new { type = "commit" }, timeout.Token);
-            await Until(socket, "audio-end", timeout.Token);
-            await Until(socket, "usage", timeout.Token);
+            await UntilWithTranscriptStatus(socket, timeout.Token, 1, "audio-end", "usage");
             // Eighty seconds of generated audio must not be cut off by idle cleanup.
             for (var i = 0; i < 7; i++)
             {
@@ -124,7 +123,7 @@ public sealed class AvatarVoiceTests
                 await Until(socket, "pong", timeout.Token);
             }
             await AvatarWire.SendAsync(socket, new { type = "played", turnId = listening.GetProperty("turnId").GetString() }, timeout.Token);
-            await Until(socket, "idle", timeout.Token);
+            await UntilWithTranscriptStatus(socket, timeout.Token, 2, "idle");
         }
         var seconds = afterTurn ? 60 : 30;
         for (var elapsed = 10; elapsed < seconds; elapsed += 10)
@@ -408,20 +407,9 @@ public sealed class AvatarVoiceTests
         var session = app.Services.GetRequiredService<AvatarSessions>().Get(id, "admin");
         Assert.Single(session.History); // Undelivered assistant text cannot become remembered speech.
         await AvatarWire.SendAsync(socket, new { type = "played", turnId }, timeout.Token);
-        var sawIdle = false;
-        var sawSavedStatus = false;
-        while (!sawIdle || !sawSavedStatus)
-        {
-            using var frame = await AvatarWire.ReadAsync(socket, timeout.Token, 3 * 1024 * 1024);
-            if (frame.RootElement.GetProperty("type").GetString() == "idle") sawIdle = true;
-            if (frame.RootElement.GetProperty("type").GetString() == "transcript-status"
-                && frame.RootElement.GetProperty("status").GetProperty("turnCount").GetInt32() == 2)
-            {
-                Assert.Equal(session.MemoryId, frame.RootElement.GetProperty("status").GetProperty("conversationId").GetGuid());
-                Assert.True(frame.RootElement.GetProperty("status").GetProperty("revision").GetInt64() > 0);
-                sawSavedStatus = true;
-            }
-        }
+        var savedStatus = await UntilWithTranscriptStatus(socket, timeout.Token, 2, "idle");
+        Assert.Equal(session.MemoryId, savedStatus.GetProperty("conversationId").GetGuid());
+        Assert.True(savedStatus.GetProperty("revision").GetInt64() > 0);
         Assert.Equal(2, session.History.Count);
         Assert.Equal(new[] { "user", "assistant" }, app.Services.GetRequiredService<AvatarSessions>()
             .Snapshot(session.MemoryId, "admin", "sv").Turns.Select(t => t.Role));
@@ -1063,6 +1051,27 @@ public sealed class AvatarVoiceTests
             services.AddScoped<IGenerativeAiClient>(sp => new ReservingReply(reply, sp.GetRequiredService<ResourceQuotaService>(), sp.GetRequiredService<RequestResourceReservations>()));
         }
     };
+    // Transcript notifications can arrive on either side of the voice frames. Advancing
+    // fake time while a notification is in flight can exhaust its ten-second send budget.
+    private static async Task<JsonElement> UntilWithTranscriptStatus(WebSocket socket, CancellationToken ct,
+        int turnCount, params string[] orderedTypes)
+    {
+        JsonElement? status = null;
+        var next = 0;
+        while (next < orderedTypes.Length || status is null)
+        {
+            using var frame = await AvatarWire.ReadAsync(socket, ct, 3 * 1024 * 1024);
+            var root = frame.RootElement;
+            var type = root.GetProperty("type").GetString();
+            Assert.NotEqual("error", type);
+            Assert.NotEqual("transcript-save-error", type);
+            if (next < orderedTypes.Length && type == orderedTypes[next]) next++;
+            if (type == "transcript-status" && root.GetProperty("status").GetProperty("turnCount").GetInt32() == turnCount)
+                status = root.GetProperty("status").Clone();
+        }
+        return status.Value;
+    }
+
     private static async Task<JsonElement> Until(WebSocket socket, string type, CancellationToken ct)
     {
         while (true)

@@ -117,7 +117,7 @@ public sealed class AnkiCollectionServiceTests
             var card = (await f.Study.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget))!.Card!;
             prompts.Add((card.Prompt, card.PromptLanguage));
             Assert.Equal("Polish", card.AnswerLanguage);
-            Assert.True(await f.Study.RateAsync(new(collection.Id, card.CardId, AnkiRatings.Easy, Guid.NewGuid(), card.RowVersion, 100), UserId));
+            Assert.Equal(AnkiRatingOutcome.Saved, await f.Study.RateAsync(new(collection.Id, card.CardId, AnkiRatings.Easy, Guid.NewGuid(), card.RowVersion, 100), UserId));
         }
         Assert.Contains(("house", "English"), prompts);
         Assert.Contains(("hund", "Swedish"), prompts);
@@ -139,11 +139,11 @@ public sealed class AnkiCollectionServiceTests
         await f.Context.SaveChangesAsync();
         var first = (await f.Study.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget))!.Card!;
 
-        Assert.True(await f.Study.RateAsync(new(collection.Id, first.CardId, AnkiRatings.Again, Guid.NewGuid(), first.RowVersion, 100), UserId));
+        Assert.Equal(AnkiRatingOutcome.Saved, await f.Study.RateAsync(new(collection.Id, first.CardId, AnkiRatings.Again, Guid.NewGuid(), first.RowVersion, 100), UserId));
         var second = (await f.Study.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget))!.Card!;
         Assert.NotEqual(first.CardId, second.CardId);
         Assert.Equal(1, (await f.Collections.ReadCountsAsync(collection.Id, UserId))!.Learning);
-        Assert.True(await f.Study.RateAsync(new(collection.Id, second.CardId, AnkiRatings.Easy, Guid.NewGuid(), second.RowVersion, 100), UserId));
+        Assert.Equal(AnkiRatingOutcome.Saved, await f.Study.RateAsync(new(collection.Id, second.CardId, AnkiRatings.Easy, Guid.NewGuid(), second.RowVersion, 100), UserId));
 
         f.Context.ChangeTracker.Clear();
         var reloaded = new AnkiStudyService(f.Context, f.Collections, new Fsrs6AnkiScheduler(), new FakeTimeProvider(Now));
@@ -151,7 +151,7 @@ public sealed class AnkiCollectionServiceTests
         Assert.NotNull(repeated);
         Assert.Equal(first.CardId, repeated.CardId);
         // No clock advance, and repeated Again still keeps the only remaining card available.
-        Assert.True(await reloaded.RateAsync(new(collection.Id, repeated.CardId, AnkiRatings.Again, Guid.NewGuid(), repeated.RowVersion, 100), UserId));
+        Assert.Equal(AnkiRatingOutcome.Saved, await reloaded.RateAsync(new(collection.Id, repeated.CardId, AnkiRatings.Again, Guid.NewGuid(), repeated.RowVersion, 100), UserId));
         Assert.Equal(first.CardId, (await reloaded.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget))!.Card?.CardId);
         Assert.Equal(3, await f.Context.AnkiReviews.CountAsync());
         Assert.All(await f.Context.AnkiReviews.Where(r => r.Rating == AnkiRatings.Again).ToListAsync(), review =>
@@ -172,7 +172,7 @@ public sealed class AnkiCollectionServiceTests
         {
             var card = (await study.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget))!.Card!;
             ids.Add(card.CardId);
-            Assert.True(await study.RateAsync(new(collection.Id, card.CardId, AnkiRatings.Again, Guid.NewGuid(), card.RowVersion, 100), UserId));
+            Assert.Equal(AnkiRatingOutcome.Saved, await study.RateAsync(new(collection.Id, card.CardId, AnkiRatings.Again, Guid.NewGuid(), card.RowVersion, 100), UserId));
             clock.Advance(TimeSpan.FromMilliseconds(100));
         }
 
@@ -193,13 +193,13 @@ public sealed class AnkiCollectionServiceTests
             var card = (await f.Study.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget))!.Card!;
             var rating = i == 0 ? AnkiRatings.Again : AnkiRatings.Easy;
             if (i == 0) missedId = card.CardId;
-            Assert.True(await f.Study.RateAsync(new(collection.Id, card.CardId, rating, Guid.NewGuid(), card.RowVersion, 100), UserId));
+            Assert.Equal(AnkiRatingOutcome.Saved, await f.Study.RateAsync(new(collection.Id, card.CardId, rating, Guid.NewGuid(), card.RowVersion, 100), UserId));
         }
 
         var repeated = (await f.Study.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget))!.Card!;
         Assert.Equal(missedId, repeated.CardId);
         Assert.Equal(0, repeated.NewRemaining);
-        Assert.True(await f.Study.RateAsync(new(collection.Id, repeated.CardId, AnkiRatings.Easy, Guid.NewGuid(), repeated.RowVersion, 100), UserId));
+        Assert.Equal(AnkiRatingOutcome.Saved, await f.Study.RateAsync(new(collection.Id, repeated.CardId, AnkiRatings.Easy, Guid.NewGuid(), repeated.RowVersion, 100), UserId));
         Assert.Null((await f.Study.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget))!.Card);
         Assert.Equal(0, await f.Context.AnkiCards.CountAsync(card => card.Direction == PracticeDirection.SourceToTarget && card.State == AnkiCardStates.New));
     }
@@ -232,7 +232,7 @@ public sealed class AnkiCollectionServiceTests
         var next = (await f.Study.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget))!.Card;
         Assert.NotNull(next);
         Assert.Equal(expected.IntervalLabel, next.Intervals[AnkiRatings.Good]);
-        Assert.True(await f.Study.RateAsync(new(collection.Id, next.CardId, AnkiRatings.Good, Guid.NewGuid(), next.RowVersion, 100), UserId));
+        Assert.Equal(AnkiRatingOutcome.Saved, await f.Study.RateAsync(new(collection.Id, next.CardId, AnkiRatings.Good, Guid.NewGuid(), next.RowVersion, 100), UserId));
         Assert.Equal(expected.DueAt, (await f.Context.AnkiCards.SingleAsync()).DueAt);
     }
 
@@ -246,12 +246,12 @@ public sealed class AnkiCollectionServiceTests
         var forward = (await f.Study.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget))!.Card!;
         Assert.Equal(PracticeDirection.SourceToTarget, forward.Direction);
         Assert.Contains(forward.Prompt, await f.Context.Words.Select(word => word.Translation).ToListAsync());
-        Assert.True(await f.Study.RateAsync(new(collection.Id, forward.CardId, AnkiRatings.Easy, Guid.NewGuid(), forward.RowVersion, 100), UserId));
+        Assert.Equal(AnkiRatingOutcome.Saved, await f.Study.RateAsync(new(collection.Id, forward.CardId, AnkiRatings.Easy, Guid.NewGuid(), forward.RowVersion, 100), UserId));
 
         for (var i = 1; i <= FormerDailyNewLimit; i++)
         {
             var next = (await f.Study.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget))!.Card!;
-            Assert.True(await f.Study.RateAsync(new(collection.Id, next.CardId, AnkiRatings.Easy, Guid.NewGuid(), next.RowVersion, 100), UserId));
+            Assert.Equal(AnkiRatingOutcome.Saved, await f.Study.RateAsync(new(collection.Id, next.CardId, AnkiRatings.Easy, Guid.NewGuid(), next.RowVersion, 100), UserId));
         }
 
         // Every new card in this direction has been studied...
@@ -696,14 +696,19 @@ public sealed class AnkiCollectionServiceTests
         Assert.Equal(fixture.Quiz.Id, first.QuizId);
         var token = Guid.NewGuid();
         var rating = new RateAnkiCardInput(collection.Id, first.CardId, AnkiRatings.Easy, token, first.RowVersion, 250);
-        Assert.True(await fixture.Study.RateAsync(rating, UserId));
-        Assert.False(await fixture.Study.RateAsync(rating, UserId));
+        Assert.Equal(AnkiRatingOutcome.Saved, await fixture.Study.RateAsync(rating, UserId));
+        Assert.Equal(AnkiRatingOutcome.Replayed, await fixture.Study.RateAsync(rating, UserId));
+        Assert.Equal(AnkiRatingOutcome.Unavailable, await fixture.Study.RateAsync(rating, "other-user"));
+        Assert.Equal(AnkiRatingOutcome.Unavailable, await fixture.Study.RateAsync(rating with { CardId = Guid.NewGuid() }, UserId));
+        Assert.Equal(AnkiRatingOutcome.Unavailable, await fixture.Study.RateAsync(rating with { CollectionId = Guid.NewGuid() }, UserId));
+        Assert.Equal(AnkiRatingOutcome.Unavailable, await fixture.Study.RateAsync(rating with { Rating = AnkiRatings.Again }, UserId));
+        Assert.Equal(AnkiRatingOutcome.Unavailable, await fixture.Study.RateAsync(rating with { DurationMilliseconds = 99 }, UserId));
         Assert.Single(await fixture.Context.AnkiReviews.ToListAsync());
 
         for (var i = 1; i < FormerDailyNewLimit; i++)
         {
             var next = (await fixture.Study.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget))!.Card!;
-            Assert.True(await fixture.Study.RateAsync(new(collection.Id, next.CardId, AnkiRatings.Easy, Guid.NewGuid(), next.RowVersion, 100), UserId));
+            Assert.Equal(AnkiRatingOutcome.Saved, await fixture.Study.RateAsync(new(collection.Id, next.CardId, AnkiRatings.Easy, Guid.NewGuid(), next.RowVersion, 100), UserId));
         }
         Assert.Equal(FormerDailyNewLimit, await fixture.Context.AnkiReviews.CountAsync());
         var after = await fixture.Study.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget);
@@ -776,7 +781,7 @@ public sealed class AnkiCollectionServiceTests
             Assert.NotEmpty(card.RowVersion);
             await context.Database.ExecuteSqlInterpolatedAsync(
                 $"UPDATE AnkiCards SET ReviewCount = ReviewCount + 1 WHERE Id = {card.CardId}");
-            // MVC resolves each request with a fresh scoped DbContext. Clear the setup/read
+            // The API resolves each request with a fresh scoped DbContext. Clear the setup/read
             // graph so the rating path exercises SQL Server exactly as the POST request does.
             context.ChangeTracker.Clear();
             await Assert.ThrowsAsync<AnkiReviewConflictException>(() => study.RateAsync(new(
@@ -790,7 +795,7 @@ public sealed class AnkiCollectionServiceTests
                 .Where(candidate => candidate.Id == card.CardId)
                 .Select(candidate => candidate.RowVersion)
                 .SingleAsync());
-            Assert.True(await study.RateAsync(new(
+            Assert.Equal(AnkiRatingOutcome.Saved, await study.RateAsync(new(
                 collection.Id,
                 card.CardId,
                 AnkiRatings.Good,
@@ -821,7 +826,7 @@ public sealed class AnkiCollectionServiceTests
         for (var i = 0; i < FormerDailyNewLimit; i++)
         {
             var next = (await f.Study.GetNextAsync(collection.Id, UserId, PracticeDirection.SourceToTarget))!.Card!;
-            Assert.True(await f.Study.RateAsync(new(collection.Id, next.CardId, AnkiRatings.Easy, Guid.NewGuid(), next.RowVersion, 100), UserId));
+            Assert.Equal(AnkiRatingOutcome.Saved, await f.Study.RateAsync(new(collection.Id, next.CardId, AnkiRatings.Easy, Guid.NewGuid(), next.RowVersion, 100), UserId));
         }
 
         // The twenty-first new card is still available and suggested.

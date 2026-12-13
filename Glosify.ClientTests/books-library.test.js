@@ -4,6 +4,39 @@ import { loadBrowserModule } from './browser-module.js';
 import vm from 'node:vm';
 import { setImmediate } from 'node:timers/promises';
 
+test('refreshing the shelf releases waiting previews without restarting active covers', async () => {
+    const rendering = Promise.withResolvers();
+    const canvases = Array.from({ length: 5 }, (_, i) => ({
+        dataset: { pdfUrl: '/books/' + i },
+        classList: new Set(),
+        getContext: () => ({}),
+    }));
+    const loaded = [];
+    const pdfjs = {
+        getDocument({ url }) {
+            loaded.push(url);
+            return { promise: Promise.resolve({
+                getPage: async () => ({
+                    getViewport: () => ({ width: 112, height: 150 }),
+                    render: () => ({ promise: rendering.promise }),
+                }),
+                destroy: async () => {},
+            }) };
+        },
+    };
+    const { renderPreviews } = await loadBrowserModule(new URL('./build/books/books-library.js', import.meta.url),
+        vm.createContext({ window: { devicePixelRatio: 1 } }), { './pdf-library.js': { loadPdfLibrary: async () => pdfjs } });
+    const first = new AbortController();
+    await renderPreviews(canvases, first.signal);
+    assert.equal(loaded.length, 3);
+    first.abort();
+    await renderPreviews(canvases, new AbortController().signal);
+    rendering.resolve();
+    await setImmediate();
+    assert.deepEqual(loaded, canvases.map(canvas => canvas.dataset.pdfUrl));
+    assert.ok(canvases.every(canvas => canvas.classList.has('is-rendered')));
+});
+
 
 for (const renderFails of [false, true]) {
     test(`Rejected PDF cleanup preserves ${renderFails ? 'the render error' : 'the thumbnail'} and drains the queue`, async () => {
@@ -45,10 +78,11 @@ for (const renderFails of [false, true]) {
             },
         };
 
-        await loadBrowserModule(new URL('./build/books/books-library.js', import.meta.url), vm.createContext({
+        const { renderPreviews } = await loadBrowserModule(new URL('./build/books/books-library.js', import.meta.url), vm.createContext({
             document: { querySelector: () => null, querySelectorAll: () => canvases },
             window: { devicePixelRatio: 1 },
         }), { './pdf-library.js': { loadPdfLibrary: async () => pdfjsFixture } });
+        await renderPreviews(canvases);
         await setImmediate();
         assert.equal(loaded.length, 3, 'The fourth thumbnail must wait for a queue slot');
 

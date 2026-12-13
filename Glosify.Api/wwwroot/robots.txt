@@ -1,0 +1,3 @@
+# Public pages and the sitemap are served by Glosify.Web.
+User-agent: *
+Disallow: /

@@ -1,0 +1,7 @@
+{
+  "extends": "../../Glosify.Web/engines/tsconfig.json",
+  "compilerOptions": {
+    "rootDirs": [".", "../../Glosify.Web/engines"]
+  },
+  "include": ["**/*.ts"]
+}

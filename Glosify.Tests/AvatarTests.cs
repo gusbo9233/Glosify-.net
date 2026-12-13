@@ -2,7 +2,6 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Security.Claims;
 using System.Text.Json;
-using AngleSharp.Html.Parser;
 using Glosify.Data;
 using Glosify.Models.Entities;
 using Glosify.Services.Ai;
@@ -47,9 +46,8 @@ public sealed class AvatarTests
     public async Task LearnerStillNeedsCreditsAndCannotReadAdministrativeUsage()
     {
         using var app = new AvatarFixture(); using var client = await app.Client("learner");
-        var denied = await client.GetAsync("/Admin/AvatarUsage");
-        Assert.Equal(HttpStatusCode.Redirect, denied.StatusCode);
-        Assert.Equal("/Home/Error", denied.Headers.Location!.AbsolutePath);
+        var denied = await client.GetAsync("/api/web/admin/avatar");
+        await denied.AssertProblemAsync(HttpStatusCode.Forbidden);
         await app.Antiforgery(client);
         await app.Seed(async db =>
         {
@@ -85,7 +83,7 @@ public sealed class AvatarTests
     public async Task DisabledFeatureDoesNotExposePageOrConfig(string user)
     {
         using var app = new AvatarFixture(false); using var client = await app.Client(user);
-        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/Avatar")).StatusCode);
+        Assert.False((await client.SessionAsync()).AvatarEnabled);
         Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/api/avatar/config")).StatusCode);
     }
 
@@ -355,16 +353,15 @@ public sealed class AvatarTests
     {
         using var app = new AvatarFixture();
         using var admin = await app.Client("admin"); using var learner = await app.Client("learner");
-        var page = await admin.GetAsync("/Avatar");
-        Assert.Contains("microphone=(self)", page.Headers.GetValues("Permissions-Policy").Single());
-        var html = await page.Content.ReadAsStringAsync();
-        Assert.Contains("href=\"/Avatar\"", html);
-        var doc = new HtmlParser().ParseDocument(html);
-        Assert.Null(doc.QuerySelector("select#avatar-language"));
-        Assert.NotNull(doc.QuerySelector("p#avatar-language"));
-        Assert.Equal(HttpStatusCode.OK, (await learner.GetAsync("/Avatar")).StatusCode);
-        var response = await learner.GetAsync("/Quiz");
-        Assert.Contains("href=\"/Avatar\"", await response.Content.ReadAsStringAsync());
+        using var anonymous = await app.Client(null);
+        Assert.False((await anonymous.SessionAsync()).AvatarEnabled);
+        foreach (var client in new[] { admin, learner })
+        {
+            using var response = await client.GetAsync("/api/web/session");
+            response.EnsureSuccessStatusCode();
+            Assert.Contains("microphone=()", response.Headers.GetValues("Permissions-Policy").Single());
+            Assert.True((await response.Content.ReadFromJsonAsync<Glosify.Contracts.BrowserSession>())!.AvatarEnabled);
+        }
     }
 
     [Theory]
@@ -567,12 +564,5 @@ internal sealed class AvatarFixture : WebApplicationFactory<Program>
         client.DefaultRequestHeaders.Remove("Cookie");
         client.DefaultRequestHeaders.Add("Cookie", string.Join("; ", cookies));
     }
-    public async Task Antiforgery(HttpClient client)
-    {
-        var response = await client.GetAsync("/Avatar");
-        var doc = new HtmlParser().ParseDocument(await response.Content.ReadAsStringAsync());
-        client.DefaultRequestHeaders.Add("RequestVerificationToken", doc.QuerySelector("input[name='__RequestVerificationToken']")!.GetAttribute("value"));
-        var cookies = client.DefaultRequestHeaders.GetValues("Cookie").Single() + "; " + string.Join("; ", response.Headers.GetValues("Set-Cookie").Select(x => x.Split(';')[0]));
-        client.DefaultRequestHeaders.Remove("Cookie"); client.DefaultRequestHeaders.Add("Cookie", cookies);
-    }
+    public Task Antiforgery(HttpClient client) => client.SetWebAntiforgeryAsync(manualCookies: true);
 }

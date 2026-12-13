@@ -1,5 +1,7 @@
 using System.Globalization;
 using System.Net;
+using System.Net.Http.Json;
+using Glosify.Contracts;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 using AngleSharp.Html.Parser;
@@ -57,13 +59,12 @@ public sealed class DisplayLocalizationTests
         var client = factory.CreateClient();
         client.DefaultRequestHeaders.AcceptLanguage.ParseAdd("sv-SE,sv;q=0.9");
 
-        var response = await client.GetAsync("/");
-        var html = await response.Content.ReadAsStringAsync();
-
+        var response = await client.GetAsync("/api/web/session");
         response.EnsureSuccessStatusCode();
         Assert.Equal("en-GB", Assert.Single(response.Content.Headers.ContentLanguage));
-        Assert.Contains("lang=\"en-GB\"", html);
-        Assert.Contains("Turn new words into real conversations.", html);
+        Assert.Equal("en-GB", (await response.Content.ReadFromJsonAsync<BrowserSession>())?.Culture);
+        var text = await client.GetFromJsonAsync<Dictionary<string, string>>("/api/web/text/en-GB");
+        Assert.Equal("Turn new words into real conversations.", text!["Home.TitleAnonymous"]);
     }
 
     [Fact]
@@ -92,14 +93,11 @@ public sealed class DisplayLocalizationTests
         Assert.Contains("httponly", cultureCookie, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("samesite=lax", cultureCookie, StringComparison.OrdinalIgnoreCase);
 
-        var localized = await client.GetAsync("/");
-        var html = await localized.Content.ReadAsStringAsync();
+        var localized = await client.GetAsync("/api/web/session");
         Assert.Equal("sv-SE", Assert.Single(localized.Content.Headers.ContentLanguage));
-        Assert.Contains("lang=\"sv-SE\"", html);
-        var document = await new HtmlParser().ParseDocumentAsync(html);
-        Assert.Equal("Gör nya ord till riktiga samtal.", document.QuerySelector("#home-title")?.TextContent.Trim());
-        var clientText = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(
-            document.Body?.GetAttribute("data-i18n") ?? "{}");
+        Assert.Equal("sv-SE", (await localized.Content.ReadFromJsonAsync<BrowserSession>())?.Culture);
+        var clientText = await client.GetFromJsonAsync<Dictionary<string, string>>("/api/web/text/sv-SE");
+        Assert.Equal("Gör nya ord till riktiga samtal.", clientText!["Home.TitleAnonymous"]);
         Assert.Equal("Något gick fel. Försök igen.", clientText?["Client.GenericError"]);
         Assert.Equal("Maximalt", clientText?.GetValueOrDefault("Settings.Maximum"));
         Assert.DoesNotContain("Client.JoinCallFailed", clientText!.Keys);
@@ -115,12 +113,13 @@ public sealed class DisplayLocalizationTests
             "Cookie",
             $"{CookieRequestCultureProvider.DefaultCookieName}={Uri.EscapeDataString("c=en-GB|uic=en-GB")}");
 
-        var response = await client.GetAsync("/Home/Privacy");
-        var html = await response.Content.ReadAsStringAsync();
-
+        var response = await client.GetAsync("/api/web/session");
         response.EnsureSuccessStatusCode();
         Assert.Equal("sv-SE", Assert.Single(response.Content.Headers.ContentLanguage));
-        Assert.Contains("Integritetspolicy", html);
+        var session = await response.Content.ReadFromJsonAsync<BrowserSession>();
+        Assert.Equal("sv-SE", session?.Culture);
+        var text = await client.GetFromJsonAsync<Dictionary<string, string>>($"/api/web/text/{session!.Culture}");
+        Assert.Equal("Integritetspolicy", text!["Legal.PrivacyPolicy"]);
     }
 
     [Fact]
@@ -196,7 +195,7 @@ public sealed class DisplayLocalizationTests
     public void Every_resource_has_exactly_the_neutral_keys_and_matching_placeholders()
     {
         var repositoryRoot = FindRepositoryRoot();
-        var resourceDirectory = Path.Combine(repositoryRoot, "Glosify", "Resources");
+        var resourceDirectory = Path.Combine(repositoryRoot, "Glosify.Api", "Resources");
         var english = RawStrings(Path.Combine(resourceDirectory, "Localization.UiText.resx"));
         foreach (var culture in DisplayCultureCatalog.All.Where(item => item.Name != "en-GB"))
         {
@@ -217,68 +216,25 @@ public sealed class DisplayLocalizationTests
 
     [Theory]
     [MemberData(nameof(LocalizedPublicCultures))]
-    public async Task Localized_public_routes_set_culture_cookie_and_emit_complete_seo(string culture, string direction)
+    public async Task Browser_session_and_dictionary_include_each_localized_public_culture(string culture, string direction)
     {
         using var factory = CreateFactory();
-        var client = factory.CreateClient(new WebApplicationFactoryClientOptions
-        {
-            AllowAutoRedirect = false,
-            HandleCookies = false,
-        });
-
-        var response = await client.GetAsync($"/{culture}/privacy");
-        var html = await response.Content.ReadAsStringAsync();
-
-        response.EnsureSuccessStatusCode();
-        Assert.Equal(culture, Assert.Single(response.Content.Headers.ContentLanguage));
-        Assert.Contains($"lang=\"{culture}\"", html);
-        Assert.Contains($"dir=\"{direction}\"", html);
-        Assert.Contains("legal-language-notice", html);
-        Assert.Contains($"href=\"/privacy/english\"", html);
-        Assert.Contains($"rel=\"canonical\" href=\"http://localhost/{culture}/privacy\"", html);
-        var document = await new HtmlParser().ParseDocumentAsync(html);
-        Assert.Equal(13, document.QuerySelectorAll("link[rel='alternate'][hreflang]").Length);
-        Assert.Contains(response.Headers.GetValues("Set-Cookie"), value =>
-            value.StartsWith(CookieRequestCultureProvider.DefaultCookieName, StringComparison.Ordinal));
-    }
-
-    [Theory]
-    [InlineData("/sv-SE/privacy")]
-    [InlineData("/sv-SE/terms")]
-    public async Task Swedish_legal_pages_do_not_describe_retired_features(string path)
-    {
-        using var factory = CreateFactory();
-        var response = await factory.CreateClient().GetAsync(path);
-        var html = await response.Content.ReadAsStringAsync();
-
-        response.EnsureSuccessStatusCode();
-        Assert.DoesNotContain("klassrum", html, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain("talöv", html, StringComparison.OrdinalIgnoreCase);
+        using var client = factory.CreateClient();
+        var session = await client.SessionAsync();
+        var selected = Assert.Single(session.Cultures, item => item.Name == culture);
+        Assert.Equal(direction == "rtl", selected.IsRightToLeft);
+        Assert.False(string.IsNullOrWhiteSpace(selected.NativeName));
+        var text = await client.GetFromJsonAsync<Dictionary<string, string>>($"/api/web/text/{culture}");
+        Assert.Equal(UiTextStringLocalizer.Catalog("en-GB").Keys.Order(), text!.Keys.Order());
+        Assert.False(string.IsNullOrEmpty(text["Home.TitleAnonymous"]));
+        Assert.Equal("en-GB", (await client.SessionAsync()).Culture);
     }
 
     [Fact]
-    public async Task Invalid_localized_public_route_is_not_found()
+    public async Task Invalid_dictionary_is_not_found()
     {
         using var factory = CreateFactory();
-        var response = await factory.CreateClient(new WebApplicationFactoryClientOptions
-        {
-            AllowAutoRedirect = false,
-        }).GetAsync("/de-DE/privacy");
-        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
-    }
-
-    [Fact]
-    public async Task Sitemap_contains_each_public_page_in_every_display_culture()
-    {
-        using var factory = CreateFactory();
-        var response = await factory.CreateClient().GetAsync("/sitemap.xml");
-        var xml = await response.Content.ReadAsStringAsync();
-
-        response.EnsureSuccessStatusCode();
-        Assert.Equal("application/xml", response.Content.Headers.ContentType?.MediaType);
-        Assert.Equal(48, System.Xml.Linq.XDocument.Parse(xml).Descendants().Count(element => element.Name.LocalName == "loc"));
-        Assert.Contains("http://localhost/ar/terms", xml);
-        Assert.Contains("http://localhost/zh-Hans/support", xml);
+        await (await factory.CreateClient().GetAsync("/api/web/text/de-DE")).AssertProblemAsync(HttpStatusCode.NotFound);
     }
 
     [Fact]
@@ -371,39 +327,15 @@ public sealed class DisplayLocalizationTests
         var client = factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = false });
         client.DefaultRequestHeaders.Add("Cookie", $"glosify.language={language}");
 
-        var response = await client.GetAsync("/");
-        response.EnsureSuccessStatusCode();
-        var document = await new HtmlParser().ParseDocumentAsync(await response.Content.ReadAsStringAsync());
-
-        Assert.Equal(region, document.QuerySelector("[data-home-globe]")?.GetAttribute("data-region"));
-        Assert.Equal(label, document.QuerySelector(".home-globe-caption strong")?.TextContent);
-        Assert.EndsWith(" - GlobeGlotter", document.Title);
-        Assert.Null(document.QuerySelector(".home-orbit-core"));
-    }
-
-    [Fact]
-    public async Task Freestyle_homepage_keeps_the_hero_without_promotional_sections()
-    {
-        using var factory = CreateFactory();
-        var client = factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = false });
-        client.DefaultRequestHeaders.Add("Cookie", "glosify.language=Freestyle");
-
-        var response = await client.GetAsync("/");
-        response.EnsureSuccessStatusCode();
-        var document = await new HtmlParser().ParseDocumentAsync(await response.Content.ReadAsStringAsync());
-        Assert.Equal("Study anything with Freestyle", document.QuerySelector("#home-title")?.TextContent.Trim());
-        Assert.NotNull(document.QuerySelector("[data-home-globe]"));
-        Assert.Single(document.QuerySelectorAll(".home-page > section"));
-        Assert.Null(document.QuerySelector(".home-story"));
-        Assert.Null(document.QuerySelector(".home-final-cta"));
+        var session = await client.SessionAsync();
+        Assert.Equal(region, session.Language?.Region ?? "");
+        Assert.Equal(label, session.Language?.Name ?? "GlobeGlotter");
+        if (session.Language is { IsLanguageLearning: false }) Assert.Null(session.Quote);
     }
 
     [Theory]
-    [InlineData("/")]
     [InlineData("/login")]
     [InlineData("/Account/Register")]
-    [InlineData("/sv-SE")]
-    [InlineData("/ja-JP")]
     public async Task Website_pages_render_the_new_brand(string path)
     {
         using var factory = CreateFactory();
@@ -432,13 +364,10 @@ public sealed class DisplayLocalizationTests
             }));
         var client = factory.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = false });
         client.DefaultRequestHeaders.Add("Cookie", "glosify.language=German");
-        var response = await client.GetAsync("/");
-        response.EnsureSuccessStatusCode();
-        var document = await new HtmlParser().ParseDocumentAsync(await response.Content.ReadAsStringAsync());
-
-        Assert.Equal(region, document.QuerySelector("[data-home-globe]")?.GetAttribute("data-region"));
-        Assert.Equal(language, document.QuerySelector(".home-globe-caption strong")?.TextContent);
-        Assert.Equal("sv-SE", document.DocumentElement.GetAttribute("lang"));
+        var session = await client.SessionAsync();
+        Assert.Equal(region, session.Language?.Region);
+        Assert.Equal(language, session.Language?.Name);
+        Assert.Equal("sv-SE", session.Culture);
     }
 
     private static WebApplicationFactory<Program> CreateFactory() =>

@@ -1,12 +1,11 @@
 using System.Security.Claims;
 using Glosify.Controllers;
 using Glosify.Models.Library;
-using Glosify.Models;
+using Glosify.Infrastructure.Api;
 using Glosify.Services.Ai;
 using Glosify.Services.Books;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
@@ -39,7 +38,7 @@ public sealed class BookFileRangeTests
     }
 
     [Fact]
-    public async Task ClosedPaidServiceGateRedirectsUploadWithAReadableMessage()
+    public async Task ClosedPaidServiceGateRejectsUploadWithAReadableProblem()
     {
         var resetsAtUtc = new DateTimeOffset(2026, 8, 31, 22, 0, 0, TimeSpan.Zero);
         var httpContext = new DefaultHttpContext();
@@ -50,13 +49,15 @@ public sealed class BookFileRangeTests
             new ClosedPaidServiceGate(resetsAtUtc))
         {
             ControllerContext = new ControllerContext { HttpContext = httpContext },
-            TempData = new TempDataDictionary(httpContext, new InMemoryTempDataProvider()),
         };
 
         var result = await controller.Upload(file: null, CancellationToken.None);
 
-        Assert.Equal(nameof(BooksController.Index), Assert.IsType<RedirectToActionResult>(result).ActionName);
-        var message = Assert.IsType<string>(controller.TempData[NotificationKeys.Book]);
+        var response = Assert.IsType<ObjectResult>(result.Result);
+        Assert.Equal(503, response.StatusCode);
+        var problem = Assert.IsType<ProblemDetails>(response.Value);
+        Assert.Equal(ApiErrorCodes.PaidServicesBudgetExhausted, problem.Extensions["code"]);
+        var message = problem.Detail;
         Assert.Contains("monthly application budget", message, StringComparison.Ordinal);
         Assert.Contains("2026-08-31 22:00 UTC", message, StringComparison.Ordinal);
     }
@@ -88,16 +89,6 @@ public sealed class BookFileRangeTests
 
         public Task EnsureAvailableAsync(CancellationToken cancellationToken = default) =>
             throw new NotSupportedException();
-    }
-
-    private sealed class InMemoryTempDataProvider : ITempDataProvider
-    {
-        private Dictionary<string, object> _values = [];
-
-        public IDictionary<string, object> LoadTempData(HttpContext context) => _values;
-
-        public void SaveTempData(HttpContext context, IDictionary<string, object> values) =>
-            _values = new Dictionary<string, object>(values, StringComparer.Ordinal);
     }
 
     private sealed class StubBookDocumentService(Stream pdf) : IBookDocumentService

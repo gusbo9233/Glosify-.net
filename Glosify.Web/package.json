@@ -1,0 +1,50 @@
+{
+  "name": "glosify-web",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "engines": "npm run build --prefix engines -- --production",
+    "predev": "npm run engines",
+    "prebuild": "npm run engines",
+    "dev": "bash scripts/dev-https.sh",
+    "build": "next build",
+    "start": "next start --hostname localhost",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint src next.config.ts orval.config.ts",
+    "test": "vitest run",
+    "generate": "orval --config orval.config.ts",
+    "format:check": "prettier --check src next.config.ts orval.config.ts vitest.config.mts eslint.config.mjs postcss.config.mjs"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5",
+    "@radix-ui/react-dialog": "^1",
+    "@radix-ui/react-dropdown-menu": "^2",
+    "@tanstack/react-query": "^5",
+    "geist": "^1.10.0",
+    "lucide-react": "1.90.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7",
+    "zod": "^4",
+    "zustand": "^5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@testing-library/react": "^16",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.1",
+    "jsdom": "^27",
+    "orval": "8.53.0",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4",
+    "typescript": "~5.9.3",
+    "vitest": "^4"
+  }
+}

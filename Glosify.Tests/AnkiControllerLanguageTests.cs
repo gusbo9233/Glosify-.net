@@ -1,5 +1,7 @@
 using System.Security.Claims;
 using Glosify.Controllers;
+using Glosify.Contracts;
+using Glosify.Infrastructure.Api;
 using Glosify.Data;
 using Glosify.Models;
 using Glosify.Models.Entities;
@@ -8,8 +10,6 @@ using Glosify.Services.Anki;
 using Glosify.Services.Language;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Routing;
-using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Time.Testing;
 using Xunit;
@@ -30,9 +30,11 @@ public sealed class AnkiControllerLanguageTests
         await CreateCollectionService(context).GetOrCreateAsync(UserId, "Polish", "UTC");
         var original = (await context.AnkiCollections.SingleAsync()).DefaultDirection;
         var controller = CreateController(context, "Polish");
-        var result = Assert.IsType<RedirectToActionResult>(await controller.Direction(direction, default));
-        Assert.Equal(nameof(AnkiController.Index), result.ActionName);
-        Assert.NotEmpty(Assert.IsType<string>(controller.TempData["AnkiMessage"]));
+        var error = await Assert.ThrowsAsync<AnkiValidationException>(() => controller.Direction(direction, default));
+        var response = ApiExceptionMapper.Map(error);
+        Assert.Equal(400, response?.StatusCode);
+        Assert.Equal(ApiErrorCodes.ValidationFailed, response?.Code);
+        Assert.Contains("source-to-target", response?.Detail);
         Assert.Equal(original, (await context.AnkiCollections.SingleAsync()).DefaultDirection);
     }
 
@@ -78,15 +80,22 @@ public sealed class AnkiControllerLanguageTests
 
         var result = await controller.Index(cancellationToken: CancellationToken.None);
 
-        var model = Assert.IsType<AnkiIndexViewModel>(Assert.IsType<ViewResult>(result).Model);
-        Assert.Equal(polish.Id, model.Workspace.Collection!.Id);
+        var model = Assert.IsType<AnkiLibrary>(result.Value);
+        Assert.Equal(polish.Id, model.CollectionId);
         Assert.Equal("Polish", model.TargetLanguage);
         Assert.Equal(PracticeDirection.SourceToTarget, model.Direction);
-        var card = model.Study!.State.Card!;
+        var review = Assert.IsType<Contracts.AnkiReview>((await controller.Study()).Value);
+        var card = review.State.Card!;
+        Assert.Empty(card.Answer);
+        Assert.Empty(card.Intervals);
+        var revealed = Assert.IsType<Contracts.AnkiReview>((await controller.Study(card.CardId)).Value);
+        Assert.True(revealed.AnswerRevealed);
+        Assert.Equal("dom", revealed.State.Card!.Answer);
+        Assert.NotEmpty(revealed.State.Card.Intervals);
         Assert.Equal("house", card.Prompt);
         Assert.Equal("English", card.PromptLanguage);
-        Assert.Equal(1, model.Study.Statistics!.Counts.Total);
-        Assert.False(model.Study.AnswerRevealed);
+        Assert.Equal(1, review.Statistics!.Counts.Total);
+        Assert.False(review.AnswerRevealed);
     }
 
     [Fact]
@@ -98,10 +107,11 @@ public sealed class AnkiControllerLanguageTests
 
         var result = await controller.Index(cancellationToken: CancellationToken.None);
 
-        var model = Assert.IsType<AnkiIndexViewModel>(Assert.IsType<ViewResult>(result).Model);
-        Assert.Null(model.Workspace.Collection);
-        Assert.Null(model.Study);
-        Assert.Single(model.Workspace.CompatibleQuizzes);
+        var model = Assert.IsType<AnkiLibrary>(result.Value);
+        Assert.Null(model.CollectionId);
+        Assert.False(model.HasCards);
+        Assert.Single(model.Quizzes);
+        Assert.IsType<NotFoundResult>((await controller.Study()).Result);
         Assert.Empty(await context.AnkiCollections.ToListAsync());
     }
 
@@ -116,7 +126,7 @@ public sealed class AnkiControllerLanguageTests
 
         var result = await controller.AddQuiz(new AddAnkiQuizForm { QuizId = quiz.Id, IncludeSentences = includeSentences, TimeZoneId = "Europe/Stockholm" }, default);
 
-        Assert.Equal(nameof(AnkiController.Index), Assert.IsType<RedirectToActionResult>(result).ActionName);
+        Assert.IsType<NoContentResult>(result);
         var collection = await context.AnkiCollections.SingleAsync();
         Assert.Equal("Polish", collection.TargetLanguage);
         Assert.Equal("Europe/Stockholm", collection.TimeZoneId);
@@ -124,6 +134,9 @@ public sealed class AnkiControllerLanguageTests
         Assert.True(link.WordsSourceToTarget && link.WordsTargetToSource);
         Assert.Equal(includeSentences, link.SentencesSourceToTarget);
         Assert.Equal(includeSentences, link.SentencesTargetToSource);
+        var linked = Assert.Single((await controller.Index()).Value!.Quizzes);
+        Assert.True(linked.Linked);
+        Assert.Equal(includeSentences, linked.IncludeSentences);
     }
 
     [Fact]
@@ -166,14 +179,14 @@ public sealed class AnkiControllerLanguageTests
                 Assert.IsType<NotFoundResult>(await controller.AddItem(new AddAnkiItemForm
                 {
                     QuizId = quiz.Id, ItemType = "word", ItemId = "missing", TimeZoneId = zone,
-                }, null, default));
+                }, default));
                 break;
             default:
-                Assert.IsType<RedirectToActionResult>(await controller.Items(new SaveAnkiItemsForm
+                var error = await Assert.ThrowsAsync<AnkiValidationException>(() => controller.Items(new SaveAnkiItemsForm
                 {
                     Add = [$"words:{quiz.Id}:{word.Id}", $"words:{quiz.Id}:missing"], TimeZoneId = zone,
                 }, default));
-                Assert.NotEmpty(Assert.IsType<string>(controller.TempData["AnkiMessage"]));
+                Assert.Equal(400, ApiExceptionMapper.Map(error)?.StatusCode);
                 break;
         }
 
@@ -196,25 +209,24 @@ public sealed class AnkiControllerLanguageTests
         Assert.Empty(await context.AnkiCollections.ToListAsync());
 
         var added = await controller.Items(new SaveAnkiItemsForm { Add = [$"words:{quiz.Id}:{word.Id}"] }, default);
-        Assert.Equal(nameof(AnkiController.Index), Assert.IsType<RedirectToActionResult>(added).ActionName);
+        Assert.IsType<NoContentResult>(added);
         Assert.Equal(2, await context.AnkiCards.CountAsync(card => card.IsActive));
 
-        await controller.Items(new SaveAnkiItemsForm { Remove = [$"words:{quiz.Id}:{word.Id}"] }, default);
+        var removed = await controller.Items(new SaveAnkiItemsForm { Remove = [$"words:{quiz.Id}:{word.Id}"] }, default);
         Assert.Equal(0, await context.AnkiCards.CountAsync(card => card.IsActive));
-        Assert.Equal("Removed 1 item from Anki.", controller.TempData["AnkiMessage"]);
+        Assert.IsType<NoContentResult>(removed);
     }
 
     [Fact]
-    public async Task AddItem_from_the_quiz_page_adds_both_directions_and_returns_locally()
+    public async Task AddItem_from_the_quiz_page_adds_both_directions_without_a_redirect()
     {
         await using var context = CreateContext();
         var (quiz, word) = await SeedQuizAsync(context, "Polish");
         var controller = CreateController(context, "Polish");
-        controller.Url = new LocalUrlHelper();
 
-        var result = await controller.AddItem(new AddAnkiItemForm { QuizId = quiz.Id, ItemType = "word", ItemId = word.Id }, "/Quiz/Details/1", default);
+        var result = await controller.AddItem(new AddAnkiItemForm { QuizId = quiz.Id, ItemType = "word", ItemId = word.Id }, default);
 
-        Assert.Equal("/Quiz/Details/1", Assert.IsType<LocalRedirectResult>(result).Url);
+        Assert.IsType<NoContentResult>(result);
         Assert.Equal(2, await context.AnkiCards.CountAsync(card => card.IsActive));
     }
 
@@ -263,8 +275,8 @@ public sealed class AnkiControllerLanguageTests
             RowVersion = string.Empty,
         }, CancellationToken.None);
 
-        Assert.Equal(nameof(AnkiController.Study), Assert.IsType<RedirectToActionResult>(first).ActionName);
-        Assert.Equal(nameof(AnkiController.Study), Assert.IsType<RedirectToActionResult>(repeated).ActionName);
+        Assert.IsType<BadRequestObjectResult>(first);
+        Assert.IsType<BadRequestObjectResult>(repeated);
         Assert.Empty(await context.AnkiReviews.ToListAsync());
         Assert.Equal(0, (await context.AnkiCards.SingleAsync(card => card.Id == cardId)).ReviewCount);
     }
@@ -286,46 +298,42 @@ public sealed class AnkiControllerLanguageTests
             ClientToken = Guid.NewGuid(),
         }, CancellationToken.None);
 
-        Assert.Equal(nameof(AnkiController.Study),
-            Assert.IsType<RedirectToActionResult>(result).ActionName);
-        Assert.Equal(
-            "Choose Again, Hard, Good, or Easy to rate the card.",
-            controller.TempData["AnkiMessage"]);
+        var invalid = Assert.IsType<BadRequestObjectResult>(result);
+        Assert.Contains("rating", Assert.IsType<string>(invalid.Value));
+        Assert.Empty(await context.AnkiReviews.ToListAsync());
     }
 
     [Fact]
-    public void Old_collection_links_redirect_to_the_single_page()
+    public async Task Index_never_exposes_a_collection_id_for_another_language()
     {
-        using var context = CreateContext();
-        var result = CreateController(context, "Polish").Collection(Guid.NewGuid());
-
-        var redirect = Assert.IsType<RedirectToActionResult>(result);
-        Assert.Equal(nameof(AnkiController.Index), redirect.ActionName);
-        Assert.True(redirect.Permanent);
+        await using var context = CreateContext();
+        var spanish = await CreateCollectionService(context).GetOrCreateAsync(UserId, "Spanish", "UTC");
+        var library = (await CreateController(context, "Polish").Index()).Value!;
+        Assert.Null(library.CollectionId);
+        Assert.NotEqual(spanish.Id, library.CollectionId);
     }
 
     [Fact]
-    public async Task Study_partial_cannot_open_a_collection_from_another_app_language()
+    public async Task Study_cannot_open_a_collection_from_another_app_language()
     {
         await using var context = CreateContext();
         await CreateCollectionService(context).GetOrCreateAsync(UserId, "Spanish", "UTC");
         var controller = CreateController(context, "Polish");
-        controller.Request.Headers.XRequestedWith = "XMLHttpRequest";
 
         var result = await controller.Study(cancellationToken: CancellationToken.None);
 
-        Assert.IsType<NotFoundResult>(result);
+        Assert.IsType<NotFoundResult>(result.Result);
     }
 
     [Fact]
-    public async Task Study_full_page_requests_redirect_to_the_single_page()
+    public async Task Study_requires_an_existing_collection()
     {
         await using var context = CreateContext();
         var controller = CreateController(context, "Polish");
 
         var result = await controller.Study(Guid.NewGuid(), cancellationToken: CancellationToken.None);
 
-        Assert.Equal(nameof(AnkiController.Index), Assert.IsType<RedirectToActionResult>(result).ActionName);
+        Assert.IsType<NotFoundResult>(result.Result);
     }
 
     [Fact]
@@ -385,7 +393,6 @@ public sealed class AnkiControllerLanguageTests
             {
                 HttpContext = httpContext,
             },
-            TempData = new TempDataDictionary(httpContext, new InMemoryTempDataProvider()),
         };
     }
 
@@ -409,25 +416,5 @@ public sealed class AnkiControllerLanguageTests
         public IReadOnlyList<string> SupportedLanguages { get; } = ["English", "Polish", "Spanish", "Freestyle"];
         public bool TrySetLanguage(string language) => true;
         public void Clear() { }
-    }
-
-    private sealed class LocalUrlHelper : IUrlHelper
-    {
-        public ActionContext ActionContext { get; } = new();
-        public string? Action(UrlActionContext actionContext) => null;
-        public string? Content(string? contentPath) => contentPath;
-        public bool IsLocalUrl(string? url) => url?.StartsWith('/') == true && !url.StartsWith("//", StringComparison.Ordinal);
-        public string? Link(string? routeName, object? values) => null;
-        public string? RouteUrl(UrlRouteContext routeContext) => null;
-    }
-
-    private sealed class InMemoryTempDataProvider : ITempDataProvider
-    {
-        private Dictionary<string, object> _values = [];
-
-        public IDictionary<string, object> LoadTempData(HttpContext context) => _values;
-
-        public void SaveTempData(HttpContext context, IDictionary<string, object> values) =>
-            _values = new Dictionary<string, object>(values, StringComparer.Ordinal);
     }
 }

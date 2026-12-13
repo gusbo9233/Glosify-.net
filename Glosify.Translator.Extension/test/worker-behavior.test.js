@@ -23,6 +23,7 @@ async function harness(override = () => undefined, callbackTransform = value => 
   let nextTimer = 0;
   let keepAliveCalls = 0;
   const requests = [];
+  const opened = [];
   const context = vm.createContext({
     URL, Headers, Response, AbortController, AbortSignal, DOMException, TextEncoder,
     crypto: globalThis.crypto, btoa,
@@ -30,9 +31,9 @@ async function harness(override = () => undefined, callbackTransform = value => 
     clearInterval(id) { intervals.delete(id); },
     setTimeout(fn, delay) { const id = ++nextTimer; timeouts.set(id, { fn, delay }); return id; },
     clearTimeout(id) { timeouts.delete(id); },
-    CONFIG: { glosifyBaseUrl: "https://api.test", testHooksEnabled: true },
+    CONFIG: { glosifyWebUrl: "https://web.test", glosifyBaseUrl: "https://api.test", testHooksEnabled: true },
     fetch: async (url, options) => {
-      requests.push({ path: url.pathname, options });
+      requests.push({ path: url.pathname, origin: url.origin, options });
       const replacement = override(url.pathname, options);
       if (replacement !== undefined) return replacement;
       if (["/api/auth/refresh", "/api/extension-auth/exchange"].includes(url.pathname)) {
@@ -63,14 +64,14 @@ async function harness(override = () => undefined, callbackTransform = value => 
         set: async value => { Object.assign(stored, value); },
         remove: async key => { delete stored[key]; },
       } },
-      tabs: { sendMessage: async () => ({ matches: true }) },
+      tabs: { create: async ({ url }) => opened.push(url), sendMessage: async () => ({ matches: true }) },
     },
   });
   vm.runInContext(stateSource, context);
   vm.runInContext(workerSource, context);
   await vm.runInContext("initialization", context);
   return {
-    stored, intervals, timeouts, requests,
+    stored, intervals, timeouts, requests, opened,
     get keepAliveCalls() { return keepAliveCalls; },
     state: () => JSON.parse(vm.runInContext("JSON.stringify(publicState())", context)),
     message: (message, sender = popup) => context.handleMessage(message, sender),
@@ -266,4 +267,13 @@ test("an incompatible account response cannot invent an account or zero balance"
   assert.equal(app.state().availableCredits, null);
   assert.equal(app.state().catalog, null);
   assert.match(app.state().error, /incompatible account/u);
+});
+
+test("saved translations open the React library while API traffic uses the API origin", async () => {
+  const app = await harness();
+  await app.message({ type: "popup:get-state" });
+  assert.ok(app.requests.length > 0);
+  await app.message({ type: "popup:open-saved" });
+  assert.deepEqual(app.opened, ["https://web.test/translations"]);
+  assert.ok(app.requests.every(request => request.origin === "https://api.test"));
 });

@@ -8,6 +8,39 @@ namespace Glosify.BrowserTests;
 
 public sealed partial class PortfolioJourneys
 {
+    private ILocator PreviewJson => Page.GetByRole(AriaRole.Button, new() { Name = "Preview JSON" });
+    private ILocator ApplyJson => Page.GetByRole(AriaRole.Button, new() { Name = "Import everything" });
+
+    [BrowserFact]
+    [Trait("Category", "Browser")]
+    public async Task InternationalJsonImportFitsTheUtf8LimitThroughPreviewAndApply()
+    {
+        var input = await OpenJsonImportAsync();
+        var sentences = Enumerable.Range(1, 6).Select(i => new
+        {
+            text = i + new string('語', 3600),
+            translation = "Translation " + i,
+        });
+        var json = JsonSerializer.Serialize(new
+        {
+            version = 1,
+            source_language = "English",
+            quizzes = new[] { new { name = "Unicode import", words = Array.Empty<object>(), sentences } },
+            collections = Array.Empty<object>(),
+        }, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.Create(System.Text.Unicode.UnicodeRanges.All) });
+        Assert.InRange(System.Text.Encoding.UTF8.GetByteCount(json), 64_000, 65_536);
+
+        await input.FillAsync(json);
+        await Expect(PreviewJson).ToBeEnabledAsync();
+        var preview = await Page.RunAndWaitForResponseAsync(() => PreviewJson.ClickAsync(),
+            response => response.Url.EndsWith("/PreviewJsonImport", StringComparison.Ordinal));
+        Assert.Equal(200, preview.Status);
+        Assert.StartsWith("multipart/form-data", preview.Request.Headers["content-type"]);
+        await Expect(ApplyJson).ToBeEnabledAsync();
+        await ApplyJson.ClickAsync();
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Unicode import" })).ToBeVisibleAsync();
+    }
+
     [BrowserFact]
     [Trait("Category", "Browser")]
     public async Task DelayedJsonPreviewDoesNotOverwriteNewerEdits()
@@ -22,7 +55,7 @@ public sealed partial class PortfolioJourneys
         var requestSeen = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var releaseResponse = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        await Page.RouteAsync("**/Quiz/PreviewJsonImport", async route =>
+        await Page.RouteAsync("**/api/web/quizzes/import/PreviewJsonImport", async route =>
         {
             requestSeen.TrySetResult();
             await releaseResponse.Task;
@@ -35,7 +68,7 @@ public sealed partial class PortfolioJourneys
         });
 
         await input.FillAsync(submittedJson);
-        var previewClick = Page.Locator("[data-json-import-preview-button]").ClickAsync();
+        var previewClick = PreviewJson.ClickAsync();
         try
         {
             await requestSeen.Task.WaitAsync(TimeSpan.FromSeconds(5));
@@ -48,9 +81,9 @@ public sealed partial class PortfolioJourneys
         await previewClick;
 
         await Expect(input).ToHaveValueAsync(newerJson);
-        await Expect(Page.Locator("[data-json-import-apply]")).ToBeHiddenAsync();
-        await Expect(Page.Locator("[data-json-import-status]"))
-            .ToContainTextAsync("older response was discarded");
+        await Expect(ApplyJson).ToBeHiddenAsync();
+        await Expect(Page.Locator("[role=dialog] .notice[role=status]"))
+            .ToContainTextAsync("Your edits were kept");
     }
 
     [BrowserFact]
@@ -63,8 +96,8 @@ public sealed partial class PortfolioJourneys
             { "version": 1, "source_language": "English", "quizzes": [], "collections": [{ "name": "Keep this AI edit", "quizzes": [], "collections": [] }] }
             """;
 
-        ExpectHttpFailure("POST", "/Quiz/PreviewJsonImport", 400);
-        await Page.RouteAsync("**/Quiz/PreviewJsonImport", route => route.FulfillAsync(new RouteFulfillOptions
+        ExpectHttpFailure("POST", "/api/web/quizzes/import/PreviewJsonImport", 400);
+        await Page.RouteAsync("**/api/web/quizzes/import/PreviewJsonImport", route => route.FulfillAsync(new RouteFulfillOptions
         {
             Status = 400,
             ContentType = "application/problem+json",
@@ -76,14 +109,14 @@ public sealed partial class PortfolioJourneys
             }),
         }));
         await input.FillAsync(invalidJson);
-        await Page.Locator("[data-json-import-preview-button]").ClickAsync();
-        var repairButton = Page.Locator("[data-json-import-ai-repair]");
+        await PreviewJson.ClickAsync();
+        var repairButton = Page.GetByRole(AriaRole.Button, new() { Name = "Repair with AI · uses credits" });
         await Expect(repairButton).ToBeVisibleAsync();
-        await Page.UnrouteAsync("**/Quiz/PreviewJsonImport");
+        await Page.UnrouteAsync("**/api/web/quizzes/import/PreviewJsonImport");
 
         var requestSeen = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var releaseResponse = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        await Page.RouteAsync("**/Quiz/RepairJsonImportWithAi", async route =>
+        await Page.RouteAsync("**/api/web/quizzes/import/RepairJsonImportWithAi", async route =>
         {
             requestSeen.TrySetResult();
             await releaseResponse.Task;
@@ -108,8 +141,8 @@ public sealed partial class PortfolioJourneys
         await repairClick;
 
         await Expect(input).ToHaveValueAsync(newerJson);
-        await Expect(Page.Locator("[data-json-import-apply]")).ToBeHiddenAsync();
-        await Expect(Page.Locator("[data-json-import-status]"))
+        await Expect(ApplyJson).ToBeHiddenAsync();
+        await Expect(Page.Locator("[role=dialog] .notice[role=status]"))
             .ToContainTextAsync("may still have used credits");
     }
 
@@ -131,8 +164,8 @@ public sealed partial class PortfolioJourneys
             }
             """;
         await input.FillAsync(json);
-        await Page.Locator("[data-json-import-preview-button]").ClickAsync();
-        var applyButton = Page.Locator("[data-json-import-apply]");
+        await PreviewJson.ClickAsync();
+        var applyButton = ApplyJson;
         await Expect(applyButton).ToBeVisibleAsync();
 
         var firstRequestSeen = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -143,8 +176,8 @@ public sealed partial class PortfolioJourneys
         string? firstRequestBody = null;
         string? secondRequestBody = null;
 
-        ExpectHttpFailure("POST", "/Quiz/ApplyJsonImport", 409);
-        await Page.RouteAsync("**/Quiz/ApplyJsonImport", async route =>
+        ExpectHttpFailure("POST", "/api/web/quizzes/import/ApplyJsonImport", 409);
+        await Page.RouteAsync("**/api/web/quizzes/import/ApplyJsonImport", async route =>
         {
             switch (Interlocked.Increment(ref attempt))
             {
@@ -192,7 +225,7 @@ public sealed partial class PortfolioJourneys
         try
         {
             await firstRequestSeen.Task.WaitAsync(TimeSpan.FromSeconds(5));
-            await Expect(input).ToBeDisabledAsync();
+            await Expect(input).Not.ToBeEditableAsync();
             Assert.Contains("Apply lock", firstRequestBody, StringComparison.Ordinal);
         }
         finally
@@ -200,16 +233,16 @@ public sealed partial class PortfolioJourneys
             releaseFirstResponse.TrySetResult();
         }
         await firstApplyClick;
-        await Expect(input).ToBeEnabledAsync();
+        await Expect(input).ToBeEditableAsync();
 
-        await Page.Locator("[data-json-import-preview-button]").ClickAsync();
+        await PreviewJson.ClickAsync();
         await Expect(applyButton).ToBeVisibleAsync();
         var committedJson = await input.InputValueAsync();
         var secondApplyClick = applyButton.ClickAsync();
         try
         {
             await secondRequestSeen.Task.WaitAsync(TimeSpan.FromSeconds(5));
-            await Expect(input).ToBeDisabledAsync();
+            await Expect(input).Not.ToBeEditableAsync();
             await Expect(input).ToHaveValueAsync(committedJson);
             Assert.Contains("Apply lock", secondRequestBody, StringComparison.Ordinal);
         }
@@ -219,8 +252,9 @@ public sealed partial class PortfolioJourneys
         }
         await secondApplyClick;
 
-        await Expect(Page.Locator("[data-json-import-status]")).ToContainTextAsync("Import complete");
-        await Expect(input).ToBeDisabledAsync();
+        await Expect(Page.Locator(".toast[role=status]")).ToContainTextAsync("Imported 1 quiz");
+        await Expect(input).ToHaveCountAsync(0);
+        Assert.Equal(2, attempt);
         await Expect(Page).ToHaveURLAsync(new Regex("/Quizzes$", RegexOptions.IgnoreCase));
     }
 

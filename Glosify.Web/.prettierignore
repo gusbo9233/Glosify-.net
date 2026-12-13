@@ -1,0 +1,10 @@
+# Orval output and translated documents are produced by their generators.
+src/api/generated/
+openapi.json
+src/features/legal/??-*.tsx
+src/features/legal/ar.tsx
+
+# The separately built browser modules keep their own four-space style.
+engines/
+public/
+.next/

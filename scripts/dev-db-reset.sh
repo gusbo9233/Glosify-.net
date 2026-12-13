@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Rebuilds the local development database from scratch.
+# Deletes all data in GlosifyNextLocal and reapplies migrations. For a normal
+# startup that preserves existing data, use ./scripts/dev-local.sh.
 #
 #   ./scripts/dev-db-reset.sh
 #
@@ -10,7 +11,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 CONTAINER=glosify-sql
-DB=glosifydb
+DB=GlosifyNextLocal
 SA_PASSWORD=Local_Dev_Only_1
 LOCAL_CONNECTION_STRING="Server=localhost,1433;Database=$DB;User Id=sa;Password=$SA_PASSWORD;Encrypt=True;TrustServerCertificate=True;"
 # -C trusts the container's self-signed certificate, -b aborts on the first error, and
@@ -24,6 +25,10 @@ if ! docker ps --format '{{.Names}}' | grep -qx "$CONTAINER"; then
     exit 1
 fi
 
+echo "==> Checking the API build and EF tools before resetting [$DB]"
+dotnet tool restore >/dev/null
+dotnet build Glosify.Api -v:q
+
 echo "==> Dropping and recreating [$DB]"
 "${SQLCMD[@]}" -Q "
     IF DB_ID('$DB') IS NOT NULL
@@ -34,12 +39,11 @@ echo "==> Dropping and recreating [$DB]"
     CREATE DATABASE [$DB];" >/dev/null
 
 echo "==> Applying EF Core migrations"
-dotnet tool restore >/dev/null
 # Do not let user secrets or an inherited environment variable redirect this
 # destructive development helper to Azure or any other database.
 ConnectionStrings__DefaultConnection="$LOCAL_CONNECTION_STRING" \
 dotnet ef database update \
-    --project Glosify/Glosify.csproj \
+    --project Glosify.Api/Glosify.Api.csproj \
     --no-build
 
 COUNT=$("${SQLCMD[@]}" -d "$DB" -h -1 -W \
@@ -49,5 +53,5 @@ MIGRATIONS=$("${SQLCMD[@]}" -d "$DB" -h -1 -W \
 
 echo
 echo "Done. [$DB] has $COUNT tables and $MIGRATIONS migration(s) recorded as applied."
-echo "Run 'dotnet run --project Glosify' and register a local account at"
-echo "https://localhost:7032/Account/Register to sign in."
+echo "Run './scripts/dev-local.sh' and register a local account at"
+echo "https://localhost:3000/Account/Register to sign in."

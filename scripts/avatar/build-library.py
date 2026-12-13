@@ -13,7 +13,7 @@ percent = int(args[2]) if len(args) > 2 else 100
 samples = int(args[3]) if len(args) > 3 else 256
 rng = random.Random(7)
 here = Path(__file__).resolve().parent
-courtyard = here.parents[1] / 'Glosify/wwwroot/images/avatar/courtyard.jpg'
+courtyard = here.parents[1] / 'Glosify.Api/wwwroot/images/avatar/courtyard.jpg'
 
 for entry in json.loads((here / 'library-source.json').read_text())['files']:
     path = assets / entry['path']

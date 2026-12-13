@@ -8,6 +8,20 @@ namespace Glosify.Tests;
 
 public sealed class GlosifyBlobServiceClientTests
 {
+    [Fact]
+    public async Task WorkersCanResolveBookStorageWithoutAzureButFileOperationsStillRequireIt()
+    {
+        var client = new GlosifyBlobServiceClient(Options.Create(new BlobStorageOptions()),
+            new StubTokenCredential(), new StubHostEnvironment("Testing"));
+        var storage = new AzureBlobBookFileStorage(client, new AlwaysAvailablePaidServiceGate());
+
+        var missing = await Assert.ThrowsAsync<InvalidOperationException>(() => storage.OpenReadAsync("test.pdf"));
+        Assert.Contains("Blob storage is not configured", missing.Message, StringComparison.Ordinal);
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            storage.UploadAsync(Stream.Null, "test.pdf", "application/pdf"));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => storage.DeleteIfExistsAsync("test.pdf"));
+    }
+
     [Theory]
     [InlineData("http://storage.example.test")]
     [InlineData("ftp://storage.example.test")]

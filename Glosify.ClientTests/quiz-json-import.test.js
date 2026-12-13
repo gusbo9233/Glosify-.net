@@ -21,6 +21,9 @@ test('validation problems become path-aware messages', () => {
 
 test('problem detail is used when field errors are unavailable', () => {
     assert.deepEqual(problemMessages({ detail: 'Insufficient credits.' }), ['Insufficient credits.']);
+    assert.deepEqual(problemMessages({ detail: 'Details', title: 'Title', error: 'Legacy' }), ['Details']);
+    assert.deepEqual(problemMessages({ title: 'Title', error: 'Legacy' }), ['Title']);
+    assert.deepEqual(problemMessages({ error: 'Legacy' }), ['Legacy']);
 });
 
 test('editing canonical JSON invalidates its preview', () => {

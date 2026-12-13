@@ -13,7 +13,8 @@ updates:
           - "*"
   - package-ecosystem: npm
     directories:
-      - "/Glosify/Frontend"
+      - "/Glosify.Web"
+      - "/Glosify.Web/engines"
       - "/Glosify.ClientTests"
       - "/Glosify.LiveSubtitles.Extension"
       - "/Glosify.Translator.Extension"
